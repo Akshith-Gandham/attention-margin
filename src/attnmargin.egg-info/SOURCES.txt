@@ -1,0 +1,16 @@
+LICENSE
+pyproject.toml
+src/attnmargin/__init__.py
+src/attnmargin/data.py
+src/attnmargin/manifest.py
+src/attnmargin/metrics.py
+src/attnmargin/model.py
+src/attnmargin/py.typed
+src/attnmargin/svm.py
+src/attnmargin.egg-info/PKG-INFO
+src/attnmargin.egg-info/SOURCES.txt
+src/attnmargin.egg-info/dependency_links.txt
+src/attnmargin.egg-info/requires.txt
+src/attnmargin.egg-info/top_level.txt
+tests/test_model_known_answer.py
+tests/test_svm_known_answer.py
