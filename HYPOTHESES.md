@@ -91,4 +91,40 @@ Data sources, the SNR proxy, the baselines, splits and the metrics for real data
 
 ## Amendments
 
-(none)
+### AMENDMENT 1 (2026-12-14, after STOP-1 review, before any code or data)
+
+Reason: user redirected the project from "SNR fragility on returns" to a broader use of Att-SVM. T1 to T6 and G1 are unchanged. Additions only.
+
+**Project structure now:**
+- Stage 1 (synthetic, unchanged) plus **Stage 1c, the feasibility phase diagram (headline goal)**.
+- Stage 2A: Att-SVM where its assumptions hold (frozen pretrained embeddings, d >= T), as prediction-from-data. Stage 2B: raw returns and lagged features, where d < T-1 is expected (applicability stress test). Stage 2C: limit-order-book data, only if the user agrees. Metrics, data and splits for Stage 2 are frozen in AMENDMENT 2 before any real data is read.
+- Tool: a convex **selectability test** (see Stage 2).
+
+**Stage 1c: feasibility phase diagram (heavy priority).**
+Setting: planted model of FORMAL_SETUP with proportional scaling d -> infinity, alpha = n/d fixed, T fixed, signal amplitude a (rho) fixed. Object: the boundary a*(alpha, T) separating feasible from infeasible SVM_plant. Known pieces: at T = 2 and a = 0 the constraint vectors (x_q - x_t) are symmetric Gaussian, so Cover's function counting gives a sharp transition at n/d = 2. For a = 0 and T > 2 the transition alpha_c(T) < 2 is expected to decrease with T. As alpha -> infinity at fixed d the boundary should approach the union-bound curve a ~ 2 sqrt(ln(n(T-1))) used in T4.
+Levels, in order; each is a deliverable and a stop point:
+- **L1 (guaranteed):** empirical boundary from exact cvxpy feasibility on a grid, d in {50, 100, 200, 400, 800}, finite-size scaling, 50% crossing with bootstrap CIs, for T in {2, 4, 8, 16}.
+- **L2 (goal):** a semi-analytic prediction for a*(alpha, T) from Gordon's comparison (CGMT) in the style of Candes and Sur (logistic MLE existence) and Thrampoulidis, Oymak, Soltanolkotabi (multiclass), reducing to a low-dimensional deterministic problem solved numerically, or a replica-style calculation if CGMT does not close. Compared with L1.
+- **L3 (only if a complete proof exists):** a stated theorem. Otherwise it is called "derived heuristically (CGMT/replica), checked numerically", never "proved".
+- Time box: if L2 has no candidate formula after the L1 data exist and one focused derivation attempt, ship L1 with the Cover and union-bound reference curves and say L2 failed.
+
+**Confirmatory family 2 (separate Bonferroni, 3 tests, 98.3% intervals):**
+- **F1 (known answer, also a unit test):** T = 2, a = 0: the empirical 50% transition in alpha = n/d lies within 0.1 of 2 at d = 400 (finite-size shrinkage with d is checked at 100, 200, 400).
+- **F2:** for T in {4, 8, 16} and a = 0 the alpha_c(T) estimates are strictly decreasing in T.
+- **F3:** at a > 0, the 50% boundary a*(alpha) is nondecreasing in alpha and, for the largest alpha at d = 8..16 (the T4 regime), stays within the factor 1.5 band of 2 sqrt(ln(n(T-1))). If L2 exists: |a*_emp - a*_theory| <= 0.15 for alpha in [alpha_c, 8] at d = 400. Tolerance fixed now.
+Splits: boundary fitting and tolerances are explored on d in {50, 100}; scored on d in {400, 800} and held-out T values (T = 6, 12).
+
+**Direction 4 (warm start) folded in as arms, not as its own claim:**
+- D5 (Stage 1): initialise W(0) = c W_mm(opt^score) for c in {0, 0.1, 1, 10} (c = 0 is the default). Metrics: steps to loss 0.1, final test F, cos. Exploratory.
+- Stage 2A: "SVM-attention" model whose key-query direction is p_mm fit on train only and never updated, as an extra baseline and as the init for trained attention. Equal tuning effort as the other arms.
+
+**Stage 2 plan (definitions to be frozen in AMENDMENT 2):**
+- 2A: tokens = frozen encoder embeddings of words or sentence pieces, d >= T, labels from (i) a text positive control (sentiment) and (ii) financial text with forward-return or sign labels. Questions: does the data-only SVM predict the trained layer's selected tokens and sparsity (rank agreement, top-k overlap), versus a trivial baseline (token-frequency or norm) given equal effort? Requires an encoder model download; ask the user first because it is outside PyPI and the PyTorch index.
+- Convex **selectability test**: statistic = ‖p_mm‖ (and feasibility) with opt from the train-set score under head v, null by label permutation. Calibration on synthetic data: type I error at nominal level (known answer), power curve versus rho, n, d. Applied to returns as "no selectable lag" or "selectable lag found", with multiple-testing control across assets and horizons.
+- 2B expectation recorded: Att-SVM mostly infeasible, selectability test not rejecting, near-chance accuracy.
+
+**Added kill criteria:**
+- K5: the selectability test fails its type I error calibration on synthetic null data: do not apply it to real data.
+- K6: 2A prediction from SVM does not beat the trivial token-frequency or norm baseline: report a null, do not call it a diagnostic.
+
+**Claims policy for the "impressive" goal:** nothing is called a result about financial markets or a trading edge. The phase diagram is a result about the attention-SVM model on Gaussian data only. A real-data statement needs the controls above.
