@@ -148,3 +148,17 @@ Ordering disclosure: this amendment was meant to be committed before the first s
 ### AMENDMENT 3a (2026-12-14, correction to AMENDMENT 3 item 5, before any scored sweep)
 
 Item 5 said T6 "fails in direction" on dev. That is wrong. Dev t_90 by rho (0.1, 0.25, 0.5, 1, 2, 4, 8) was 75, 50, 50, 50, 50, 5, 1 steps: it falls as rho rises, which is the direction T6 predicts (Spearman against rho negative). What dev shows is that the effect is a matter of tens of steps, not "slow" in any practical sense, so T6 will likely pass on direction while saying little about fragility. Nothing else in item 5 changes.
+
+### RESULTS 1 (2026-12-14): OVER-test scored sweep, 20 seeds, B4 = 1e6 steps, eta 2.0, float64 CPU
+Source: `results/over_score.json` (from `scripts/06_score_over.py`), 99.17% percentile-bootstrap CIs on medians. Written after scoring; the predictions above were fixed earlier.
+
+| Test | Outcome | Numbers |
+|---|---|---|
+| T1 | H_A rejected; H_R1 prediction holds (sparsify at any SNR) | median train M(0.25, B4) = 0.99999, CI [0.99999, 0.99999]. M(4, B3) = 0.99997 |
+| T2 | **FAIL (near miss)** | F_test(0.25) = 0.043, CI upper 0.047 <= 3/T = 0.125 holds. F_test(4, B3) = 0.9015, CI [0.890, 0.919]: lower bound is below 0.9, so the pre-registered rule says fail. B4: 0.898, CI [0.886, 0.916], also fail. Point estimate is at the threshold, not far under it |
+| T3 | **Not testable** (pre-registered applicability rule) | SVM_score feasible in 0/20 seeds at rho 0.25 (SVM_plant also 0/20). cos_true(0.25) = 0.03, CI [-0.04, 0.09] |
+| T6 (OVER half) | **FAIL** | Spearman(median t_90, rho) = -0.74 > -0.8 required. Median t_90 by rho: 50, 75, 100, 50, 50, 5, 1 (grid-resolution values, snapshot grid 1-2-5). Falls at high rho, flat and non-monotone at low rho. UNDER half pending |
+
+Other observations (descriptive): train M ~ 1 at every rho and the training loss is monotone at eta 2.0 (see `loss_monotone` counts in the JSON). Fresh-data selection F_test is near chance (1/T = 0.042) for rho <= 1, 0.22 at rho 2, 0.90 at rho 4, 1.0 at rho 8. Test accuracy is 0.50-0.52 for rho <= 1, 0.61 at rho 2, 0.96 at rho 4. SVM_plant feasibility switches on between rho 1 (1/20) and rho 2 (20/20); SVM_score is feasible only from rho 4.
+
+Reading, per the outcome table: T1 = H_R1 and T2 near-miss mean attention sparsifies on the training set at every SNR, but selects the signal on fresh data only once rho >= 4. In this regime "attention degenerates because it stops selecting a token" is false; it picks a token that is not the signal. T3 cannot discriminate H_A from H_R1 here because the Att-SVM it needs does not exist at low rho. T6 as stated fails; t_90 uses snapshot-grid resolution (a deviation from the exact first step, which was not logged).
