@@ -47,12 +47,15 @@ def _loss(Xt: torch.Tensor, yt: torch.Tensor, vt: torch.Tensor, p: torch.Tensor,
     return base + 0.5 * ridge * (p @ p)
 
 
-def train_gd(X: Array, y: Array, v: Array, cfg: TrainConfig, p0: Array | None = None) -> TrainResult:
+def train_gd(X: Array, y: Array, v: Array, cfg: TrainConfig, p0: Array | None = None,
+             device: str = "cpu", dtype: torch.dtype = torch.float64) -> TrainResult:
     """GD on p = W z (z unit norm). Equivalent to GD on W by Lemma 1 of 2306.13596."""
-    Xt = torch.from_numpy(X)
-    yt = torch.from_numpy(y)
-    vt = torch.from_numpy(v)
-    p = torch.zeros(X.shape[2], dtype=torch.float64) if p0 is None else torch.from_numpy(p0.copy())
+    Xt = torch.from_numpy(X).to(device=device, dtype=dtype)
+    yt = torch.from_numpy(y).to(device=device, dtype=dtype)
+    vt = torch.from_numpy(v).to(device=device, dtype=dtype)
+    p = torch.zeros(X.shape[2], dtype=dtype, device=device)
+    if p0 is not None:
+        p = torch.from_numpy(p0.copy()).to(device=device, dtype=dtype)
     p.requires_grad_(True)
     out = TrainResult(p=np.zeros(X.shape[2]))
     snaps = set(cfg.snapshots)
@@ -64,9 +67,9 @@ def train_gd(X: Array, y: Array, v: Array, cfg: TrainConfig, p0: Array | None = 
         if cfg.trace_every and step % cfg.trace_every == 0:
             out.trace.append(float(loss.item()))
         if step in snaps:
-            out.snapshots[step] = p.detach().numpy().copy()
+            out.snapshots[step] = p.detach().cpu().double().numpy().copy()
             out.losses[step] = float(loss.item())
-    out.p = p.detach().numpy().copy()
+    out.p = p.detach().cpu().double().numpy().copy()
     return out
 
 
