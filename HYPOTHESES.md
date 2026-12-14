@@ -1,0 +1,94 @@
+# Pre-registered hypotheses
+
+Written 2026-12-14, before any code or experiment exists. Later changes are marked AMENDMENT with date and reason. Model, data and metric definitions are in `docs/FORMAL_SETUP.md` and frozen with this file. Prior art in `docs/PRIOR_ART.md`: SNR dependence of token selection is not new (Sakamoto and Sato); this is a measurement study.
+
+## Question
+
+Does a one-layer softmax attention model trained by gradient descent select a single token and align with the Att-SVM direction when the signal is strong, and how does that change as SNR falls? Is the failure, if any, a margin/feasibility failure, a slow-training failure, or no failure at all?
+
+## Regimes and splits
+
+Two regimes, because Att-SVM feasibility is a dimension condition (d >= max(T-1, n) is feasible for generic data):
+
+| Name | n | T | d | Role |
+|---|---|---|---|---|
+| OVER-dev | 32 | 16 | 64 | dev |
+| UNDER-dev | 256 | 16 | 8 | dev |
+| OVER-test | 48 | 24 | 96 | held-out config |
+| UNDER-test | 512 | 32 | 8 | held-out config |
+
+- rho grid: {0.1, 0.25, 0.5, 1, 2, 4, 8}. Other settings fixed: sigma = 1, v = e_1, z = e_2, logistic loss, full-batch GD, W(0) = 0, no ridge, float64 CPU for scored runs.
+- Dev seeds 0..9 on dev configs: used to choose the step size eta (from a grid of 4 values, rule: the largest eta with monotone training loss), the step budgets, solver tolerance and the convergence diagnostics. At most 3 tuning rounds, logged in `results/TUNING_LOG.md`.
+- Test seeds 1000..1019 (20 seeds) on test configs: scored once per hypothesis. Reruns after code changes go in `results/RERUN_LOG.md` and first-run numbers stay reported.
+- Step budgets: B1 = 1e3, B2 = 1e4, B3 = 1e5, B4 = 1e6 (B4 only if cost allows; otherwise stated). Primary budget is B3, extended budget B4.
+- Intervals: percentile bootstrap over seeds (10,000 resamples), at 99.17% (Bonferroni over the 6 confirmatory tests, family alpha 0.05). Exploratory results get 95% intervals and are labelled exploratory.
+- Seeds are independent datasets and initialisations (W(0) = 0 so init is fixed): variation is over data draws.
+
+## Gate G1 (reproduction of the separable regime)
+
+OVER-test (and OVER-dev for tuning), rho = 4, budget B3: median over seeds of F (train) >= 0.95 and median cos_score >= 0.8, with the lower bootstrap bound of the median cos_score >= 0.7.
+
+- Fail after 3 dev tuning rounds: stop, report why (initialisation, step size, solver, theory assumptions), do not proceed to Stage 2. Kill K1.
+- Note: GD converges to Att-SVM only at O(1/log t) (Vasudeva et al.). I expect cos well below 0.99 at B3 and say so; 0.8 is my dev-informed floor, not a theory number. It is fixed before any scored run.
+
+## Hypotheses
+
+Notation: M = top-token mass, F = selection fraction on fresh test data (chance 1/T), F_score = selection of the score-argmax token, H = normalised entropy. All at budget B3 unless said otherwise.
+
+**H_A (the stated hypothesis, "SNR fragility").** As SNR falls, attention stays diffuse or unstable on the training set, learned direction stops matching Att-SVM, and this occurs at an SNR threshold.
+
+**H_R1 (rival 1, "sparsify regardless").** Attention reaches high top-token mass on the training set at every SNR given enough steps, by selecting the training score-argmax token (noise tokens included). The learned direction aligns with SVM_score at every SNR. Only generalisation (selection of the planted token on fresh data) falls with SNR.
+
+**H_R2 (rival 2, "asymptotics do not describe finite training").** At the budgets used, cos to either SVM stays below 0.5 even at high SNR and increases only like 1/log t, so alignment cannot be used to distinguish SNR regimes at feasible budgets.
+
+### Confirmatory tests (Bonferroni family of 6)
+
+**T1 (OVER-test, train sparsity vs SNR; discriminates H_A and H_R1).**
+- H_R1 predicts: M(rho = 0.25) >= 0.9 at budget B4 (fall back to B3 if B4 is not run, stated).
+- H_A predicts: M(rho = 0.25) <= 0.5 at B4 and M(rho = 4) >= 0.9 at B3.
+- My probability: H_R1 55%, H_A 25%, neither 20%. In OVER with n = 32 and d = 64 the score-argmax SVM is feasible, so GD can drive training loss to zero without the planted token.
+- Scoring: reject H_A if the lower bound of M(0.25) at B4 > 0.5. Reject H_R1 if the upper bound of M(0.25) at B4 < 0.9.
+
+**T2 (OVER-test, generalisation of selection).** F (fresh data) increases with rho: F(rho = 4) >= 0.9 and F(rho = 0.25) <= 3/T. Pass if both bounds hold. Both rivals H_A and H_R1 predict a fall in F, so T2 does not discriminate them. It separates "sparse but on the wrong token" from "selects the signal". Also reported: F vs the Bayes ceiling.
+
+**T3 (OVER-test, alignment).** H_R1 predicts cos_score(rho = 0.25) >= 0.7 while cos_plant(rho = 0.25) <= 0.3 (the learned direction follows the training-score SVM, not the truth). H_A predicts both cosines <= 0.5 at rho = 0.25. Scored on lower/upper bounds of the median. cos_true is reported alongside.
+
+**T4 (UNDER-test, feasibility threshold).** Fraction of seeds with SVM_plant feasible rises from ~0 to ~1 with rho. Quantitative prediction from a union bound: for a single coordinate with pairwise noise N(0, 2), strict separation needs rho ≳ 2 sqrt(ln(n (T-1))). Predicted threshold rho_50 = 2 sqrt(ln(n (T-1))) = 2 sqrt(ln 15872) = 6.2 for UNDER-test, within a factor 1.5 (so rho_50 in [4.1, 9.3]). Because other coordinates can help, I expect the true threshold to sit at or below this, so I pass the test if rho_50 in [4.1, 9.3] and report where in that range. The grid is extended to rho = {12, 16} for this test only. Also report SVM_score feasibility (expected ~0 at low rho).
+- Dev-informed check on UNDER-dev: predicted 2 sqrt(ln 3840) = 5.7.
+
+**T5 (UNDER-test, sparsity below and above feasibility).** M(rho <= rho_50/2) <= 0.7 at B3 and M(rho >= 2 rho_50) >= 0.9 at B3. This is the H_A prediction in the regime where it could hold. If M is high below threshold, H_R1-style sparsification occurs even without a separating direction (via soft selection).
+
+**T6 (time to sparsify).** Define t_90 = first step at which M >= 0.9 (right-censored at B4). In OVER-test and UNDER-test, Spearman correlation of median t_90 against rho (over the grid, censored values at B4) is <= -0.8. Prediction: lower SNR takes longer to sparsify.
+
+### Descriptive, not tested
+
+- D1: slope of cos_score versus log10(steps) over the last two decades, per rho; and a fit of 1 - cos = a/log t versus a/t^0.5 (Vasudeva: GD vs normalised GD rates).
+- D2: dependence on T (8, 16, 32, 64), eta, ridge lambda, d at fixed n, T, via one-factor-at-a-time sweeps around OVER-dev; secondary decoupled (a_v, a_k) sweep; per-sample queries.
+- D3: margin ratio r versus steps.
+- D4: normalised GD as a variant.
+
+## Outcome table (to be filled, including misses)
+
+| Outcome pattern | Reading |
+|---|---|
+| T1 H_R1, T3 H_R1, T2 pass | Attention sparsifies at any SNR on train; the theory describes training; failure is generalisation of selection (memorisation). The "diffuse at low SNR" mechanism is false in this regime. |
+| T1 H_A, T3 H_A | Fragility at low SNR in the finite-training sense, with the stated budget caveat; check T6 for "slow" vs "never". |
+| T4 pass, T5 pass | In the underparameterised regime the SVM threshold is real and sparsity follows feasibility. |
+| G1 fails | Stop. Report. |
+| D1 shows cos far from 1 at B4 for all rho | H_R2 supported for the alignment claim. |
+| Mixed | Report as mixed. No single-sentence mechanism claim. |
+
+## Kill criteria
+
+- K1: G1 not reproduced after 3 dev rounds: stop, report.
+- K2: SVM solver fails the known-answer tests (hand-checkable 2-token and 3-token instances; reduction to the p-QP agrees with a direct W-space solve) : fix before any experiment.
+- K3: any scored result that differs between CPU float64 and GPU float32 beyond the tolerance logged in tuning for a headline cell: headline numbers use CPU float64 only.
+- K4: before Stage 2, if no valid real-data task has opt_i defined and Att-SVM feasible for >= 5% of samples at any T, report "theory not applicable on this data" and stop the alignment analysis; still report sparsity and baselines.
+
+## Stage 2 and 3 (to be pre-registered by dated amendment BEFORE any real data is read)
+
+Data sources, the SNR proxy, the baselines, splits and the metrics for real data are deferred on purpose: they depend on decisions at STOP-1. Constraints already fixed: strict time-ordered splits, train-only selection, block bootstrap with block length >= horizon, no trading-edge claim, FI-2010 availability and licence unverified and to be checked and recorded with checksum. Expected result recorded now: near-chance accuracy, Att-SVM mostly infeasible (d < T-1).
+
+## Amendments
+
+(none)
