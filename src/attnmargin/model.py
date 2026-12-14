@@ -18,6 +18,7 @@ class TrainConfig:
     lr: float
     ridge: float = 0.0
     snapshots: tuple[int, ...] = ()
+    trace_every: int = 0
 
 
 @dataclass
@@ -27,6 +28,7 @@ class TrainResult:
     p: Array
     losses: dict[int, float] = field(default_factory=dict)
     snapshots: dict[int, Array] = field(default_factory=dict)
+    trace: list[float] = field(default_factory=list)
 
 
 def attention_probs(X: Array, p: Array) -> Array:
@@ -59,6 +61,8 @@ def train_gd(X: Array, y: Array, v: Array, cfg: TrainConfig, p0: Array | None = 
         (g,) = torch.autograd.grad(loss, p)
         with torch.no_grad():
             p -= cfg.lr * g
+        if cfg.trace_every and step % cfg.trace_every == 0:
+            out.trace.append(float(loss.item()))
         if step in snaps:
             out.snapshots[step] = p.detach().numpy().copy()
             out.losses[step] = float(loss.item())
