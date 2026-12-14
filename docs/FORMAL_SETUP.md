@@ -78,3 +78,6 @@ Let s_it = softmax(x_i^T W z)_t on sample set D (train, or fresh test of size 20
 ## Compute plan note
 
 Per-run cost is tiny (n*T*d ~ 1e4 to 1e5 flops per step). Seeds are vectorised with batched matmul. Exploration may use the desktop GPU in float32; softmax logits grow like ‖W‖ so float32 saturation is a risk. Headline cells are re-run on the main machine in float64 on CPU and the max difference in the metrics is recorded.
+
+## Appendix: JEPA-lite predictor (Stage 3, outside the theorem; see HYPOTHESES AMENDMENT 6)
+Context tokens x_t in R^d, frozen target embedding y, predictor f(X) = sum_t softmax(X p)_t x_t with p = W z as before, loss L = ||f(X) - y||^2 (or 1 - cos). Planted target: y = x_q + sigma-noise scaled by the same rho. Optimal token o = argmin_t ||x_t - y||; Att-SVM analogue: min ||p|| s.t. (x_o - x_t)^T p >= 1 for t != o, same QP and feasibility LP as Stage 1 (the code in `svm.py` applies unchanged). Differences from Stage 1: no label sign, no logistic loss, so no implicit-bias theorem; GD need not diverge in norm because the loss has a finite minimiser. Claims are empirical only. The frozen target encoder removes collapse and is a stated limitation.
