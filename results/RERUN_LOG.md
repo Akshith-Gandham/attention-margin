@@ -4,3 +4,6 @@
 
 ## 2026-12-14 OVER-test sweep b4 (test_over_b4_rho*.json)
 Run as 7 sequential per-rho invocations (6 workers each) after a memory-pressure kill of the single 16-worker launch (no output written, nothing read). Code identical across all files (git da7025d). Manifests for rho >= 0.25 show dirty=True only because the earlier per-rho result files were untracked while later ones ran; no tracked file differed. Committed afterwards.
+
+## 2026-12-14 UNDER-test sweep b4 (test_under_b4_rho*.json)
+n=512 T=32 d=8, eta 8.0, 20 seeds 1000-1019, 1e6 steps, float64 CPU, 8 workers, one invocation per rho. Manifests span several git SHAs and some show dirty=True: later commits only added docs, HYPOTHESES.md amendments and a scoring script, and untracked earlier per-rho result files. src/ and scripts/03_sweep.py were unchanged throughout. No result was read before the sweep ended.
