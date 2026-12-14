@@ -1,4 +1,0 @@
-ERROR: Could not install packages due to an OSError: [WinError 32] The process cannot access the file because it is being used by another process: 'p:\\projects\\quantresearcher resume projects\\attention-margin\\.venv\\lib\\site-packages\\pip\\_vendor\\certifi\\cacert.pem'
-Check the permissions.
-
-WARNING: Ignoring invalid distribution ~ip (P:\Projects\QuantResearcher Resume Projects\attention-margin\.venv\Lib\site-packages)
