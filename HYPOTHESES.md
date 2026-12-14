@@ -192,3 +192,19 @@ Derivation and conjectures in `docs/JEPA_SVM.md` (author derivation, unchecked a
 2. **Kill.** If K-b fails, the interior conjecture is dropped; if K-c fails for squared loss, the heuristic leading-term argument is wrong and the squared-loss vertex claim is dropped (the D loss claim rests on the multiclass max-margin result and is checked separately); if K-d fails, the face conjecture is dropped. Each failure is reported with the instance.
 3. **Prior art.** A literature search on exponential-family generalised MLE and attention implicit bias precedes any novelty or contribution sentence. Until then the README says "derived and tested here", nothing more.
 4. Code is written after the UNDER-test sweep finishes (CPU contention). Known-answer tests K-a..K-d run before any JEPA experiment on synthetic or real data.
+
+### RESULTS 2 (2026-12-14): UNDER-test scored sweep, 20 seeds, B4 = 1e6 steps, eta 8.0, float64 CPU
+Source: `results/under_score.json` (`scripts/07_score_under.py`), 99.17% bootstrap CIs.
+
+| Test | Outcome | Numbers |
+|---|---|---|
+| T4 | **Pass, but resolution-limited** | SVM_plant feasible 0/20 at every rho <= 4 and 20/20 at rho >= 8; SVM_score identical. rho_50 = 5.66 (predicted 6.2, accepted range [4.1, 9.3]). The grid jumps from 0 to 1 between 4 and 8, so rho_50 is the log-midpoint of that interval and its bootstrap CI is degenerate; the honest statement is "threshold lies in (4, 8]". Stage 1c refines it |
+| T5 | **FAIL (near miss at rho = 2)** | rho <= rho_50/2 = 2.83 covers rho in {0.1, ..., 2}. M(B3) <= 0.7 holds with upper CI bounds 0.37 to 0.43 for rho <= 1 but at rho = 2 M = 0.751, CI [0.685, 0.783], upper bound above 0.7. High side passes: M = 1.0 at rho 12, 16 |
+| T6 (UNDER half) | Pass on its own | Spearman = -0.894. Median t_90 is censored at 1e6 for rho <= 2 (attention never reaches M >= 0.9) and 5, 1, 1, 1 for rho >= 4. OVER half failed (-0.74), and T6 requires both, so **T6 fails overall** |
+
+Observations: in UNDER, attention does **not** sparsify at low SNR: train M = 0.27 to 0.37 at rho <= 1 after 1e6 steps, fresh-data selection F_test is at chance (0.03 to 0.04 against 1/T = 0.031), accuracy 0.51 to 0.58. This is the fragility H_A describes, and it appears where Att-SVM is infeasible (0/20 at every rho <= 4), unlike OVER where the loss could always be driven down by memorising a token. At rho = 4, train M = 0.98 and F_test = 0.95 while SVM_plant is infeasible: sparse, correct selection without a separating direction (soft selection), as T5's note anticipated.
+
+**Caveat, reported not fixed (AMENDMENT 3 item 4):** loss is monotone on only 15 to 18 of 20 seeds at rho <= 1, 9/20 at rho = 2, 1/20 at rho = 4, and 20/20 at rho >= 8. Step size 8.0 was tuned on a smaller dev regime (n = 256, T = 16) and is too large for UNDER-test at mid and low rho, so the low-rho M values may reflect step-size oscillation as well as the loss landscape. See AMENDMENT 8 for the sensitivity check.
+
+### AMENDMENT 8 (2026-12-14, after RESULTS 2): step-size sensitivity, exploratory
+Run UNDER-test at eta = 2.0 (monotone on all dev seeds at rho 1 and 8) for rho in {1, 2, 4}, same seeds, 1e6 steps. Labelled exploratory: the RESULTS 2 numbers at eta = 8.0 stay as the scored first run and are not replaced. Reading rule fixed now: if M(rho = 1, B4) at eta = 2 has CI overlapping the eta = 8 CI [0.347, 0.422], the low-rho non-sparsity is not a step-size artefact; if M rises above 0.9 or the loss is monotone on all seeds and M differs by more than 0.1, the eta = 8 low-rho numbers are step-size contaminated and T5/T6 UNDER readings are to be called so.
