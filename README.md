@@ -3,8 +3,8 @@
 ![python](https://img.shields.io/badge/python-3.12%2B-blue) ![mypy](https://img.shields.io/badge/mypy-strict-blue) ![ruff](https://img.shields.io/badge/lint-ruff-informational) ![license](https://img.shields.io/badge/license-MIT-green)
 
 **Question.** Theory says one-layer softmax attention trained by gradient descent converges in direction to a max-margin token selector (the Att-SVM of Tarzanagh et al.). Does that picture describe finite training when the signal is weak, and does it help explain why attention is reported to degrade into an MLP on noisy time series?
-**Result.** On a synthetic planted-token task (pre-registered, scored on held-out seeds), attention does not simply go diffuse at low signal-to-noise. In the regime with few constraints per dimension (OVER) it sparsifies on the training set at every SNR, but on a token that is not the signal: fresh-data selection is near chance up to rho 1 and does not reach 0.9 until rho 4. In the regime with many constraints per dimension (UNDER) it really does stay diffuse at low SNR, and there the Att-SVM does not exist. The feasibility boundary of the Att-SVM has a closed form at zero signal that I derived and that matches pilot simulations; its scored test is still running.
-**Limits.** Synthetic Gaussian data only, nothing here says anything about real markets yet. Several pre-registered predictions failed (below). The closed-form boundary is my own derivation from conic geometry, not yet checked against the literature, and its scored comparison is pending. Stage 2 (real data) has not been run. No independent audit has been done yet.
+**Result.** On a synthetic planted-token task (pre-registered, scored on held-out seeds), attention does not simply go diffuse at low signal-to-noise. In the regime with few constraints per dimension (OVER) it sparsifies on the training set at every SNR, but on a token that is not the signal: fresh-data selection is near chance up to rho 1 and does not reach 0.9 until rho 4. In the regime with many constraints per dimension (UNDER) it really does stay diffuse at low SNR, and there the Att-SVM does not exist. The feasibility boundary of the Att-SVM has a closed form at zero signal that I derived; it matched held-out simulations at dimensions 400 and 800 to within 1%.
+**Limits.** Synthetic Gaussian data only, nothing here says anything about real markets yet. Several pre-registered predictions failed (below). The closed-form boundary is my own derivation from conic geometry, not yet checked against the literature, and it covers zero signal only. Stage 2 (real data) has not been run. No independent audit has been done yet.
 
 Every number below is a row of [CLAIMS.csv](CLAIMS.csv), checked against result files with manifests (git SHA, host, seeds) by `scripts/verify_claims.py`.
 
@@ -61,17 +61,22 @@ A step-size check at 2.0 on the same seeds reproduced the low and mid-rho median
 
 ## A feasibility boundary in closed form
 
-With zero signal, a random token configuration is feasible exactly when `n/d` is below `alpha_c(T) = 1 / delta`, where `delta` is the statistical dimension of the cone of score vectors in which the planted token is the maximum. This comes from the approximate kinematic formula for random subspaces and cones; it gives Cover's value of 2 at `T = 2`. Monte Carlo values:
+With zero signal, a random token configuration is feasible exactly when `n/d` is below `alpha_c(T) = 1 / delta`, where `delta` is the statistical dimension of the cone of score vectors in which the planted token is the maximum. This comes from the approximate kinematic formula for random subspaces and cones; it gives Cover's value of 2 at `T = 2`. I derived it after looking at small-dimension pilot scans, with no fitted parameter, then tested it on fresh seeds at `d = 400` (100 repetitions per point) and `d = 800` (30 repetitions, wider intervals). Empirical 50% crossings against the prediction:
 
-| T | 2 | 4 | 6 | 8 | 12 | 16 |
-|---|---|---|---|---|---|---|
-| predicted alpha_c | 2.000 | 0.924 | 0.679 | 0.570 | 0.458 | 0.399 |
+| T | predicted alpha_c | measured, d = 400 | measured, d = 800 |
+|---|---|---|---|
+| 2 | 2.000 | 1.990 [1.976, 2.009] | 1.988 [1.956, 2.016] |
+| 4 | 0.924 | 0.921 [0.916, 0.928] | 0.918 [0.912, 0.926] |
+| 6 | 0.679 | 0.682 [0.675, 0.688] | |
+| 8 | 0.570 | 0.566 [0.558, 0.574] | 0.566 [0.558, 0.574] |
+| 12 | 0.458 | 0.459 [0.455, 0.463] | |
+| 16 | 0.399 | 0.397 [0.394, 0.400] | 0.398 [0.391, 0.404] |
 
-Pilot simulations at small dimension agreed closely. The scored comparison (held-out seeds at `d = 400` and `800`, pre-registered tolerance in HYPOTHESES.md) is running, so this is not yet a confirmed result. The derivation is mine and unreviewed; the formula is not claimed to be new.
+All pre-registered checks pass (the known-answer check at T = 2, monotonic decrease in T, and agreement within 4%). T = 6 and 12 were held out from the pilot scans. This is a result about Gaussian data with zero signal. It does not cover nonzero signal, which is the case that matters for the training experiments, and the derivation is mine and unreviewed. I do not claim the formula is new.
 
 ## Not done yet
 
-- Scored Stage 1c runs (the phase diagram), and the signal-dependent boundary (the derivation does not cover nonzero signal).
+- The signal-dependent feasibility boundary (nonzero signal): no derivation yet, and the zero-signal formula does not cover it.
 - Stage 2: frozen-embedding and real time-series data, with baselines and a selectability test.
 - Independent blind audit of code and results, a timed `make reproduce`, and the hero charts.
 - Exploratory plans, no results yet: a JEPA-style predictor analogue, quantum resource counts under stated oracle assumptions, structured fast solvers. See `docs/` and the HYPOTHESES amendments.

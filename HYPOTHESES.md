@@ -272,3 +272,15 @@ Source: `results/phase_score_d400.json` (`scripts/10_score_phase.py`), 98.3% boo
 - **L2 check at d = 400: pass.** All six within the pre-registered 4% (the largest error is 0.7%). T = 6 and T = 12 are held-out values for the dev scans. Every predicted value lies inside or within a half-width of the CI.
 - The formula was derived after seeing the d = 50 and d = 100 dev scans and has no fitted parameter (AMENDMENT 9). A pass at d = 400 on fresh seeds is not evidence against that order of events, but it is evidence the formula is not a fit to those scans.
 - Scope: a = 0 only. F3 (signal a > 0) is untested, and the derivation does not cover it.
+
+### RESULTS 3b (2026-12-14): Stage 1c scored at d = 800 (a = 0, 30 reps, seed0 = 1000)
+Source: `results/phase_score_d800.json`. T = 2 and 4 ran on the main machine (host MSI), T = 8 and 16 on the desktop (AMENDMENT 9c; copied back with matching SHA256). Each file keeps its own manifest. 98.3% bootstrap CIs over 30 reps (wide, as pre-announced in AMENDMENT 9b). Duplicate runs of the other machine's shards were started by the two drivers and stopped before completion; no duplicate result was read.
+
+| T | alpha_50 (d = 800) | 98.3% CI | predicted | relative error |
+|---|---|---|---|---|
+| 2 | 1.988 | [1.956, 2.016] | 2.000 | -0.6% |
+| 4 | 0.918 | [0.912, 0.926] | 0.924 | -0.7% |
+| 8 | 0.566 | [0.558, 0.574] | 0.570 | -0.7% |
+| 16 | 0.398 | [0.391, 0.404] | 0.399 | -0.3% |
+
+F1 passes (|1.988 - 2| = 0.012 <= 0.1). F2 passes (strictly decreasing). The 4% formula check passes for all four T. d = 400 and d = 800 estimates agree within their intervals, so no finite-size drift is visible between them. Nothing was missed on the a = 0 boundary. F3 (nonzero signal) remains untested.
