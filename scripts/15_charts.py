@@ -1,0 +1,149 @@
+import json
+import os
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
+INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.edgecolor": MUTED,
+                     "axes.labelcolor": INK, "xtick.color": MUTED, "ytick.color": MUTED,
+                     "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True,
+                     "grid.color": GRID, "grid.linewidth": 0.8, "axes.axisbelow": True,
+                     "figure.facecolor": "white", "axes.facecolor": "white"})
+os.makedirs("charts", exist_ok=True)
+J = lambda p: json.load(open(p))["metrics"]
+
+
+def lab(ax, x, y, s, color, dx=0.0, dy=0.0, ha="left"):
+    ax.text(x + dx, y + dy, s, color=INK, fontsize=9, ha=ha, va="center",
+            bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
+    ax.plot([x], [y], marker="o", ms=0)
+
+
+def phase():
+    th = J("results/phase_theory_a0.json")
+    d4, d8 = J("results/phase_score_d400.json")["per_T"], J("results/phase_score_d800.json")["per_T"]
+    has_f3 = os.path.exists("results/phase_score_f3.json")
+    fig, axs = plt.subplots(1, 2 if has_f3 else 1, figsize=(11 if has_f3 else 6.2, 4.4))
+    ax = axs[0] if has_f3 else axs
+    Ts = sorted(int(t) for t in th)
+    ax.plot(Ts, [th[str(t)]["alpha_c"] for t in Ts], color=INK, lw=1.6, ls=(0, (4, 3)), zorder=2)
+    for src, col, off, nm in ((d4, BLUE, -0.25, "simulated, d = 400"), (d8, ORANGE, 0.25, "simulated, d = 800")):
+        ts = sorted(int(t) for t in src)
+        xs = np.array(ts) * (1 + 0.0) + off
+        y = np.array([src[str(t)]["alpha50"] for t in ts])
+        lo = y - np.array([src[str(t)]["ci_low"] for t in ts])
+        hi = np.array([src[str(t)]["ci_high"] for t in ts]) - y
+        ax.errorbar(xs, y, yerr=[lo, hi], fmt="o", ms=5.5, color=col, ecolor=col, elinewidth=1.4,
+                    capsize=0, mec="white", mew=1.0, zorder=3)
+    ax.set_yscale("log")
+    ax.set_xticks(Ts)
+    ax.set_yticks([0.4, 0.6, 1.0, 2.0])
+    ax.set_yticklabels(["0.4", "0.6", "1.0", "2.0"])
+    ax.set_xlabel("tokens per sequence, T")
+    ax.set_ylabel("feasibility threshold, n / d")
+    ax.set_title("Zero signal: the threshold has a closed form", loc="left", fontsize=11, color=INK)
+    ax.text(0.97, 0.93, "dashed: predicted 1 / delta", transform=ax.transAxes, ha="right", color=INK, fontsize=9)
+    ax.text(0.97, 0.86, "blue: simulated d = 400", transform=ax.transAxes, ha="right", color=BLUE, fontsize=9)
+    ax.text(0.97, 0.79, "orange: simulated d = 800", transform=ax.transAxes, ha="right", color=ORANGE, fontsize=9)
+    if has_f3:
+        f3 = J("results/phase_score_f3.json")["cells"]
+        a = axs[1]
+        pr = np.array([c["predicted"] for c in f3.values()])
+        es = np.array([c["alpha50"] for c in f3.values()])
+        lo = es - np.array([c["ci_low"] for c in f3.values()])
+        hi = np.array([c["ci_high"] for c in f3.values()]) - es
+        m = np.linspace(pr.min() * 0.8, pr.max() * 1.2, 20)
+        a.fill_between(m, m * 0.95, m * 1.05, color=GRID, lw=0)
+        a.plot(m, m, color=INK, lw=1.2, ls=(0, (4, 3)))
+        a.errorbar(pr, es, yerr=[lo, hi], fmt="o", ms=5.5, color=BLUE, ecolor=BLUE, elinewidth=1.4,
+                   capsize=0, mec="white", mew=1.0)
+        for k, c in f3.items():
+            a.text(c["predicted"] * 1.04, c["alpha50"] * 0.93, k, fontsize=7.5, color=MUTED)
+        a.set_xscale("log")
+        a.set_yscale("log")
+        a.set_xlabel("predicted threshold, n / d")
+        a.set_ylabel("simulated threshold, n / d (d = 400)")
+        a.set_title("With signal rho: predicted against simulated", loc="left", fontsize=11, color=INK)
+        a.text(0.03, 0.93, "grey band: +-5%", transform=a.transAxes, color=MUTED, fontsize=9)
+        a.text(0.03, 0.86, "labels: T/rho", transform=a.transAxes, color=MUTED, fontsize=9)
+    fig.tight_layout()
+    fig.savefig("charts/phase_boundary.png", dpi=170)
+    plt.close(fig)
+
+
+def selection():
+    O, U = J("results/over_score.json")["per_rho"], J("results/under_score.json")["per_rho"]
+    fig, axs = plt.subplots(1, 2, figsize=(11, 4.4), sharey=True)
+    for ax, P, ttl, T, thr in ((axs[0], O, "OVER regime (n = 48, T = 24, d = 96)", 24, (1, 2)),
+                               (axs[1], U, "UNDER regime (n = 512, T = 32, d = 8)", 32, (4, 8))):
+        rhos = sorted(float(r) for r in P)
+        ax.axvspan(thr[0], thr[1], color=GRID, lw=0)
+        for key, col, nm in (("M@1000000", BLUE, "train"), ("F_test@1000000", ORANGE, "fresh")):
+            y = np.array([P[str(r)][key]["median"] for r in rhos])
+            lo = y - np.array([P[str(r)][key]["ci_low"] for r in rhos])
+            hi = np.array([P[str(r)][key]["ci_high"] for r in rhos]) - y
+            ax.plot(rhos, y, color=col, lw=2.0, zorder=3)
+            ax.errorbar(rhos, y, yerr=[lo, hi], fmt="o", ms=5.5, color=col, ecolor=col, elinewidth=1.2,
+                        capsize=0, mec="white", mew=1.0, zorder=4)
+        ax.axhline(1 / T, color=MUTED, lw=1.0, ls=(0, (2, 3)))
+        ax.text(0.105, 1 / T + 0.025, "chance (1 / T)", color=MUTED, fontsize=8.5)
+        ax.set_xscale("log")
+        ax.set_xticks([0.1, 0.25, 0.5, 1, 2, 4, 8, 16] if "UNDER" in ttl else [0.1, 0.25, 0.5, 1, 2, 4, 8])
+        ax.set_xticklabels(["0.1", "0.25", "0.5", "1", "2", "4", "8", "16"][: (8 if "UNDER" in ttl else 7)])
+        ax.set_xlabel("signal-to-noise, rho")
+        ax.set_title(ttl, loc="left", fontsize=11, color=INK)
+        ax.set_ylim(-0.03, 1.05)
+        ax.text(np.sqrt(thr[0] * thr[1]), 0.42, "Att-SVM\nbecomes\nfeasible", ha="center", color=MUTED, fontsize=8.5)
+    axs[0].set_ylabel("fraction of attention / selections")
+    axs[0].text(0.12, 0.93, "blue: attention mass on top token (training data)", color=BLUE, fontsize=9)
+    axs[0].text(0.12, 0.86, "orange: picks the signal token (fresh data)", color=ORANGE, fontsize=9)
+    fig.tight_layout()
+    fig.savefig("charts/selection_vs_snr.png", dpi=170)
+    plt.close(fig)
+
+
+def stage2b():
+    m = J("results/stage2b_test.json")
+    fig, axs = plt.subplots(1, 2, figsize=(11, 4.4))
+    ax = axs[0]
+    arms = [("A1", "attention (theory form)"), ("A2", "attention (learned)"), ("B1", "mean-pool logistic"),
+            ("B2", "flat logistic"), ("B3", "MLP")]
+    for i, (k, nm) in enumerate(arms):
+        e = m[k]
+        y = 100 * e["acc_minus_majority"]
+        col = BLUE if k.startswith("A") else ORANGE
+        ax.plot([100 * e["ci99_low"], 100 * e["ci99_high"]], [i, i], color=col, lw=2.0, solid_capstyle="butt")
+        ax.plot([y], [i], "o", ms=6.5, color=col, mec="white", mew=1.0, zorder=3)
+    ax.axvline(0, color=INK, lw=1.2)
+    ax.set_yticks(range(5))
+    ax.set_yticklabels([nm for _, nm in arms])
+    ax.invert_yaxis()
+    ax.set_xlabel("test accuracy minus majority-class accuracy, percentage points\n(99% month-block intervals)")
+    ax.set_title("No arm beats always-predicting-up", loc="left", fontsize=11, color=INK)
+    ax.text(0.02, 0.93, "blue: attention", transform=ax.transAxes, color=BLUE, fontsize=9)
+    ax.text(0.02, 0.86, "orange: baselines", transform=ax.transAxes, color=ORANGE, fontsize=9)
+    ax = axs[1]
+    nbs = sorted(int(k) for k in m["R2"])
+    for key, col, nm in (("real", BLUE, "real returns"), ("gauss", ORANGE, "Gaussian null"), ("perm", AQUA, "labels permuted")):
+        y = np.array([m["R2"][str(n)][key]["frac"] for n in nbs])
+        ax.plot(nbs, y, color=col, lw=2.0, marker="o", ms=5.5, mec="white", mew=1.0)
+    ax.set_xlabel("batch size (samples whose selections must agree)")
+    ax.set_ylabel("fraction with a feasible Att-SVM")
+    ax.set_title("Real tokens vs random tokens", loc="left", fontsize=11, color=INK)
+    ax.text(0.98, 0.93, "blue: real returns", transform=ax.transAxes, ha="right", color=BLUE, fontsize=9)
+    ax.text(0.98, 0.86, "orange: Gaussian null", transform=ax.transAxes, ha="right", color=ORANGE, fontsize=9)
+    ax.text(0.98, 0.79, "aqua: real tokens, labels permuted", transform=ax.transAxes, ha="right", color="#007a63", fontsize=9)
+    fig.tight_layout()
+    fig.savefig("charts/stage2b.png", dpi=170)
+    plt.close(fig)
+
+
+phase()
+selection()
+stage2b()
+print("charts written")
