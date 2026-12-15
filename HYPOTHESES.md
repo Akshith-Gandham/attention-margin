@@ -516,3 +516,40 @@ A fresh agent audited the code, `results/` and this file. Corrections and relabe
 7. **AMENDMENT 13 NOTE (audit m8).** The 2D CGMT program matched exact SVM solves on three of four spot cells (norm within 2.2%); at $T = 8$, $\rho = 1$, $\alpha = 0.3$ the program norm is 9.6% below the solves (about two standard errors), which exceeds the 5% criterion of check C1 and is open until C1 is run at larger $d$.
 No prediction, tolerance or kill rule is changed by this entry. Open items and proposed follow-ups are listed in `docs/AUDIT_1.md`.
 
+### AMENDMENT 15 (DRAFT, 2026-12-15): Stage 2B version 2, a fair re-test on fresh data
+**Status: DRAFT. Not in force until the user approves it; once approved it is committed before any new data are fetched or any code is written for it. No code has been written and no new data have been read under this draft.** It answers audit findings M5 and m1 (`docs/AUDIT_1.md`) and changes nothing in RESULTS 4, which stays as the version-1 record.
+
+**Disclosure.** I have seen the version-1 test results (all five arms at or below the majority baseline on 20 test tickers, 2019 to 2024). Because stock moves are strongly correlated across tickers, new tickers over the same dates would not be independent evidence, so the confirmatory data below are in a new time period. Priors written here are therefore not blind to version 1: I expect the version-1 conclusion (no detectable edge) to survive.
+
+**1. What was unfair in version 1 (audit M5).** (a) Arm A1 has no intercept and cannot represent the 52.7% up-day rate; A2 and B1 to B3 have one. (b) "Equal tuning" meant six configurations per arm, but A1 trained for 3000 GD steps and the others for a fixed 15 epochs with no early stopping. (c) Validation log loss differed between grid cells by about $10^{-5}$ to $10^{-4}$, so the chosen configuration was close to noise. (d) One training seed per arm; the bootstrap ignored training randomness. (e) Accuracy against majority has little power when every model is near the constant predictor.
+
+**2. Arms (all fitted with logistic loss on the same standardised tokens).**
+- A1-theory: the existing fixed-head, fixed-direction attention (no intercept). Kept so that version 1 is comparable.
+- A1b: the same plus one learned scalar intercept (full-batch GD, intercept initialised at 0).
+- A2, B1, B2, B3: as in version 1 (each with its own learned bias).
+- C0: the constant predictor, logit = log-odds of the training up-day fraction. It is the reference for every comparison.
+
+**3. Equal tuning, fixed now.** Every arm gets exactly 18 configurations, scored by mean validation log loss over 3 training seeds (A1-theory and A1b are deterministic, so one fit). Adam arms: learning rate $\{10^{-3}, 3 \times 10^{-3}, 10^{-2}\}$, weight decay $\{0, 10^{-3}\}$, maximum epochs $\{5, 15, 40\}$, with the epoch of best validation log loss kept within each fit (early stopping, patience 5). GD arms: learning rate $\{0.5, 2, 8\}$, ridge $\{0, 10^{-2}\}$, steps $\{300, 1000, 3000\}$. Ties within $10^{-4}$ in mean validation log loss are broken toward the smaller learning rate, then the smaller step budget. Dev data: the 20 version-1 dev tickers, train 2010-01-01 to 2015-12-31, validate 2016-01-01 to 2018-12-31. No test-period or fresh-ticker data are used for tuning.
+
+**4. Positive control, run on dev data before any confirmatory data are fetched.** Keep the real dev windows and replace the labels by $y = \mathrm{sign}(\kappa\, z + \varepsilon)$ where $z$ is the standardised return of the last token, $\varepsilon \sim \mathcal{N}(0, 1)$, and $\kappa = 0.126$, which gives a Bayes accuracy of 0.54. Repeat with 20 label draws. Each arm is scored by whether its validation log loss is below C0's with the same month-block bootstrap used below. An arm detects the planted edge in at least 16 of 20 draws, or it is marked "underpowered" and its null result on real data is not interpreted. This tells the reader what size of edge the design could have seen.
+
+**5. Confirmatory data.**
+- Tickers (40): the 20 version-1 test tickers (AMZN GOOGL V MA UNH CVX BAC WFC DIS NKE ABT TMO COST CMCSA ADBE TXN QCOM LOW MDT HON) and 20 new tickers named now, before their returns are read: AMGN BA BMY CAT DE GILD GS LMT MMM MO NEE NVDA SBUX TGT UNP UPS USB MS AXP CVS.
+- Training window: 2010-01-01 to 2018-12-31, no refit (as version 1; the models are stale by design). Configurations come from section 3.
+- **Primary test window: 2025-01-01 to the last complete trading day on the fetch date, which is recorded in the manifest.** I have not read any 2025 or later returns. Secondary (exploratory, labelled so): the new 20 tickers over 2019-01-01 to 2024-12-30, and the old 20 over 2025 onward alone.
+- Fetch: Yahoo through `yfinance`, same as version 1; the new fetch downloads data from an external service and needs the user's yes first. Checksums go in the manifest, since Yahoo can revise history.
+
+**6. Metrics and intervals.** Primary: log loss minus C0's log loss (negative means better than the constant), per arm, with a 99.17% month-block bootstrap interval (calendar months resampled across tickers; 10,000 resamples; Bonferroni over the 6 arms A1-theory, A1b, A2, B1, B2, B3). Neural arms are trained with 20 seeds; the bootstrap is conditional on those fitted models, and the standard deviation across seeds is reported next to each interval. Secondary: accuracy minus majority, and AUC. An "edge" is claimed for an arm only if the primary interval lies entirely below 0 and the arm passed the positive control.
+
+**7. Predictions, set before any confirmatory data are read (probabilities in brackets).**
+- V1. No arm has a primary interval entirely below 0 [80%]. If one does, it is reported with the survivorship caveat, and treated as unreplicated until a second window agrees.
+- V2. A1b has lower test log loss than A1-theory by at least $5 \times 10^{-4}$ [65%], which would mean part of version 1's A1 deficit was the missing intercept.
+- V3. The best attention arm (A1b or A2) is not better than the best of B1 to B3 by more than the larger of the two intervals' half-widths [75%].
+- V4. All six arms pass the positive control [70%]. An arm that fails is dropped from V1 to V3 and listed as underpowered.
+- V5. The standard deviation across training seeds of any Adam arm's test log loss is below $10^{-3}$ [70%]. If not, version 1's one-seed comparison was unreliable and that is reported.
+- Kill: if no arm passes the positive control, the design cannot see a 54% edge and no "no edge" statement is made.
+
+**8. Not covered, and not claimed.** No SNR dependence is tested on real data (there is no SNR proxy for returns). No trading result or edge claim. Survivorship bias applies to all 40 tickers. Other horizons, features, and the order-book and text stages are untouched.
+
+**9. What changes elsewhere.** Nothing in T1 to T6, F1 to F3, G1, R1 to R4 or RESULTS 1 to 5. Version 2 results will be recorded as RESULTS 6 with misses, and the README's Stage 2B section will report both versions.
+
