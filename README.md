@@ -2,18 +2,7 @@
 
 ![python](https://img.shields.io/badge/python-3.12%2B-blue) ![mypy](https://img.shields.io/badge/mypy-strict-blue) ![ruff](https://img.shields.io/badge/lint-ruff-informational) ![license](https://img.shields.io/badge/license-MIT-green)
 
-## Theory Notes
-
-The complete derivations, proofs, and proof status for every claim are in **[docs/THEORY_NOTES.md](docs/THEORY_NOTES.md)**. It covers:
-
-- **Section 1:** Zero-signal feasibility boundary $\alpha_c(T) = 1/\delta(C_T^\circ)$ and the star-cone isotonic scaling $\delta(C_T^\circ) = 2\ln T - 3\ln(2\ln T) + O(1)$
-- **Section 2:** Nonzero-signal feasibility $\alpha_c(\rho, T) = [\min_{\tau \ge 0} f(\tau)]^{-1}$ via CGMT (Theorem 2), with proofs for why the value coordinate drops out and why any key signal strictly raises the threshold
-- **Section 3:** Exact 2D convex program for the Att-SVM norm, key alignment, and fresh-data selection limit (Theorem 3)
-- **Section 4:** Soft-margin Att-SVM CGMT for all $\alpha > 0$ (Theorem 4), including the $\tilde{C} \to \infty$ recovery of Section 3
-- **Section 5:** Mechanisms behind empirical observations (OVER sparsity, Stage 2B excess feasibility, Stage 2D gate vacuity)
-- **Section 6:** Verification status and exploratory spot checks
-
-Each result is labeled **Proved (paper-level)** or **Heuristic / Open**. Not yet independently audited.
+**Theory Notes** — full derivations, proofs and proof status for every claim: [wiki tab](https://github.com/Akshith-Gandham/attention-margin/wiki/Theory-Notes) · [source `docs/THEORY_NOTES.md`](docs/THEORY_NOTES.md). Sections 1–6 cover the zero-signal and signal-shifted feasibility boundaries, the 2D norm/alignment limits, the soft-margin CGMT, and the mechanisms behind the empirical results; each result is labelled **Proved (paper-level)** or **Heuristic / Open**, none yet independently audited.
 
 ---
 

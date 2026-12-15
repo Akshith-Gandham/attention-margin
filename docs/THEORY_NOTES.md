@@ -2,6 +2,8 @@
 
 Derivations and proofs accompanying `HYPOTHESES.md` (`AMENDMENT 9`, `11`, `13`, `13a`, `13b`).
 
+*This file is the source of truth. It is mirrored to the repository wiki (the "Theory Notes" tab) by `make wiki`, which overwrites the wiki page — so edit this file, not the wiki.*
+
 **Status labels used throughout:**
 * **Proved (paper-level):** Self-contained argument under the Gaussian fixed-query model, checked once by a second reader (not machine-verified and not externally refereed).
 * **Heuristic / Open:** Unproved mechanism, finite-$d$ hypothesis, or conjecture pending further tests.
