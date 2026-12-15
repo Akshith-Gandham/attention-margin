@@ -4,7 +4,22 @@
 
 **Question.** Theory says one-layer softmax attention trained by gradient descent converges in direction to a max-margin token selector (the Att-SVM of Tarzanagh et al.). Does that picture describe finite training when the signal is weak, and does it help explain why attention is reported to degrade into an MLP on noisy time series?
 **Result.** On a synthetic planted-token task (pre-registered, scored on held-out seeds), attention does not simply go diffuse at low signal-to-noise. In the regime with few constraints per dimension (OVER) it sparsifies on the training set at every SNR, but on a token that is not the signal: fresh-data selection is near chance up to $\rho = 1$ and does not reach 0.9 until $\rho = 4$. In the regime with many constraints per dimension (UNDER) it really does stay diffuse at low SNR, and there the Att-SVM does not exist. The feasibility boundary of the Att-SVM has a closed form at zero signal and a formula with signal, both derived here; all eight pre-registered signal cells landed within 1.2% of the prediction, including two held-out cells. On raw daily stock returns (40 large caps, 2019 to 2024), no model I tried, attention or otherwise, beats the majority-class baseline.
-**Limits.** Synthetic Gaussian data for every theory claim. Under i.i.d. Gaussian tokens and a fixed query, the zero-signal boundary ($\alpha_c(T)$), the nonzero-signal CGMT boundary ($\alpha_c(\rho, T)$), and the 2D norm/alignment limits have asymptotic and high-probability proofs in [docs/THEORY_NOTES.md](docs/THEORY_NOTES.md) (Sections 1–3 and 7; not yet independently audited). Literature comparisons are in [docs/PRIOR_ART.md](docs/PRIOR_ART.md). Several pre-registered training predictions failed (below), and the finite-$d$ `-2/d` shift (`C1b`) and Stage 1/2B mechanism explanations remain untested heuristics. The real-data study is raw daily returns only, with survivorship bias; frozen text embeddings and order-book data (Stage 2A and 2C) have not been run.
+## Theory Notes
+
+The complete derivations, proofs, and proof status for every claim are in **[docs/THEORY_NOTES.md](docs/THEORY_NOTES.md)**. It covers:
+
+- **Section 1:** Zero-signal feasibility boundary $\alpha_c(T) = 1/\delta(C_T^\circ)$ and the star-cone isotonic scaling $\delta(C_T^\circ) = 2\ln T - 3\ln(2\ln T) + O(1)$
+- **Section 2:** Nonzero-signal feasibility $\alpha_c(\rho, T) = [\min_{\tau \ge 0} f(\tau)]^{-1}$ via CGMT (Theorem 2), with proofs for why the value coordinate drops out and why any key signal strictly raises the threshold
+- **Section 3:** Exact 2D convex program for the Att-SVM norm, key alignment, and fresh-data selection limit (Theorem 3)
+- **Section 4:** Soft-margin Att-SVM CGMT for all $\alpha > 0$ (Theorem 4), including the $\tilde{C} \to \infty$ recovery of Section 3
+- **Section 5:** Mechanisms behind empirical observations (OVER sparsity, Stage 2B excess feasibility, Stage 2D gate vacuity)
+- **Section 6:** Verification status and exploratory spot checks
+
+Each result is labeled **Proved (paper-level)** or **Heuristic / Open**. Not yet independently audited.
+
+---
+
+**Limits.** Synthetic Gaussian data for every theory claim. Under i.i.d. Gaussian tokens and a fixed query, the zero-signal boundary ($\alpha_c(T)$), the nonzero-signal CGMT boundary ($\alpha_c(\rho, T)$), and the 2D norm/alignment limits have asymptotic and high-probability proofs in [docs/THEORY_NOTES.md](docs/THEORY_NOTES.md) (Sections 1–4; not yet independently audited). Literature comparisons are in [docs/PRIOR_ART.md](docs/PRIOR_ART.md). Several pre-registered training predictions failed (below), and the finite-$d$ `-2/d` shift (`C1b`) and Stage 1/2B mechanism explanations remain untested heuristics. The real-data study is raw daily returns only, with survivorship bias; frozen text embeddings and order-book data (Stage 2A and 2C) have not been run.
 
 Every number below is a row of [CLAIMS.csv](CLAIMS.csv), checked against result files with manifests (git SHA, host, seeds) by `scripts/verify_claims.py`.
 
