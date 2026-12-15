@@ -33,14 +33,15 @@ cells, files = {}, []
 for f in sorted(glob.glob(f"{args.dir}/T*_rho*_d400.json")):
     d = json.load(open(f))
     c = d["manifest"]["config"]
-    key = f"{c['T']}/{c['rho']:g}".replace("/1", "/1.0") if False else f"{c['T']}/{float(c['rho'])}"
-    key = key if key in pred else f"{c['T']}/{int(c['rho']) if float(c['rho']).is_integer() else c['rho']}"
+    pk = f"{c['T']}/{float(c['rho'])}"
+    pk = pk if pk in pred else f"{c['T']}/{int(c['rho']) if float(c['rho']).is_integer() else c['rho']}"
+    key = f"T{c['T']}_rho{float(c['rho']):g}"
     al = d["metrics"]["alphas"]
     flags = np.array([d["metrics"]["flags"][str(i)] for i in range(len(al))], dtype=float)
     est = a50(al, flags.mean(axis=1))
     bs = np.array([a50(al, np.array([rng.choice(r, len(r)).mean() for r in flags])) for _ in range(args.boot)])
     bs = bs[np.isfinite(bs)]
-    p = pred[key]
+    p = pred[pk]
     cells[key] = {"T": c["T"], "rho": float(c["rho"]), "alpha50": est, "ci_low": float(np.percentile(bs, LO)),
                   "ci_high": float(np.percentile(bs, HI)), "predicted": p, "rel_error": (est - p) / p,
                   "within_5pct": bool(abs(est - p) <= 0.05 * p), "host": d["manifest"]["host"], "reps": int(flags.shape[1])}
