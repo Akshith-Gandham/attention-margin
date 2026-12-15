@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import platform
 import socket
 import subprocess
@@ -25,11 +26,14 @@ def _git(args: list[str]) -> str:
 
 def build_manifest(config: dict[str, Any], seeds: list[int], wall_seconds: float,
                    device: str = "cpu", data_sha256: str = "") -> dict[str, Any]:
-    """Git SHA, dirty flag, host, device, library versions, threads, seeds, config hash."""
+    """Git SHA (ATTN_GIT_SHA overrides when no repo), dirty flag, host, device, versions, seeds."""
     cfg_json = json.dumps(config, sort_keys=True)
+    env_sha = os.environ.get("ATTN_GIT_SHA", "")
+    sha = env_sha or _git(["rev-parse", "--short", "HEAD"])
+    dirty = os.environ.get("ATTN_GIT_DIRTY") == "1" if env_sha else bool(_git(["status", "--porcelain"]))
     return {
-        "git_sha": _git(["rev-parse", "--short", "HEAD"]),
-        "dirty": bool(_git(["status", "--porcelain"])),
+        "git_sha": sha,
+        "dirty": dirty,
         "host": socket.gethostname(),
         "device": device,
         "platform": platform.platform(),
