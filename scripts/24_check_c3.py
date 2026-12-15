@@ -32,10 +32,12 @@ def predict(cell):
     rho, c = cell
     pr = cgmt.soft_program(A["alpha"], rho, A["T"], c, 4000, 1)
     pr2 = cgmt.soft_program(A["alpha"], rho, A["T"], c, 4000, 2)
-    out = {"c": pr.c, "r": pr.r, "norm": pr.norm, "cos": pr.cos, "norm_seed2": pr2.norm, "cos_seed2": pr2.cos,
-           "collapse": bool(pr.c**2 + pr.r**2 < 1e-6)}
-    out["F_test"] = cgmt.selection_pred(rho, pr.cos, A["T"])
-    out["acc_beta1"] = cgmt.accuracy_pred(rho, pr.norm, pr.cos, A["T"], 1.0)
+    collapsed = bool(pr.c**2 + pr.r**2 < 1e-6)
+    out = {"c": pr.c, "r": pr.r, "norm": pr.norm, "cos": 0.0 if collapsed else pr.cos,
+           "norm_seed2": pr2.norm, "cos_seed2": pr2.cos, "collapse": collapsed}
+    out["F_test"] = 1.0 / A["T"] if collapsed else cgmt.selection_pred(rho, pr.cos, A["T"])
+    out["acc_beta1"] = cgmt.accuracy_pred(rho, 0.0 if collapsed else pr.norm,
+                                          0.0 if collapsed else pr.cos, A["T"], 1.0)
     return f"rho{rho:g}_C{c:g}", out
 
 
@@ -49,7 +51,11 @@ def run_a(job):
     if p is None:
         return job, None
     nrm = float(np.linalg.norm(p))
-    return job, {"norm": nrm, "cos": float(p[1] / nrm) if nrm > 0 else 0.0,
+    if nrm < 1e-6:
+        p_eff = np.zeros_like(p)
+        return job, {"norm": nrm, "cos": 0.0, "F_test": 1.0 / A["T"],
+                     "acc_beta1": readout_accuracy(test.X, test.y, v, p_eff, 1.0)}
+    return job, {"norm": nrm, "cos": float(p[1] / nrm),
                  "F_test": selection_rate(test.X, p, test.q),
                  "acc_beta1": readout_accuracy(test.X, test.y, v, p, 1.0)}
 
