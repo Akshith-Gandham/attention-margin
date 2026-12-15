@@ -13,7 +13,7 @@ def lookup(path, spec):
     with open(path) as f:
         d = json.load(f)
     cur = d["metrics"]
-    for k in spec.split("."):
+    for k in (spec.split("/") if "/" in spec else spec.split(".")):
         cur = cur[k]
     return float(cur), d.get("manifest")
 
