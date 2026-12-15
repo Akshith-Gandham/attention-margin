@@ -331,3 +331,20 @@ A1 attention in the theory form (fixed head on the return feature, fixed query o
 - R3 (sparsity): the A1 model trained on the test training window has median top-token attention mass at most 0.5 on the test samples and within 0.10 of a control trained on permuted labels [70%].
 - R4 (no attention-specific effect): A1 and A2 test accuracy is not above the best of B1 to B3 by more than 1 point [75%].
 Kill: K4 does not trigger because the Att-SVM is feasible for small batches in R2; if feasibility is below 5% at n_b = 1, the alignment analysis is not run and R1, R3, R4 are still reported.
+
+### RESULTS 4 (2026-12-14): Stage 2B scored once (AMENDMENT 12)
+Source: `results/stage2b_test.json`, dev tuning `results/stage2b_dev.json`. Test tickers (20), 2019-01-01 to 2024-12-30, 30,099 test samples, 44,964 training samples (2010 to 2018). Majority-class accuracy 0.527 (up-days). One training seed per arm. The manifest shows dirty = True because the untracked in-progress F3 sweep files were in the tree; a clean-tree rerun is planned and its numbers must be identical.
+
+| Arm | Test accuracy | minus majority | 99% month-block CI of the difference |
+|---|---|---|---|
+| A1 attention, theory form | 0.5167 | -0.0105 | [-0.0214, 0.0006] |
+| A2 attention, learned head | 0.5256 | -0.0016 | [-0.0084, 0.0050] |
+| B1 mean-pool logistic | 0.5236 | -0.0036 | [-0.0105, 0.0032] |
+| B2 flattened logistic | 0.5198 | -0.0074 | [-0.0200, 0.0056] |
+| B3 MLP | 0.5079 | -0.0192 | [-0.0403, 0.0018] |
+
+- **R1 passes.** No arm beats the majority baseline; every interval's upper bound is below +0.6 points. Every arm's point estimate is below the baseline. Honest reading: on this window, raw daily OHLCV tokens give no detectable direction signal for any arm, attention included.
+- **R4 passes.** A1 is 0.7 points below the best of B1 to B3; A2 is 0.2 points above it. No attention-specific effect.
+- **R3 passes.** Median top-token attention mass of A1 is 0.145 against 0.111 for the permuted-label control (uniform would be 0.05, so mildly peaked, nowhere near selecting one token).
+- **R2 passes on the pre-registered point rule, with a caveat.** Feasible fraction of the score-argmax Att-SVM (real / Gaussian null / permuted labels): n_b = 1: 1.00 / 1.00 / 1.00; 2: 0.725 / 0.705 / 0.740; 3: 0.395 / 0.325 / 0.398; 4: 0.245 / 0.152 / 0.240; 6: 0.077 / 0.040 / 0.072. Real minus Gaussian is at most 0.092, inside the 0.10 tolerance but close to it; real is above the Gaussian null at n_b = 3, 4 and 6 and the null at n_b = 4 lies outside the real curve's 99% Wilson interval [0.194, 0.304]. Real minus permuted-label is at most 0.015. So the labels do not matter for feasibility: the excess over Gaussian is a property of the tokens (heavy tails and dependence), not of any label signal. I had given 30% to a deviation of this kind.
+- Not tested here and not claimed: 2A (text embeddings), 2C, any trading edge, robustness to other horizons, tickers or feature sets. Survivorship bias applies (AMENDMENT 12).
