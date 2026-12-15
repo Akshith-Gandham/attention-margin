@@ -230,3 +230,6 @@ Timing (not a result): one feasibility LP at d = 800, T = 16, n = 320 took about
 - d = 800: T in {2, 4, 8, 16}, 7-point grid at {0.90, 0.95, 0.98, 1.00, 1.02, 1.05, 1.10} times predicted alpha_c, 30 reps, seed0 = 1000. Its bootstrap CIs will be wide; the 0.04 tolerance is judged on the point estimate and the CI is shown.
 - Held-out T = 6, 12 are scored at d = 400 only.
 Everything else in AMENDMENT 9 stands. Per-file manifests may show dirty = True because earlier outputs of the same batch are untracked while later ones run; code is unchanged.
+
+### RESULTS 2c (2026-12-14): eta = 2.0 sensitivity at rho = 4 (completes AMENDMENT 8)
+The rho = 4 run was rerun with 4 workers after the earlier kill. Loss monotone on 20/20 seeds. Median M = 0.9824 (eta 2.0) against 0.9833 (eta 8.0), median F_test 0.9513 against 0.954; per-seed max |dM| = 0.017, max |dF_test| = 0.009. Same conclusion as rho 1 and 2: the UNDER-test low and mid-rho behaviour is not a step-size artefact. T5 and T6 readings are unchanged.
