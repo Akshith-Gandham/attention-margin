@@ -4,7 +4,7 @@
 
 **Question.** Theory says one-layer softmax attention trained by gradient descent converges in direction to a max-margin token selector (the Att-SVM of Tarzanagh et al.). Does that picture describe finite training when the signal is weak, and does it help explain why attention is reported to degrade into an MLP on noisy time series?
 **Result.** On a synthetic planted-token task (pre-registered, scored on held-out seeds), attention does not simply go diffuse at low signal-to-noise. In the regime with few constraints per dimension (OVER) it sparsifies on the training set at every SNR, but on a token that is not the signal: fresh-data selection is near chance up to $\rho = 1$ and does not reach 0.9 until $\rho = 4$. In the regime with many constraints per dimension (UNDER) it really does stay diffuse at low SNR, and there the Att-SVM does not exist. The feasibility boundary of the Att-SVM has a closed form at zero signal and a formula with signal, both derived here; all eight pre-registered signal cells landed within 1.2% of the prediction, including two held-out cells. On raw daily stock returns (40 large caps, 2019 to 2024), no model I tried, attention or otherwise, beats the majority-class baseline.
-**Limits.** Synthetic Gaussian data for every theory claim. The closed form and the signal formula are my own heuristic derivations from conic geometry and Gordon-style comparison, not proved and not yet checked against the literature. Several pre-registered training predictions failed (below). The real-data study is raw daily returns only, with survivorship bias; frozen text embeddings and order-book data (Stage 2A and 2C) have not been run. No independent audit has been done yet.
+**Limits.** Synthetic Gaussian data for every theory claim. The zero-signal formula is grounded in conic integral geometry (Amelunxen et al. 2014) via Farkas polarity, while the nonzero-signal CGMT derivation has a compactification proof outline in [docs/THEORY_NOTES.md](docs/THEORY_NOTES.md) pending one uniform-concentration lemma (so it is not yet a fully formalised theorem). Literature comparisons are in [docs/PRIOR_ART.md](docs/PRIOR_ART.md). Several pre-registered training predictions failed (below). The real-data study is raw daily returns only, with survivorship bias; frozen text embeddings and order-book data (Stage 2A and 2C) have not been run. No independent audit has been done yet.
 
 Every number below is a row of [CLAIMS.csv](CLAIMS.csv), checked against result files with manifests (git SHA, host, seeds) by `scripts/verify_claims.py`.
 
@@ -76,11 +76,11 @@ With zero signal, a random token configuration is feasible exactly when $n/d$ is
 | 12 | 0.458 | 0.459 [0.455, 0.463] | |
 | 16 | 0.399 | 0.397 [0.394, 0.400] | 0.398 [0.391, 0.404] |
 
-All pre-registered checks pass (the known-answer check at $T = 2$, monotonic decrease in $T$, and agreement within 4%). $T = 6$ and 12 were held out from the pilot scans. The derivation is mine and unreviewed, and I do not claim the formula is new.
+All pre-registered checks pass (the known-answer check at $T = 2$, monotonic decrease in $T$, and agreement within 4%). $T = 6$ and 12 were held out from the pilot scans. See [docs/THEORY_NOTES.md](docs/THEORY_NOTES.md) for the Farkas-polarity strict-feasibility formulation and the star-cone isotonic scaling $\delta(C_T^\circ) = 2\ln T - 3\ln(2\ln T) + O(1)$, showing why capacity shrinks logarithmically rather than linearly in $T$. I do not claim the zero-signal formula is new.
 
 ## With signal: the same boundary, shifted
 
-With a planted key signal $\rho$ the zero-signal argument breaks, because the signal shifts the planted token in one coordinate. I derived a formula by Gordon-style comparison (heuristic, not a proof): $\alpha_c(\rho, T) = 1 / \min_{\tau \ge 0} \mathbb{E}\lVert \Pi_{C^\circ}(g - B_\tau)\rVert^2$, where $B_\tau$ is the signal shift. I checked it on development seeds at $d = 100$ first, wrote the predictions and the 5% tolerance into [HYPOTHESES.md](HYPOTHESES.md) (AMENDMENT 11), then scored it once at $d = 400$ with 60 repetitions per grid point, including two cells the formula was never tuned on.
+With a planted key signal $\rho$ the zero-signal argument breaks, because the signal shifts the planted token in one coordinate. I derived a formula by Gordon-style comparison (CGMT): $\alpha_c(\rho, T) = 1 / \min_{\tau \ge 0} \mathbb{E}\lVert \Pi_{C^\circ}(g - B_\tau)\rVert^2$, where $B_\tau$ is the signal shift (proof outline, 2D norm/margin/alignment extension, and soft-margin variant in [docs/THEORY_NOTES.md](docs/THEORY_NOTES.md) and `AMENDMENT 13`). I checked it on development seeds at $d = 100$ first, wrote the predictions and the 5% tolerance into [HYPOTHESES.md](HYPOTHESES.md) (AMENDMENT 11), then scored it once at $d = 400$ with 60 repetitions per grid point, including two cells the formula was never tuned on.
 
 | $T$ | $\rho$ | predicted | measured | 98.3% CI | error |
 |---|---|---|---|---|---|
@@ -93,7 +93,7 @@ With a planted key signal $\rho$ the zero-signal argument breaks, because the si
 | 8 | 2 | 1.4625 | 1.4534 | [1.4406, 1.4747] | -0.6% |
 | 12 | 1 (held out) | 0.5622 | 0.5674 | [0.5493, 0.5754] | +0.9% |
 
-All eight are within the pre-registered 5% (F3a pass), and the threshold rises with $\rho$ in the two $T$ values that have three cells (F3b pass). Seven of eight measured values are below the prediction (mean error about -0.5%), a small possible bias. It is one dimension, Gaussian tokens and a fixed query, so it says nothing about correlated tokens or other $d$.
+All eight are within the pre-registered 5% (F3a pass), and the threshold rises with $\rho$ in the two $T$ values that have three cells (F3b pass). Seven of eight measured values are below the prediction (mean error about -0.5%), which is consistent with, but does not confirm, a finite-$d$ effective noise dimension shift of $(d - 2)/d - 1 = -0.50\%$ (the errors are also about 2.4 standard errors from zero; check `C1b` in [HYPOTHESES.md](HYPOTHESES.md) is the real test). It is one dimension, Gaussian tokens and a fixed query, so it says nothing about correlated tokens or other $d$.
 
 ## Raw stock returns: nothing to select
 
@@ -115,10 +115,10 @@ No arm beats the majority baseline and every interval includes zero. Attention i
 ## Not done yet
 
 - Stage 2A: frozen text embeddings (needs an encoder download I have not chosen or licence-checked) and Stage 2C: order-book data. Stage 2B only is done.
-- The selectability test (a convex check of whether a window has a selectable token) is specified but not calibrated or built.
+- The selectability gate (revised in `AMENDMENT 13` from vacuous per-window binary feasibility to normalized margin width or multi-window slack) is specified but not calibrated or built.
 - Independent blind audit of code and results, and a timed `make reproduce`.
-- Proofs: both boundary formulas are heuristic.
-- Exploratory plans, no results yet: a JEPA-style predictor analogue, quantum resource counts under stated oracle assumptions, structured fast solvers. See `docs/` and the HYPOTHESES amendments.
+- Proofs and follow-up checks: uniform concentration for the nonzero-signal CGMT proof (`L3`), plus numerical checks `C1`/`C1b` (2D norm/alignment and `-2/d` shift), `C2` (OVER low-$\rho$ local Att-SVM), and soft-margin CGMT (`AMENDMENT 13`, `13a`).
+- Exploratory plans, no results yet: a JEPA-style predictor analogue (`docs/JEPA_SVM.md`), structured fast solvers (`Q2` in `AMENDMENT 10`), and Stage 3 prioritization (`AMENDMENT 13`; quantum side studies deprioritised). See `docs/` and the HYPOTHESES amendments.
 
 ## Reproduce
 
@@ -136,7 +136,7 @@ These targets check and re-plot stored results; they do not re-run the multi-hou
 - `scripts/`: sweeps, scoring, verification, phase-diagram runs, Stage 2B runner, charts.
 - `charts/`: figures built from the result files.
 - `results/`: result JSONs with manifests, tuning and rerun logs.
-- `docs/`: prior art, formal setup, notes on scale, kernel and JEPA ideas.
+- `docs/`: prior art (`PRIOR_ART.md`), formal setup, full CGMT/conic derivations (`THEORY_NOTES.md`), notes on scale, kernel and JEPA ideas (`JEPA_SVM.md`).
 - `HYPOTHESES.md`: pre-registered hypotheses, kill criteria, dated amendments.
 
 MIT licence.

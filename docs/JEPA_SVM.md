@@ -20,7 +20,21 @@ With a planted target plus noise, y is generically not a token, so the Att-SVM d
 
 ## Planned checks (all before any claim)
 - K-a: hand-solvable instance, T = 3, d = 2: the moment-matching solution for an interior y solved by hand or by 1-D root finding; Newton on D matches it.
-- K-b: interior targets: GD on L from p = 0 agrees with Newton on D, ||p_GD - p*|| below 1e-6 relative, over 50 random instances.
-- K-c: vertex target: cos(p_GD, p_SVM) rises with steps and exceeds 0.95 on a separable multi-sample instance, for both D and L.
-- K-d: face target (y the midpoint of two tokens): direction of p_GD matches the face-SVM with tie constraints, cos >= 0.95; normalised weights inside the face approach the max-entropy values.
+- K-b: interior targets: GD on L from p = 0 agrees with Newton on D, ||p_GD - p*|| below 1e-6 relative, over 50 random instances; also test saturated off-center starts near a wrong vertex to check whether near-zero Sigma_p = Cov_p(x,x) stalls GD on L while D still converges.
+- K-c: vertex target: cos(p_GD, p_SVM) rises with steps and exceeds 0.95 on a separable multi-sample instance, for both D and L; include obtuse/unequal-length 2D/3D instances (e.g. x_o=(0, 0.2), x_2=(10, 0), x_3=(-1, 0)) and multi-sample (n > 1) instances to check finite-norm bias and wrong-token trapping under L.
+- K-d: face target (y the midpoint of two tokens, plus asymmetric ratios such as (1/3, 2/3)): direction of p_GD matches the face-SVM with tie constraints, cos >= 0.95; normalised weights inside the face approach the max-entropy values.
 Failure of K-b..K-d means the corresponding conjecture is false and is reported as such.
+
+## Fisher-preconditioning identity and literature anchors (added 2026-12-15)
+
+Write $A(p) = \log \sum_t \exp(x_t^\top p)$ for the log-partition function of the discrete exponential family on $\{x_1, \dots, x_T\}$. Then $m(p) = \nabla A(p)$, $\nabla D(p) = m(p) - y$, and $\Sigma_p := \mathrm{Cov}_{s(p)}(x, x) = \nabla^2 A(p) = \nabla^2 D(p)$. Differentiating $L(p) = \frac{1}{2}\|m(p) - y\|^2$ gives:
+$$\nabla L(p) = \Sigma_p (m(p) - y) = \nabla^2 D(p)\,\nabla D(p).$$
+
+Consequences for K-b..K-d:
+1. **Interior targets ($n=1$):** Because $s_t(p) > 0$ for every finite $p$, $\Sigma_p$ is strictly positive definite on $\mathrm{span}\{x_t - x_1\}$, so finite stationary points of $L$ satisfy $m(p) = y_\parallel$ with no interior local traps. Near a wrong vertex, however, $\Sigma_p$ decays exponentially and can stall GD numerically.
+2. **Vertex targets ($y = x_o$):** Expanding $\nabla L(p) \approx -\sum_{t,u \neq o} e^{-g_t - g_u} \langle x_t - x_o, x_u - x_o \rangle (x_o - x_t)$ shows that unequal-length support vectors with negative cross inner products shift the finite-$R$ balance by $\ln(\|x_t - x_o\| / \|x_u - x_o\|)$ before $p/\|p\| \to p_{\mathrm{SVM}}$ asymptotically (e.g. for $x_o = (0, 0.2), x_2 = (10, 0), x_3 = (-1, 0)$, the balanced trajectory holds $g_2 - g_3 \approx \ln 10$ as $p_2 \to \infty$). For $n > 1$, sample gradients scale by $e^{-2 g_{i,\min}} \Sigma_{p,i}$, creating a stronger risk of wrong-vertex saturation under $L$ than under convex $D$.
+3. **Literature anchors:**
+   - **Thrampoulidis (2024, `arXiv:2402.18551`, NeurIPS 2024):** proves the analogous decomposition for Next-Token Prediction under cross-entropy—finite log-odds on the support face plus max-margin direction with equality constraints on the support.
+   - **Rubacher (ICML, *"Attention Implements the Fisher Geometry of Exponential Families"*):** formalizes $m(p) = \nabla A(p)$ and the Fisher metric $\nabla^2 A(p)$ for softmax attention.
+   - **Duranthon, Marion, Boyer, Loureiro, & Zdeborová (2025, `arXiv:2509.21936`, ICLR):** proportional-limit analysis of softmax attention in single-location regression.
+4. **Generalization beyond $\mathrm{conv}\{x_t\}$:** With $m(p) = \sum_t s_t x_t$, predictions cannot leave $\mathrm{conv}\{x_t\}$, forcing noisy targets in $\mathbb{R}^d$ ($T \le d$) onto boundary faces or vertices; adding a learned value projection $W_V$ or cosine loss $1 - \langle m(p), y \rangle / (\|m(p)\|\|y\|)$ is the natural extension after K-a..K-d.
