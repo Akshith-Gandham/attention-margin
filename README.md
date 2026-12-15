@@ -1,8 +1,8 @@
+**[Theory Notes →](https://github.com/Akshith-Gandham/attention-margin/wiki/Theory-Notes)** full derivations, proofs and proof status for every claim (Sections 1–6; each result labelled **Proved (paper-level)** or **Heuristic / Open**, not yet independently audited). Source: [docs/THEORY_NOTES.md](docs/THEORY_NOTES.md).
+
 # attention-margin
 
 ![python](https://img.shields.io/badge/python-3.12%2B-blue) ![mypy](https://img.shields.io/badge/mypy-strict-blue) ![ruff](https://img.shields.io/badge/lint-ruff-informational) ![license](https://img.shields.io/badge/license-MIT-green)
-
-**Theory Notes** — full derivations, proofs and proof status for every claim: [wiki tab](https://github.com/Akshith-Gandham/attention-margin/wiki/Theory-Notes) · [source `docs/THEORY_NOTES.md`](docs/THEORY_NOTES.md). Sections 1–6 cover the zero-signal and signal-shifted feasibility boundaries, the 2D norm/alignment limits, the soft-margin CGMT, and the mechanisms behind the empirical results; each result is labelled **Proved (paper-level)** or **Heuristic / Open**, none yet independently audited.
 
 ---
 
