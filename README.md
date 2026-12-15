@@ -3,10 +3,14 @@
 ![python](https://img.shields.io/badge/python-3.12%2B-blue) ![mypy](https://img.shields.io/badge/mypy-strict-blue) ![ruff](https://img.shields.io/badge/lint-ruff-informational) ![license](https://img.shields.io/badge/license-MIT-green)
 
 **Question.** Theory says one-layer softmax attention trained by gradient descent converges in direction to a max-margin token selector (the Att-SVM of Tarzanagh et al.). Does that picture describe finite training when the signal is weak, and does it help explain why attention is reported to degrade into an MLP on noisy time series?
-**Result.** On a synthetic planted-token task (pre-registered, scored on held-out seeds), attention does not simply go diffuse at low signal-to-noise. In the regime with few constraints per dimension (OVER) it sparsifies on the training set at every SNR, but on a token that is not the signal: fresh-data selection is near chance up to $\rho$ 1 and does not reach 0.9 until $\rho$ 4. In the regime with many constraints per dimension (UNDER) it really does stay diffuse at low SNR, and there the Att-SVM does not exist. The feasibility boundary of the Att-SVM has a closed form at zero signal that I derived; it matched held-out simulations at dimensions 400 and 800 to within 1%.
-**Limits.** Synthetic Gaussian data only, nothing here says anything about real markets yet. Several pre-registered predictions failed (below). The closed-form boundary is my own derivation from conic geometry, not yet checked against the literature, and it covers zero signal only. Stage 2 (real data) has not been run. No independent audit has been done yet.
+**Result.** On a synthetic planted-token task (pre-registered, scored on held-out seeds), attention does not simply go diffuse at low signal-to-noise. In the regime with few constraints per dimension (OVER) it sparsifies on the training set at every SNR, but on a token that is not the signal: fresh-data selection is near chance up to $\rho = 1$ and does not reach 0.9 until $\rho = 4$. In the regime with many constraints per dimension (UNDER) it really does stay diffuse at low SNR, and there the Att-SVM does not exist. The feasibility boundary of the Att-SVM has a closed form at zero signal and a formula with signal, both derived here; all eight pre-registered signal cells landed within 1.2% of the prediction, including two held-out cells. On raw daily stock returns (40 large caps, 2019 to 2024), no model I tried, attention or otherwise, beats the majority-class baseline.
+**Limits.** Synthetic Gaussian data for every theory claim. The closed form and the signal formula are my own heuristic derivations from conic geometry and Gordon-style comparison, not proved and not yet checked against the literature. Several pre-registered training predictions failed (below). The real-data study is raw daily returns only, with survivorship bias; frozen text embeddings and order-book data (Stage 2A and 2C) have not been run. No independent audit has been done yet.
 
 Every number below is a row of [CLAIMS.csv](CLAIMS.csv), checked against result files with manifests (git SHA, host, seeds) by `scripts/verify_claims.py`.
+
+![selection and sparsity against SNR](charts/selection_vs_snr.png)
+
+![feasibility boundary](charts/phase_boundary.png)
 
 ## The setup
 
@@ -72,13 +76,48 @@ With zero signal, a random token configuration is feasible exactly when $n/d$ is
 | 12 | 0.458 | 0.459 [0.455, 0.463] | |
 | 16 | 0.399 | 0.397 [0.394, 0.400] | 0.398 [0.391, 0.404] |
 
-All pre-registered checks pass (the known-answer check at $T = 2$, monotonic decrease in $T$, and agreement within 4%). $T = 6$ and 12 were held out from the pilot scans. This is a result about Gaussian data with zero signal. It does not cover nonzero signal, which is the case that matters for the training experiments, and the derivation is mine and unreviewed. I do not claim the formula is new.
+All pre-registered checks pass (the known-answer check at $T = 2$, monotonic decrease in $T$, and agreement within 4%). $T = 6$ and 12 were held out from the pilot scans. The derivation is mine and unreviewed, and I do not claim the formula is new.
+
+## With signal: the same boundary, shifted
+
+With a planted key signal $\rho$ the zero-signal argument breaks, because the signal shifts the planted token in one coordinate. I derived a formula by Gordon-style comparison (heuristic, not a proof): $\alpha_c(\rho, T) = 1 / \min_{\tau \ge 0} \mathbb{E}\lVert \Pi_{C^\circ}(g - B_\tau)\rVert^2$, where $B_\tau$ is the signal shift. I checked it on development seeds at $d = 100$ first, wrote the predictions and the 5% tolerance into [HYPOTHESES.md](HYPOTHESES.md) (AMENDMENT 11), then scored it once at $d = 400$ with 60 repetitions per grid point, including two cells the formula was never tuned on.
+
+| $T$ | $\rho$ | predicted | measured | 98.3% CI | error |
+|---|---|---|---|---|---|
+| 4 | 0.5 | 0.9873 | 0.9784 | [0.9708, 0.9873] | -0.9% |
+| 4 | 1 | 1.2095 | 1.2030 | [1.1914, 1.2164] | -0.5% |
+| 4 | 2 | 2.704 | 2.6716 | [2.6263, 2.722] | -1.2% |
+| 6 | 1.5 (held out) | 1.1727 | 1.1662 | [1.1578, 1.1993] | -0.6% |
+| 8 | 0.5 | 0.6012 | 0.5957 | [0.5876, 0.6039] | -0.9% |
+| 8 | 1 | 0.7152 | 0.7111 | [0.6975, 0.7329] | -0.6% |
+| 8 | 2 | 1.4625 | 1.4534 | [1.4406, 1.4747] | -0.6% |
+| 12 | 1 (held out) | 0.5622 | 0.5674 | [0.5493, 0.5754] | +0.9% |
+
+All eight are within the pre-registered 5% (F3a pass), and the threshold rises with $\rho$ in the two $T$ values that have three cells (F3b pass). Seven of eight measured values are below the prediction (mean error about -0.5%), a small possible bias. It is one dimension, Gaussian tokens and a fixed query, so it says nothing about correlated tokens or other $d$.
+
+## Raw stock returns: nothing to select
+
+Stage 2B asks the same question on real data with no theory assumptions: next-day direction from the last 20 days of daily open, high, low, close and volume (five features per day), 20 development tickers for tuning and 20 disjoint test tickers scored once on 2019 to 2024 (30,099 test samples, no refit). Five arms with equal tuning: two attention models (theory form and learned head), mean-pooled logistic regression, flattened logistic regression and an MLP.
+
+| Arm | Test accuracy | minus majority | 99% month-block CI of the difference |
+|---|---|---|---|
+| majority class (up-days) | 0.5271 | | |
+| A1 attention, theory form | 0.5167 | -0.0105 | [-0.0214, 0.0006] |
+| A2 attention, learned head | 0.5256 | -0.0016 | [-0.0084, 0.0050] |
+| B1 mean-pool logistic | 0.5236 | -0.0036 | [-0.0105, 0.0032] |
+| B2 flattened logistic | 0.5198 | -0.0074 | [-0.0200, 0.0056] |
+| B3 MLP | 0.5079 | -0.0192 | [-0.0403, 0.0018] |
+
+![Stage 2B](charts/stage2b.png)
+
+No arm beats the majority baseline and every interval includes zero. Attention is not better than the simpler models (A1 is 0.7 points below the best of them). The theory form of attention stays diffuse on this data (median top-token attention mass 0.145 against 0.111 for a permuted-label control). A separate check, whether an Att-SVM exists for small batches of real return windows, found real windows slightly more selectable than Gaussian noise (up to 0.092 above it, within the 0.10 tolerance I set), and identical with the labels shuffled, so the excess comes from heavy-tailed, dependent tokens and not from any signal. Survivorship bias applies: the tickers are current large caps, so returns are biased upward. This is not a trading result.
 
 ## Not done yet
 
-- The signal-dependent feasibility boundary (nonzero signal): no derivation yet, and the zero-signal formula does not cover it.
-- Stage 2: frozen-embedding and real time-series data, with baselines and a selectability test.
-- Independent blind audit of code and results, a timed `make reproduce`, and the hero charts.
+- Stage 2A: frozen text embeddings (needs an encoder download I have not chosen or licence-checked) and Stage 2C: order-book data. Stage 2B only is done.
+- The selectability test (a convex check of whether a window has a selectable token) is specified but not calibrated or built.
+- Independent blind audit of code and results, and a timed `make reproduce`.
+- Proofs: both boundary formulas are heuristic.
 - Exploratory plans, no results yet: a JEPA-style predictor analogue, quantum resource counts under stated oracle assumptions, structured fast solvers. See `docs/` and the HYPOTHESES amendments.
 
 ## Reproduce
@@ -87,13 +126,15 @@ All pre-registered checks pass (the known-answer check at $T = 2$, monotonic dec
     make test        # fast known-answer tests
     make test-slow   # includes the separable-regime training test
     make verify      # CLAIMS.csv against results/
+    make charts      # rebuild the figures from result files
 
-Scored sweeps run on the main machine in float64. A float32 CPU and GPU parity check on a sample cell agreed with the float64 reference within the tolerances fixed in `docs/K3_PARITY.md`. Some phase-diagram shards run on a second machine after an exact-agreement check on a cell computed on both.
+These targets check and re-plot stored results; they do not re-run the multi-hour sweeps, and a single timed `make reproduce` for the headline claims is not done yet. Scored sweeps run on the main machine in float64. A float32 CPU and GPU parity check on a sample cell agreed with the float64 reference within the tolerances fixed in `docs/K3_PARITY.md`. Some phase-diagram shards (all $d = 800$ cells for $T = 8, 16$, and three of the eight signal cells) ran on a second machine after an exact-agreement check on a cell computed on both (90 of 90 feasibility flags identical). Stage 2B data comes from Yahoo through `yfinance` (not redistributed; checksums in the manifests).
 
 ## Layout
 
 - `src/attnmargin/`: data model, Att-SVM solver (QP and feasibility LP), trainer, metrics, manifests.
-- `scripts/`: sweeps, scoring, verification, phase-diagram runs.
+- `scripts/`: sweeps, scoring, verification, phase-diagram runs, Stage 2B runner, charts.
+- `charts/`: figures built from the result files.
 - `results/`: result JSONs with manifests, tuning and rerun logs.
 - `docs/`: prior art, formal setup, notes on scale, kernel and JEPA ideas.
 - `HYPOTHESES.md`: pre-registered hypotheses, kill criteria, dated amendments.

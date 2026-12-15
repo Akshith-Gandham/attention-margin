@@ -63,7 +63,7 @@ def phase():
         a.errorbar(pr, es, yerr=[lo, hi], fmt="o", ms=5.5, color=BLUE, ecolor=BLUE, elinewidth=1.4,
                    capsize=0, mec="white", mew=1.0)
         for k, c in f3.items():
-            a.text(c["predicted"] * 1.04, c["alpha50"] * 0.93, k, fontsize=7.5, color=MUTED)
+            a.text(c["predicted"] * 1.04, c["alpha50"] * 0.93, f"{c['T']}/{c['rho']:g}", fontsize=7.5, color=MUTED)
         a.set_xscale("log")
         a.set_yscale("log")
         a.set_xlabel("predicted threshold, n / d")

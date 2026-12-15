@@ -1,0 +1,183 @@
+{
+  "manifest": {
+    "git_sha": "2a923d4",
+    "dirty": false,
+    "host": "MSI",
+    "device": "cpu",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.3",
+    "torch": "2.15.0+cpu",
+    "torch_threads": 14,
+    "config": {
+      "dir": "results/phase_f3",
+      "boot": 10000
+    },
+    "config_sha256": "d0dfafbeeba7674b336b212f2e3dbd121c6d6f9d13a7001ccc44e40651addc39",
+    "data_sha256": "",
+    "seeds": [],
+    "wall_seconds": 5.686,
+    "utc": "2026-12-15T07:25:45Z"
+  },
+  "metrics": {
+    "cells": {
+      "T12_rho1": {
+        "T": 12,
+        "rho": 1.0,
+        "alpha50": 0.5673876923076923,
+        "ci_low": 0.549273,
+        "ci_high": 0.575424705882353,
+        "predicted": 0.56221395174723,
+        "rel_error": 0.0092024407156448,
+        "within_5pct": true,
+        "host": "Akshith",
+        "reps": 60
+      },
+      "T4_rho0.5": {
+        "T": 4,
+        "rho": 0.5,
+        "alpha50": 0.9784125,
+        "ci_low": 0.9708416666666667,
+        "ci_high": 0.9873,
+        "predicted": 0.9873175334544396,
+        "rel_error": -0.009019421971857984,
+        "within_5pct": true,
+        "host": "MSI",
+        "reps": 60
+      },
+      "T4_rho1": {
+        "T": 4,
+        "rho": 1.0,
+        "alpha50": 1.2030493333333334,
+        "ci_low": 1.1913575,
+        "ci_high": 1.2164114285714285,
+        "predicted": 1.2095097434413027,
+        "rel_error": -0.005341346064388108,
+        "within_5pct": true,
+        "host": "MSI",
+        "reps": 60
+      },
+      "T4_rho2": {
+        "T": 4,
+        "rho": 2.0,
+        "alpha50": 2.671552,
+        "ci_low": 2.62626,
+        "ci_high": 2.722026666666667,
+        "predicted": 2.7040188608622975,
+        "rel_error": -0.012006891420847493,
+        "within_5pct": true,
+        "host": "MSI",
+        "reps": 60
+      },
+      "T6_rho1.5": {
+        "T": 6,
+        "rho": 1.5,
+        "alpha50": 1.1661861111111111,
+        "ci_low": 1.1577772727272728,
+        "ci_high": 1.1992624488636368,
+        "predicted": 1.172736461956825,
+        "rel_error": -0.0055855267216506355,
+        "within_5pct": true,
+        "host": "Akshith",
+        "reps": 60
+      },
+      "T8_rho0.5": {
+        "T": 8,
+        "rho": 0.5,
+        "alpha50": 0.5956523076923077,
+        "ci_low": 0.5876113043478262,
+        "ci_high": 0.603871111111111,
+        "predicted": 0.6012143222294588,
+        "rel_error": -0.009251300794907399,
+        "within_5pct": true,
+        "host": "MSI",
+        "reps": 60
+      },
+      "T8_rho1": {
+        "T": 8,
+        "rho": 1.0,
+        "alpha50": 0.7111142857142857,
+        "ci_low": 0.6974663999999999,
+        "ci_high": 0.7329336000000001,
+        "predicted": 0.715240092196029,
+        "rel_error": -0.005768421718468969,
+        "within_5pct": true,
+        "host": "MSI",
+        "reps": 60
+      },
+      "T8_rho2": {
+        "T": 8,
+        "rho": 2.0,
+        "alpha50": 1.453359375,
+        "ci_low": 1.4405625,
+        "ci_high": 1.4746875,
+        "predicted": 1.4624865300173107,
+        "rel_error": -0.0062408472351554705,
+        "within_5pct": true,
+        "host": "Akshith",
+        "reps": 60
+      }
+    },
+    "files": [
+      {
+        "file": "results/phase_f3\\T12_rho1_d400.json",
+        "host": "Akshith",
+        "git_sha": "8607d13",
+        "dirty": false
+      },
+      {
+        "file": "results/phase_f3\\T4_rho0.5_d400.json",
+        "host": "MSI",
+        "git_sha": "abe3698",
+        "dirty": false
+      },
+      {
+        "file": "results/phase_f3\\T4_rho1_d400.json",
+        "host": "MSI",
+        "git_sha": "92d955f",
+        "dirty": true
+      },
+      {
+        "file": "results/phase_f3\\T4_rho2_d400.json",
+        "host": "MSI",
+        "git_sha": "92d955f",
+        "dirty": true
+      },
+      {
+        "file": "results/phase_f3\\T6_rho1.5_d400.json",
+        "host": "Akshith",
+        "git_sha": "8607d13",
+        "dirty": false
+      },
+      {
+        "file": "results/phase_f3\\T8_rho0.5_d400.json",
+        "host": "MSI",
+        "git_sha": "5705e57",
+        "dirty": true
+      },
+      {
+        "file": "results/phase_f3\\T8_rho1_d400.json",
+        "host": "MSI",
+        "git_sha": "5705e57",
+        "dirty": true
+      },
+      {
+        "file": "results/phase_f3\\T8_rho2_d400.json",
+        "host": "Akshith",
+        "git_sha": "8607d13",
+        "dirty": false
+      }
+    ],
+    "F3a": {
+      "n_cells": 8,
+      "n_within_5pct": 8,
+      "all_within_5pct": true,
+      "misses_allowed_before_kill": 2
+    },
+    "F3b_increasing_in_rho": {
+      "4": true,
+      "6": false,
+      "8": true,
+      "12": false
+    }
+  }
+}

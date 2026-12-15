@@ -1,7 +1,7 @@
 {
   "manifest": {
-    "git_sha": "77f320d",
-    "dirty": true,
+    "git_sha": "2a923d4",
+    "dirty": false,
     "host": "MSI",
     "device": "cpu",
     "platform": "Windows-11-10.0.26300-SP0",
@@ -19,8 +19,8 @@
     "seeds": [
       0
     ],
-    "wall_seconds": 416.078,
-    "utc": "2026-12-15T05:37:27Z"
+    "wall_seconds": 109.333,
+    "utc": "2026-12-15T07:29:20Z"
   },
   "metrics": {
     "n_train": 44964,

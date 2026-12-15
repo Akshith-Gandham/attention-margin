@@ -337,7 +337,7 @@ A1 attention in the theory form (fixed head on the return feature, fixed query o
 Kill: K4 does not trigger because the Att-SVM is feasible for small batches in R2; if feasibility is below 5% at $n_b = 1$, the alignment analysis is not run and R1, R3, R4 are still reported.
 
 ### RESULTS 4 (2026-12-14): Stage 2B scored once (AMENDMENT 12)
-Source: `results/stage2b_test.json`, dev tuning `results/stage2b_dev.json`. Test tickers (20), 2019-01-01 to 2024-12-30, 30,099 test samples, 44,964 training samples (2010 to 2018). Majority-class accuracy 0.527 (up-days). One training seed per arm. The manifest shows dirty = True because the untracked in-progress F3 sweep files were in the tree; a clean-tree rerun is planned and its numbers must be identical.
+Source: `results/stage2b_test.json`, dev tuning `results/stage2b_dev.json`. Test tickers (20), 2019-01-01 to 2024-12-30, 30,099 test samples, 44,964 training samples (2010 to 2018). Majority-class accuracy 0.527 (up-days). One training seed per arm. The first run's manifest showed dirty = True because untracked in-progress F3 files were in the tree. A rerun on a clean worktree at commit 2a923d4 reproduced every metric to within 1e-12, and `results/stage2b_test.json` is now that rerun (dirty = False).
 
 | Arm | Test accuracy | minus majority | 99% month-block CI of the difference |
 |---|---|---|---|
@@ -358,3 +358,23 @@ The eight F3 cells are slow on one machine, so the main machine runs them in the
 
 ### NOTE (2026-12-14): notation only
 Math in this file and in README.md was converted from plain-text notation to LaTeX (GitHub `$...$` and `$$...$$`). No number, threshold, prediction or sentence was changed; `git diff` shows the conversion as one commit.
+
+### RESULTS 5 (2026-12-15): F3 scored, nonzero signal (AMENDMENT 11, 11a)
+Source: `results/phase_score_f3.json` (`scripts/12_score_f3.py`, scored from a clean worktree at commit 2a923d4), raw cells in `results/phase_f3/`. d = 400, 60 reps, 9-point grid at 0.85 to 1.15 times the prediction, seed0 = 1000, 98.3% bootstrap CIs over reps. Cells (4, 0.5), (4, 1), (4, 2), (8, 0.5), (8, 1) ran on the main machine (MSI); (6, 1.5), (8, 2), (12, 1) on the desktop (Akshith). Duplicate runs of the same cells on the other machine were stopped by process id and not read. Cells (6, 1.5) and (12, 1) are the held-out cells.
+
+| T | rho | predicted | alpha_50 | 98.3% CI | relative error |
+|---|---|---|---|---|---|
+| 4 | 0.5 | 0.9873 | 0.9784 | [0.9708, 0.9873] | -0.9% |
+| 4 | 1 | 1.2095 | 1.2030 | [1.1914, 1.2164] | -0.5% |
+| 4 | 2 | 2.704 | 2.6716 | [2.6263, 2.722] | -1.2% |
+| 6 | 1.5 (held out) | 1.1727 | 1.1662 | [1.1578, 1.1993] | -0.6% |
+| 8 | 0.5 | 0.6012 | 0.5957 | [0.5876, 0.6039] | -0.9% |
+| 8 | 1 | 0.7152 | 0.7111 | [0.6975, 0.7329] | -0.6% |
+| 8 | 2 | 1.4625 | 1.4534 | [1.4406, 1.4747] | -0.6% |
+| 12 | 1 (held out) | 0.5622 | 0.5674 | [0.5493, 0.5754] | +0.9% |
+
+- **F3a: pass.** All eight cells are within the pre-registered 5% (largest error 1.2%). Zero misses against a kill limit of more than two. Every prediction lies inside or within a half-width of its CI.
+- **F3b: pass.** alpha_50 strictly increases with rho for T = 4 (0.978, 1.203, 2.672) and T = 8 (0.596, 0.711, 1.453).
+- **F3c:** met by RESULTS 2 as recorded in AMENDMENT 11.
+- Seven of the eight measured values are below the prediction and one is above (mean error about -0.5%). I note this as a possible small bias, not a failure.
+- Scope: Gaussian tokens, a fixed query, d = 400 only, one value of the key amplitude per cell. The formula is a heuristic CGMT derivation (AMENDMENT 11); the cells check it numerically and do not prove it. Whether it holds at other d or for correlated tokens is untested.
