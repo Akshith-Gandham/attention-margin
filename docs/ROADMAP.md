@@ -13,6 +13,8 @@
 | 3 | JEPA-lite synthetic port | planned, outside theorem | AMENDMENT 6, FORMAL_SETUP appendix |
 | 3 | Quantum side study (simulator only) | planned, no advantage claim | AMENDMENT 5 |
 | 3 | Scale tier A on frozen open LLM or JEPA checkpoint; tier B small distillation; cloud-ready shards | planned, needs approvals | docs/SCALE_DESIGN.md |
+| 3 | Quantum resource counts Q1 (Grover queries for an Att-SVM perceptron); classical structured tricks Q2 (constraint generation, FFT/Toeplitz Gram, margin-preserving projection); literature check first | planned, no exponential claim | AMENDMENT 10 |
+| 3 | Primal vs dual (kernel) cost benchmark with measured crossover | planned | docs/SCALE_DESIGN.md, cost map in chat 2026-12-14 |
 | end | STOP-2 blind verification, charts, README, `make reproduce` timing, ask before push | pending | brief |
 
 Order: finish UNDER scoring, then 1c, then Stage 2 (amendment before any real data), then Stage 3 items by remaining time. Every item carries its own kill criterion.
