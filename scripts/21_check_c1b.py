@@ -8,12 +8,12 @@ import time
 from multiprocessing import Pool
 
 import numpy as np
-from scipy.optimize import isotonic_regression, minimize
+from scipy.optimize import isotonic_regression, linprog, minimize
 
 from attnmargin import cgmt
 from attnmargin.data import PlantedSpec, make_planted
 from attnmargin.manifest import build_manifest, write_result
-from attnmargin.svm import constraint_matrix, is_feasible
+from attnmargin.svm import constraint_matrix
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--rho", type=float, default=1.0)
@@ -32,7 +32,9 @@ def run(job):
     d, a_v, n, seed = job
     spec = PlantedSpec(n=n, T=T, d=d, a_value=a_v, a_key=args.rho)
     data = make_planted(spec, seed)
-    return is_feasible(constraint_matrix(data.X, data.q))
+    D = constraint_matrix(data.X, data.q)
+    res = linprog(np.zeros(d), A_ub=-D, b_ub=-np.ones(len(D)), bounds=[(None, None)] * d, method="highs-ipm")
+    return {0: 1.0, 2: 0.0}.get(int(res.status), -1.0)
 
 
 def fit_n50(ns, ys):
@@ -75,7 +77,11 @@ if __name__ == "__main__":
                     for _ in range(per):
                         jobs.append((d, a_v, int(n), seed))
                         seed += 1
-                res = np.array(pool.map(run, jobs, chunksize=32), dtype=float)
+                raw = np.array(pool.map(run, jobs, chunksize=32), dtype=float)
+                n_err = int((raw < 0).sum())
+                keep = raw >= 0
+                jobs = [j for j, k in zip(jobs, keep) if k]
+                res = raw[keep]
                 ns = np.array([j[2] for j in jobs], dtype=float)
                 n50 = fit_n50(ns, res)
                 rng = np.random.default_rng(1)
@@ -88,7 +94,7 @@ if __name__ == "__main__":
                 se = float(np.std(boots) / nc)
                 out["cells"][f"d{d}_{tag}"] = {"d": d, "a_v": a_v, "n_c": nc, "n50": n50, "rel_err": e,
                                                 "rel_err_se": se, "d_times_err": e * d,
-                                                "d_times_err_se": se * d, "iso_n50": iso, "iso_d_times_err": (iso / nc - 1.0) * d, "solves": len(jobs),
+                                                "d_times_err_se": se * d, "iso_n50": iso, "iso_d_times_err": (iso / nc - 1.0) * d, "solves": len(jobs), "lp_errors": n_err,
                                                 "feasible_frac": float(res.mean())}
                 print(d, tag, "n50", round(n50, 2), "n_c", round(nc, 2), "d*err", round(e * d, 3), "iso", round((iso / nc - 1.0) * d, 3),
                       "+-", round(se * d, 3), round(time.time() - t0), "s", flush=True)
