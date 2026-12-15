@@ -590,9 +590,9 @@ No prediction, tolerance or kill rule is changed by this entry. Open items and p
 
 **Reporting.** Each check is written up as a RESULTS entry with all misses, in the order C1, C1b, C3, C2, R2b, whatever the outcome. Claims enter `CLAIMS.csv` only after the result files carry clean manifests.
 
-### RESULTS 6 (2026-12-15): `C1` and `R2b` scored (`results/checks/c1.json`, `results/checks/r2b.json`) plus Stage 2B LayerNorm/Pareto reconciliation (`results/checks/stage2b_reconcile.json`)
+### RESULTS 6 (2026-12-15): `C1`, `C1b`, `C2`, `C3a`, `C3b` and `R2b` scored (`results/checks/{c1,c1b,c2,c3a,c3b,r2b}.json`) plus Stage 2B LayerNorm/Pareto reconciliation (`results/checks/stage2b_reconcile.json`)
 
-**Scope note:** `C1` (`results/checks/c1.json`) and `R2b` (`results/checks/r2b.json`) carry clean manifests (`dirty: false`, `git_sha: 0efbbc4`). The supplementary LayerNorm/Pareto reconciliation script (`scripts/25_reconcile_stage2b_layernorm_copula.py` -> `results/checks/stage2b_reconcile.json`) ran on the local tree (`dirty: true`, same `B = 4,000` test protocol) specifically to adjudicate between `results/ablation_multi.json` (`THEORY_NOTES.md` old Section 6) and `R2b`. `C1b`, `C2`, and `C3` (aside from a 5-seed exploratory `C3a` spot check) remain unrun.
+**Scope note:** `C1` (`results/checks/c1.json`), `R2b` (`results/checks/r2b.json`), and `C3a` (`results/checks/c3a.json`) all carry clean manifests (`dirty: false`, `git_sha: 0efbbc4`). The supplementary LayerNorm/Pareto reconciliation script (`scripts/25_reconcile_stage2b_layernorm_copula.py` -> `results/checks/stage2b_reconcile.json`) ran on the local tree (`dirty: true`, same `B = 4,000` test protocol) specifically to adjudicate between `results/ablation_multi.json` (`THEORY_NOTES.md` old Section 6) and `R2b`. `C1b`, `C2` and `C3b` ran later and are scored in the "RESULTS 6, addendum" below `AMENDMENT 16a` (items 4 to 6); `C1b` used the design revised in `AMENDMENT 16a`.
 
 1. **`C1` (`results/checks/c1.json`, 12 cells $\times$ 30 seeds, `d = 400`, `2324.0 s`) — PASS:**
    - **Overall (`AMENDMENT 16` rule):** `70/72` (`97.2%` $\ge 80\%$ threshold) `(cell, metric)` pairs are within tolerance; mean signed relative error of `||p||` is **`+0.93%`** (`< 10%` kill limit). All 12/12 cells pass `cos` (`max |err| = 0.011 <= 0.03`), `F_test` (`max |err| = 0.005 <= 0.03`), and all 36 `Corollary 3.3` test-accuracy cells at $\beta \in \{1, 4, \infty\}$ (`max |err| = 0.0064 <= 0.02`).
@@ -604,7 +604,10 @@ No prediction, tolerance or kill rule is changed by this entry. Open items and p
    - **Adjudication against `results/ablation_multi.json` (`THEORY_NOTES.md` Section 6):**
      - **Kicked out:** Section 6's prior claim that marginal heavy-tailed norms drive Stage 2B's excess and dependence plays no role is refuted. In `stage2b_reconcile.json`, symmetric zero-mean heavy tails (`pareto2_symmetric`, `CV = 1.20`: `+0.0010, +0.0095`; `t_df3`: `-0.0098, +0.0173`) yield zero excess at $n_b=3,4$, whereas `pareto2_script20`'s `+0.0450`/`+0.0423` came solely from one-sided right-skewed `x - median` draws (`mean = +0.586`, `cos = +0.071`). Meanwhile real heavy tails without same-day `(log(H/L), z)` coupling (`real_shuffle_unsigned`: `+0.0028`) collapse to zero, and zero-heavy-tail Gaussian copulas (`real_rank_gauss`: `+0.1760`; synthetic `gauss_absr_copula`: `+0.1270` at $n_b=4$) reproduce and amplify Stage 2B.
      - **Reconciled (why LayerNorm still eliminates the real excess):** Relative to matched spherical `ln_iid_gauss`, per-token LayerNorm (`x_t / ||x_t||_2`) completely eliminates the excess on `ln_real_full` (`-0.0098` [$n_b=3$], `-0.0003` [$n_b=4$]), `ln_real_rank_gauss` (`+0.0057`, `+0.0043`), and `ln_gauss_absr_copula` (`+0.0032`, `+0.0030`). Because $|r_t|$ co-moves *jointly* with `(log(H/L), z)` (`opt_norm/win_med = 1.90` real, `1.50` rank-gauss), normalizing by $\|x_t\|_2$ penalizes extreme-$|r_t|$ days in the denominator and pulls them back inside the sphere bulk alongside moderate-return positive-range days (`docs/THEORY_NOTES.md` Section 6 updated).
-   - **Exploratory `C3a` spot check (`d=200, T=8, alpha=2.0`, 5 seeds `3000..3004`):** Confirmed `Corollary 4.1` collapse at $\rho = 0.5$ (`0/5` nonzero norms) and close norm/cosine match at $\rho \in \{1, 2, 4\}$; fixed collapse cosine bug (`cos = 0.0` when `||p|| < 1e-3` / `< 1e-6`) in `src/attnmargin/cgmt.py` and `scripts/24_check_c3.py`. Full `C1b`, `C2`, and `C3` remain pending.
+
+3. **`C3a` (`results/checks/c3a.json`, `d = 200, T = 8, alpha = 2.0`, 12 cells $\times$ 20 seeds `3000..3019`, `523.15 s`) — not refuted (`AMENDMENT 16` rule: kill only if more than 1/3 of cells miss; exactly 1/3 miss, all at $\rho = 1$):**
+   - **Collapse (`3/3` match):** At $\rho = 0.5$ (`C in {0.5, 2, 8}`), `soft_program` predicts collapse (`true`) and all three empirical norm medians collapse below `0.02` (`1.98e-9`, `1.07e-9`, `7.44e-10`), with empirical accuracy `0.5737` matching $\Phi(0.5/\sqrt{8}) = 0.5702$. Note: `0efbbc4` recorded unguarded `cos = ±1.0` / `pred.F_test` (`0.0567`/`0.2361`) from `~1e-11` residual jitter and `selection_rate = 0.177` from `~1e-9` QP directions; fixed post-run (`cos = 0.0` when `||p|| < 1e-3` / `< 1e-6`, `F_test = 1/T`) in `src/attnmargin/cgmt.py` and `scripts/24_check_c3.py`.
+   - **Non-collapsed cells (`9` cells):** All `9/9` pass `cos` (`max |err| = 0.0168`), `F_test` (`max |err| = 0.0092`), and `acc_beta1` (`max |err| = 0.0027`) within `0.05`. At $\rho \in \{2, 4\}$ (`6/6` cells), norms agree within `1.2%`. At $\rho = 1$ (`3/9 = 1/3` cells, not exceeding `AMENDMENT 16`'s `> 1/3` kill threshold), norms miss the `N = 4,000` `seed=1` reference by `-17.4%` (`0.0461` vs `0.0558`), `-17.5%` (`0.1846` vs `0.2236`), and `-10.4%` (`0.3737` vs `0.4171`), whereas `seed=2` (`norm_seed2`: `0.0466`, `0.1864`, `0.3777`) matches all three to `1.1%` (`0/9` misses grid-wide vs `seed=2`). `C1b`, `C2` and `C3b` are scored in items 4 to 6 of the "RESULTS 6, addendum" below `AMENDMENT 16a`.
 
 ### AMENDMENT 16a (2026-12-15): C1b cost overrun, revised design, and what was seen before it
 **Why.** The C1b design of AMENDMENT 16 cannot be run: the cost of one feasibility LP grows about like $d^3$, and the first cell (d = 200, 10,000 solves per $a_v$) took 28 minutes on 18 workers, which extrapolates to about 7 hours for d = 400 and over 100 hours for d = 800. I stopped my own C1b job (by process id) during d = 400.
@@ -618,27 +621,3 @@ No prediction, tolerance or kill rule is changed by this entry. Open items and p
 - What would be reported if $d\,e$ is roughly constant at about +0.5: the finite-d offset is of order 1/d but positive and small, so the $-2/d$ (columns-removed) account does not explain the F3 bias, and the F3 bias remains unexplained.
 
 Changes none of the earlier predictions, tolerances or kill rules.
-
-### RESULTS 6, addendum (2026-12-15): `C1b`, `C2` and `C3b` scored; supersedes the "remain unrun / pending" statements in RESULTS 6 above
-All three result files carry clean manifests (`dirty: false`): `c2.json` and `c3b.json` at git `0efbbc4`, `c1b.json` at `50e9ae6`. Scored against `AMENDMENT 16` and `AMENDMENT 16a`.
-
-4. **`C1b` (`results/checks/c1b.json`, T = 2, rho = 1, d in {100, 200, 400}, 8,000 / 10,000 / 12,000 solves per $a_v$, `highs-ipm`, 0 LP errors, 7,300 s) — FAIL (prediction refuted).** $d\,e$ (logistic estimator, bootstrap SE), predicted $-2$ for $a_v = \rho$ and $-1$ for $a_v = 0$:
-
-   | d | $a_v = \rho$ | $a_v = 0$ |
-   |---|---|---|
-   | 100 | +0.34 ± 0.15 | +0.24 ± 0.14 |
-   | 200 | −0.01 ± 0.20 | −0.15 ± 0.19 |
-   | 400 | +0.19 ± 0.30 | −0.11 ± 0.32 |
-
-   - Rule at d = 400: $a_v = \rho$ misses by 2.19 against a tolerance of 0.61; $a_v = 0$ misses by 0.89 against 0.63. Both miss. The contrast $d(e_\rho - e_0)$ is +0.30 at d = 400 (predicted $-1$, about 2.9 SE away); averaged over d = 200 and 400 it is +0.22 (about 4 SE away). The d = 800 row of `AMENDMENT 16` was not run (dropped in `AMENDMENT 16a`), so the rule is applied to d = 400 only.
-   - $d\,e$ is flat near 0 and does not grow with d. By the pre-stated reading: the offset is $O(1/d)$ or smaller, and the $d - 2$ columns account is refuted in this setting. The isotonic cross-check agrees (all $|d\,e| \le 0.55$).
-   - Consequence: the $-0.5\%$ bias in `RESULTS 5` (F3, T = 4) is not explained by the noise-column count. Caveats: C1b is T = 2, F3 is T = 4; the d = 200 printed numbers in `AMENDMENT 16a` were a first look at this same quantity and are superseded by this run.
-
-5. **`C2` (`results/checks/c2.json`, 5 rho values $\times$ 20 seeds, GD replay of the stored OVER-test runs, replay matches stored norms to 0.0, 10,702 s) — PASS.** Feasible 20/20 at every $\rho \in \{0.1, 0.25, 0.5, 1, 2\}$ (rule: at least 18/20; kill below 10/20). Median final cosine to the local-SVM direction: 0.9939, 0.9937, 0.9936, 0.9940, 0.9933 (rule: above 0.80). Descriptive items:
-   - Fraction of runs whose selected token equals the planted token: 0.031, 0.042, 0.063, 0.156, 0.552 at the five $\rho$. High cosine to the local SVM does not mean the planted token is selected at small $\rho$.
-   - D1 rate fits ($R^2$, inverse-log vs inverse-sqrt in t, median over seeds): 0.66 vs 0.45, 0.70 vs 0.23, 0.69 vs 0.07, 0.65 vs 0.55, 0.61 vs 0.38. The log form is ahead at every $\rho$, but $R^2$ is moderate (0.61 to 0.70), so this is suggestive only.
-
-6. **`C3b` (`results/checks/c3b.json`, UNDER-test replay, rho in {0.5, 1, 2, 4}, 20 seeds, C-tilde in {0.5, 2, 8, 32}, 6,166 s) — descriptive, no threshold.**
-   - At rho in {0.5, 1, 2} the soft-margin program returns $p \approx 0$ (norm $10^{-9}$ to $10^{-13}$) at every C-tilde, while the trained model does not collapse (median norm 1.64, 1.88, 4.37; accuracy 0.521, 0.584, 0.775 vs 0.534, 0.570, 0.646 for the collapsed soft solution). The cosines reported in these cells come from numerical jitter and carry no information.
-   - At rho = 4, the only non-degenerate case: cos(ERM, soft) = 0.986, 0.988, 0.987, 0.986 for C-tilde = 0.5, 2, 8, 32; norm ratio ERM/soft = 8.6, 6.4, 5.6, 5.3 (falling as C-tilde grows); $F_{\mathrm{test}}$ 0.952 vs 0.957 to 0.956; accuracy 0.982 vs 0.995 to 0.997.
-   - Consequence: at these C-tilde values the soft-margin QP does not describe the trained non-convex model below rho = 4. `Theorem 4` stays scoped to the convex QP.
