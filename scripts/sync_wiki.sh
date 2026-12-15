@@ -35,7 +35,7 @@ cd "$WORK/wiki"
   printf '> Mirrored from [`%s`](https://github.com/%s/blob/main/%s) by `make wiki`.\n' \
     "$SRC" "$SLUG" "$SRC"
   printf '> Edit that file (and `HYPOTHESES.md`), not this page.\n\n'
-  cat "$ROOT/$SRC"
+  python3 "$ROOT/scripts/wiki_render.py" "$ROOT/$SRC"
 } > "$PAGE"
 
 if [ ! -f Home.md ] || ! grep -q 'Theory-Notes' Home.md; then

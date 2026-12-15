@@ -589,3 +589,103 @@ No prediction, tolerance or kill rule is changed by this entry. Open items and p
 - Not tested: whether the real excess is a stable property of the market or specific to 2019 to 2024.
 
 **Reporting.** Each check is written up as a RESULTS entry with all misses, in the order C1, C1b, C3, C2, R2b, whatever the outcome. Claims enter `CLAIMS.csv` only after the result files carry clean manifests.
+
+
+### AMENDMENT 17 (2026-12-15, Stage 2A: Frozen-embedding tasks, selectability test with permutation null)
+
+This amendment defines the Stage 2A falsifiable hypotheses and experimental protocol. *(Originally written as `AMENDMENT 14` on the same date; renumbered to 17 when rebasing onto `origin/main`, which had independently added `AMENDMENT 14`, `15 (DRAFT)`, and `16`. Content unchanged.)*
+
+## Question
+
+Do frozen contextual embeddings from pre-trained encoders exhibit spurious token selectability due to anisotropy and heavy-tailed token norms, and does this selectability persist after applying geometry transforms (L2-normalization and All-but-the-Top PCA)?
+
+## Regimes and splits
+
+- **Datasets:** SST-2 (positive control), Financial PhraseBank (sentences_allagree, binary filtered)
+- **Encoders:** `sentence-transformers/all-MiniLM-L6-v2` (384-d, 6 layers), `ProsusAI/finbert` (768-d, BERT-base), `static_random_384` (lexical control)
+- **Token extraction:** Last-layer token hidden states, T_max = 48, drop sequences with < 6 non-special tokens
+- **Stratified split:** 40/40/20 into `split_v` (probe fitting), `split_svm` (SVM optimization), `split_test` (fresh-data evaluation)
+- **Seeds:** 5 seeds (0..4), 1000 bootstrap resamples for 95% CIs
+
+## Geometry transforms
+
+| Name | Description |
+|------|-------------|
+| `raw` | Unmodified token embeddings |
+| `l2_norm` | Per-token x / (||x||_2 + 1e-12) |
+| `abtt` | Subtract corpus token mean, project out top k=3 PCs (fit on `split_v`), L2-normalize |
+
+## Three-tier nulls
+
+| Name | Description |
+|------|-------------|
+| `gaussian` | i.i.d. N(0, I_d) matched to (n_b, T_i, d) |
+| `perm_tok` | Real frozen embeddings with opt_i sampled uniformly from non-special tokens |
+| `perm_y` | Permute labels y_i across sequences, refit v on permuted `split_v`, recompute opt_i |
+
+## Non-vacuous metrics (avoiding Section 5's d >= T - 1 trap)
+
+- **Full-d metrics:** Normalized margin gamma = (||p_mm||_2 * mean_norm)^-1, hard-margin feasibility, fresh-data test selection F_test(p_mm)
+- **Phase-matched feasibility:** Project embeddings via fixed PCA basis (fit on `split_v`) to d_eff = 32, sweep n_b across alpha_c(0, T_bar) * d_eff (at least 5 n_b values spanning feasible to infeasible) with B = 200 batches per seed
+- **Soft-margin slack (Section 4):** For alpha > alpha_c, solve Section 4 convex QP with C_tilde = 1.0, record mean slack (1/n_b) * sum xi_i
+
+## Lexical control
+
+- **`static_random_384`:** Deterministic token-ID hash to fixed N(0, I_384 / sqrt(384)) vectors, run through exact same pipeline (`raw` and `l2_norm`)
+
+## Falsifiable hypotheses
+
+### H2A-1 (Geometry Confound / Section 6 Transfer)
+
+On `raw` last-layer frozen embeddings, `perm_tok` feasibility and normalized margin exceed the matched `gaussian` null due to anisotropy and heavy-tailed token norms; applying `l2_norm` (QK-Norm) and `abtt` (All-but-the-Top, k=3) reduces `perm_tok - gaussian` excess toward zero.
+
+**Prediction:** For both encoders on both datasets, the paired bootstrap 95% CI for `perm_tok - gaussian` in gamma and F_test should be strictly positive for `raw`, and should contain zero or be negative for `l2_norm` and `abtt`.
+
+### H2A-2 (True Label-Aligned Selectability)
+
+On SST-2 (positive control) and Financial PhraseBank, `real` beats `perm_y` on normalized margin gamma, phase-matched feasibility, and fresh-data selection F_test(p_mm) even after `l2_norm` and `abtt`.
+
+**Prediction:** For both encoders on both datasets, the paired bootstrap 95% CI for `real - perm_y` in gamma and F_test should be strictly positive for all transforms.
+
+### H2A-3 (Contextual vs. Lexical Control)
+
+Contextual encoders (`all-MiniLM-L6-v2`, `ProsusAI/finbert`) outperform `static_random_384` on `real - perm_y` test selection F_test(p_mm).
+
+**Prediction:** For both SST-2 and Financial PhraseBank, the paired bootstrap 95% CI for `contextual - static_random` in F_test should be strictly positive.
+
+## Experimental protocol
+
+1. **Pre-registration:** All hypotheses, transforms, nulls, and metrics are pre-registered in this amendment.
+2. **Data loading:** Download datasets and encoders on first run; record provenance in `docs/STAGE2A_PROVENANCE.json`.
+3. **Token extraction:** Extract last-layer token embeddings with fixed max length T_max = 48; strictly strip [CLS], [SEP], [PAD] tokens before any geometry transform, opt selection, or Att-SVM solve.
+4. **Geometry transforms:** Apply `raw`, `l2_norm`, or `abtt` to token embeddings.
+5. **Leakage-free split:** Stratified 40/40/20 split into `split_v`, `split_svm`, `split_test` (per seed, 5 seeds).
+6. **Probe fitting:** Fit L2-regularized logistic regression probe v on mean-pooled `split_v` embeddings.
+7. **Opt computation:** On `split_svm` and `split_test`, define opt_i = argmax_t (y_i * (v^T x_it)) over non-special tokens.
+8. **Null experiments:** Run `gaussian`, `perm_tok`, and `perm_y` nulls with fresh probe fitting for `perm_y`.
+9. **Metrics computation:** Compute gamma, feasibility, and F_test for each null.
+10. **Bootstrap CIs:** Compute paired bootstrap 95% CIs (1000 resamples) for all paired differences.
+
+## Provenance tracking
+
+All downloaded models and datasets must record:
+- Exact Hugging Face commit hash
+- License from model/dataset card
+- SHA256 checksums of downloaded weight files
+
+Record in `docs/STAGE2A_PROVENANCE.json`.
+
+## Code structure
+
+- `src/attnmargin/stage2a.py`: Core Stage 2A implementation
+- `scripts/19_stage2a_frozen.py`: Main Stage 2A runner
+- `tests/test_stage2a.py`: Unit tests for Stage 2A
+- `results/stage2a/`: Output directory for Stage 2A results
+- `cache/stage2a/`: Cache directory for extracted embeddings
+
+## Verification
+
+1. Run `pytest tests/test_stage2a.py` to verify no [CLS]/[SEP]/[PAD] leakage, proper ABTT fitting on `split_v` only, and deterministic reproducibility.
+2. Run full Stage 2A sweep with `python scripts/19_stage2a_frozen.py --encoder <encoder> --dataset <dataset> --transform <transform> --null_type <null_type> --seed0 0 --n_seeds 5 --out results/stage2a/<config>.json`
+3. Compute paired bootstrap 95% CIs for `real - perm_y`, `perm_y - perm_tok`, and `perm_tok - gaussian`.
+4. Update `CLAIMS.csv` and write results summary in `results/stage2a/SUMMARY.md`.
