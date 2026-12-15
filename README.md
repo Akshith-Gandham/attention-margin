@@ -1,6 +1,10 @@
+**[Theory Notes →](https://github.com/Akshith-Gandham/attention-margin/wiki/Theory-Notes)** full derivations, proofs and proof status for every claim (Sections 1–6; each result labelled **Proved (paper-level)** or **Heuristic / Open**, not yet independently audited). Source: [docs/THEORY_NOTES.md](docs/THEORY_NOTES.md).
+
 # attention-margin
 
 ![python](https://img.shields.io/badge/python-3.12%2B-blue) ![mypy](https://img.shields.io/badge/mypy-strict-blue) ![ruff](https://img.shields.io/badge/lint-ruff-informational) ![license](https://img.shields.io/badge/license-MIT-green)
+
+---
 
 **Question.** Theory says one-layer softmax attention trained by gradient descent converges in direction to a max-margin token selector (the Att-SVM of Tarzanagh et al.). Does that picture describe finite training when the signal is weak, and does it help explain why attention is reported to degrade into an MLP on noisy time series?
 **Result.** On a synthetic planted-token task (pre-registered, scored on held-out seeds), attention does not simply go diffuse at low signal-to-noise. In the regime with few constraints per dimension (OVER) it sparsifies on the training set at every SNR, but on a token that is not the signal: fresh-data selection is near chance up to $\rho = 1$ and does not reach 0.9 until $\rho = 4$. In the regime with many constraints per dimension (UNDER) it really does stay diffuse at low SNR, and there the Att-SVM does not exist. The feasibility boundary of the Att-SVM has a closed form at zero signal and a formula with signal, both derived here; all eight pre-registered signal cells landed within 1.2% of the prediction, including two held-out cells. On raw daily stock returns (40 large caps, 2019 to 2024), no model I tried, attention or otherwise, beats the majority-class baseline.
