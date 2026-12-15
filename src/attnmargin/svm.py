@@ -73,3 +73,18 @@ def solve_att_svm(X: Array, z: Array, opt: IntArray, solver: str = "CLARABEL") -
 def w_from_p(p: Array, z: Array) -> Array:
     """Rank-one W with W z = p and minimal Frobenius norm."""
     return np.outer(p, z) / float(z @ z)
+
+
+def solve_soft_svm(X: Array, opt: IntArray, ctil: float, solver: str = "CLARABEL") -> Array | None:
+    """min 0.5 ||p||^2 + (ctil / d) sum_i xi_i s.t. (x_opt - x_t)^T p >= 1 - xi_i, xi >= 0."""
+    n, T, d = X.shape
+    D = constraint_matrix(X, opt)
+    owner = np.repeat(np.arange(n), T - 1)
+    p = cp.Variable(d)
+    xi = cp.Variable(n, nonneg=True)
+    prob = cp.Problem(cp.Minimize(0.5 * cp.sum_squares(p) + (ctil / d) * cp.sum(xi)),
+                      [D @ p >= 1 - xi[owner]])
+    prob.solve(solver=solver)
+    if prob.status not in ("optimal", "optimal_inaccurate") or p.value is None:
+        return None
+    return np.asarray(p.value, dtype=np.float64)

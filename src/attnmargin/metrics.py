@@ -40,3 +40,18 @@ def margin_ratio(X: Array, opt: IntArray, p: Array, norm_p_svm: float) -> float:
     if npn == 0.0:
         return float("nan")
     return float(np.min(D @ p) / npn * norm_p_svm)
+
+
+def selection_rate(X: Array, p: Array, q: IntArray) -> float:
+    """Fraction of sequences whose top-logit token is the planted one."""
+    return float((np.argmax(X @ p, axis=1) == q).mean())
+
+
+def readout_accuracy(X: Array, y: Array, v: Array, p: Array, beta: float) -> float:
+    """Accuracy of sign(sum_t s_t v^T x_t) with s = softmax(beta X p); beta = inf takes the argmax token."""
+    vals = X @ v
+    if np.isinf(beta):
+        f = vals[np.arange(len(X)), np.argmax(X @ p, axis=1)]
+    else:
+        f = (attention_probs(X, beta * p) * vals).sum(axis=1)
+    return float((np.sign(f) == y).mean())
