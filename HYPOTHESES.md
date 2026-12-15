@@ -254,3 +254,21 @@ Step 0, before any code: a literature check (quantum perceptron and sublinear qu
 
 ### AMENDMENT 10a (2026-12-14): Q3 source identified and read
 The user named the source: "Euclidean geometry in the asymptotic spectrum of tensors", OpenAI, November 24, 2026 (86 pages, github.com/openai/math preprints). Read: abstract, introduction (Theorem 1.1, Theorem 1.2), related work and proof outline, plus a keyword scan of the full text. Not read: the proofs in Parts I to III. Findings: the paper is algebraic complexity (Strassen's asymptotic spectrum, spectral flats, prices of tensors placed in a Hilbert space; applications named are arithmetic-circuit lower bounds, a sunflower bound, Fourier transforms, integer multiplication, matrix multiplication). The text never mentions attention, softmax, neural networks, machine learning, SVMs or kernels as models; "quantum" appears only as "quantum functionals" (a term from tensor mathematics, not quantum computing). It gives lower bounds, not algorithms. The one contact point: a shared bit among sites costs the mean width of their convex hull, W(S) = sqrt(2 pi) E max_{s in S} <g, s> for Gaussian g, which is a Gaussian width, the same type of quantity as the statistical dimension behind AMENDMENT 9 and the union bound in T4. This is an analogy of ingredients, not a theorem about attention. Consequence: no speedup or algorithm is derived from this paper, and none is claimed. Any test of "Gaussian width of the token set predicts selectability" would be new exploratory work, to be pre-registered before running.
+
+### RESULTS 3 (2026-12-14): Stage 1c scored at d = 400 (a = 0, 100 reps, seed0 = 1000, main machine)
+Source: `results/phase_score_d400.json` (`scripts/10_score_phase.py`), 98.3% bootstrap CIs over reps. The d = 800 part (AMENDMENT 9b, desktop, 30 reps) is still running and will be reported separately.
+
+| T | alpha_50 (d = 400) | 98.3% CI | predicted 1/delta | relative error |
+|---|---|---|---|---|
+| 2 | 1.990 | [1.976, 2.009] | 2.000 | -0.5% |
+| 4 | 0.921 | [0.916, 0.928] | 0.924 | -0.4% |
+| 6 | 0.682 | [0.675, 0.688] | 0.679 | +0.6% |
+| 8 | 0.566 | [0.558, 0.574] | 0.570 | -0.7% |
+| 12 | 0.459 | [0.455, 0.463] | 0.458 | +0.3% |
+| 16 | 0.397 | [0.394, 0.400] | 0.399 | -0.5% |
+
+- **F1: pass.** |alpha_50(T = 2) - 2| = 0.010 <= 0.1.
+- **F2: pass.** alpha_50 strictly decreasing across T = 4, 8, 16 and across all six T.
+- **L2 check at d = 400: pass.** All six within the pre-registered 4% (the largest error is 0.7%). T = 6 and T = 12 are held-out values for the dev scans. Every predicted value lies inside or within a half-width of the CI.
+- The formula was derived after seeing the d = 50 and d = 100 dev scans and has no fitted parameter (AMENDMENT 9). A pass at d = 400 on fresh seeds is not evidence against that order of events, but it is evidence the formula is not a fit to those scans.
+- Scope: a = 0 only. F3 (signal a > 0) is untested, and the derivation does not cover it.
