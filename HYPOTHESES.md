@@ -223,3 +223,10 @@ Run for rho 1 and 2 (20 seeds, 1e6 steps). The rho = 4 run was killed by the sys
 - F2: alpha_50 strictly decreasing across T in {4, 8, 16} (unchanged), and across all six T.
 - L2 check: |alpha_50 - 1/delta(C°_T)| <= 0.04 alpha_c for every T at d = 400 and d = 800. This tolerance is set now. Failure means the kinematic formula is wrong for finite d at that T and is reported with the numbers.
 - a > 0 is not covered by this formula (the key-coordinate shift breaks the uniform-subspace argument); it is the next L2 attempt, time-boxed to one focused derivation after the a = 0 scored results exist.
+
+### AMENDMENT 9b (2026-12-14, before any scored Stage 1c run): d = 800 cost forces a smaller protocol
+Timing (not a result): one feasibility LP at d = 800, T = 16, n = 320 took about 290 s under load (default HiGHS, 3 parallel workers); at d = 400 it takes 3 to 7 s, roughly cubic in d. The AMENDMENT 9 d = 800 protocol (40 reps, 9 points, six T) is therefore infeasible. Changes, fixed now, solver unchanged:
+- d = 400: T in {2, 4, 6, 8, 12, 16}, 9-point grid at 0.85 to 1.15 times the AMENDMENT 9 predicted alpha_c (from `results/phase_theory_a0.json`), 100 reps, seed0 = 1000.
+- d = 800: T in {2, 4, 8, 16}, 7-point grid at {0.90, 0.95, 0.98, 1.00, 1.02, 1.05, 1.10} times predicted alpha_c, 30 reps, seed0 = 1000. Its bootstrap CIs will be wide; the 0.04 tolerance is judged on the point estimate and the CI is shown.
+- Held-out T = 6, 12 are scored at d = 400 only.
+Everything else in AMENDMENT 9 stands. Per-file manifests may show dirty = True because earlier outputs of the same batch are untracked while later ones run; code is unchanged.
