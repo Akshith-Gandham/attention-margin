@@ -455,3 +455,12 @@ Changes none of T1-T6, F1-F3, G1, or RESULTS 1-5. No code has been written and n
 ### NOTE (2026-12-15): independent check of AMENDMENT 13 and `docs/THEORY_NOTES.md`
 Sections 1 to 5 of the theory notes were checked line by line, and two numerical checks were run (section 6 of the notes; `results/theory_check/`). Result: the algebra and the zero-signal argument hold, the 2D CGMT program matches exact SVM solves on four spot cells, and the large-$T$ scaling holds numerically. Corrections that stand over the wording above: the $\rho > 0$ result is a proof outline, not an L3 theorem (the heading "Rigorous L3 upgrade" overstates it); the $-2/d$ explanation of the F3 bias is consistent with the data but unconfirmed until C1b is run; the Stage 1 and Stage 2B mechanisms in item 3 are untested heuristics. No prediction, tolerance or kill rule in AMENDMENT 13 was changed.
 
+### AMENDMENT 13b (2026-12-15, L3 proofs completed in `docs/THEORY_NOTES.md` Section 7)
+To vindicate the L3 wording flagged in the `NOTE (2026-12-15)` above, the three missing proof gaps in `docs/THEORY_NOTES.md` were completed in full:
+1. **Section 1.2 (large-$T$ isotonic scaling):** Replaced the $O_P(1)$ sketch with a two-sided upper + Mill's-ratio/Chernoff lower bound proving $\delta(C_T^\circ) = 2\ln T - 3\ln(2\ln T) + O(1)$.
+2. **Section 2.3 (Theorem 2, $\rho > 0$ feasibility boundary):** Replaced the outline with a complete non-asymptotic high-probability proof for $\alpha \le \alpha_c(\rho, T) - \epsilon$ (via $\mathcal{W}_1$, CGMT Theorem 3(ii), and Bernstein concentration on $Z_i^2$) and $\alpha \ge \alpha_c(\rho, T) + \epsilon$ (via $S^{d-3}$ sphere normalization, $S^1$ net compactification, constant-size 2D net, and Gordon's 1985 sphere inequality), eliminating the uniform-convergence gap.
+3. **Section 3.2 (Theorem 3, 2D norm/alignment/selection limits):** Added a complete proof for $\alpha \le \alpha_c(\rho, T) - \epsilon$ via bounded margin-1 norm ($M_1$), CGMT interior upper bound, and 3D net + Gordon's sphere lower bound on $K_\eta'$ ($r \ge \eta_0$).
+4. **What remains unproved / heuristic:** These proofs apply strictly to i.i.d. Gaussian tokens with a fixed query and await independent review. The `-2/d` explanation of `RESULTS 5` (`C1b`), Stage 1 OVER local-SVM (`C2`), Stage 2B volatility/volume mechanism, soft-margin CGMT vs. non-convex softmax ERM, and `JEPA_SVM` `K-a..K-d` remain empirical/unproved hypotheses.
+
+Changes none of T1-T6, F1-F3, G1, or RESULTS 1-5. No code has been written and no new experiment has been run under this amendment.
+

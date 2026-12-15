@@ -10,3 +10,4 @@ data/
 install.log
 results/logs/
 dist/
+results/_rescore/

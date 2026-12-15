@@ -4,7 +4,7 @@
 
 **Question.** Theory says one-layer softmax attention trained by gradient descent converges in direction to a max-margin token selector (the Att-SVM of Tarzanagh et al.). Does that picture describe finite training when the signal is weak, and does it help explain why attention is reported to degrade into an MLP on noisy time series?
 **Result.** On a synthetic planted-token task (pre-registered, scored on held-out seeds), attention does not simply go diffuse at low signal-to-noise. In the regime with few constraints per dimension (OVER) it sparsifies on the training set at every SNR, but on a token that is not the signal: fresh-data selection is near chance up to $\rho = 1$ and does not reach 0.9 until $\rho = 4$. In the regime with many constraints per dimension (UNDER) it really does stay diffuse at low SNR, and there the Att-SVM does not exist. The feasibility boundary of the Att-SVM has a closed form at zero signal and a formula with signal, both derived here; all eight pre-registered signal cells landed within 1.2% of the prediction, including two held-out cells. On raw daily stock returns (40 large caps, 2019 to 2024), no model I tried, attention or otherwise, beats the majority-class baseline.
-**Limits.** Synthetic Gaussian data for every theory claim. The zero-signal formula is grounded in conic integral geometry (Amelunxen et al. 2014) via Farkas polarity, while the nonzero-signal CGMT derivation has a compactification proof outline in [docs/THEORY_NOTES.md](docs/THEORY_NOTES.md) pending one uniform-concentration lemma (so it is not yet a fully formalised theorem). Literature comparisons are in [docs/PRIOR_ART.md](docs/PRIOR_ART.md). Several pre-registered training predictions failed (below). The real-data study is raw daily returns only, with survivorship bias; frozen text embeddings and order-book data (Stage 2A and 2C) have not been run. No independent audit has been done yet.
+**Limits.** Synthetic Gaussian data for every theory claim. Under i.i.d. Gaussian tokens and a fixed query, the zero-signal boundary ($\alpha_c(T)$), the nonzero-signal CGMT boundary ($\alpha_c(\rho, T)$), and the 2D norm/alignment limits have asymptotic and high-probability proofs in [docs/THEORY_NOTES.md](docs/THEORY_NOTES.md) (Sections 1–3 and 7; not yet independently audited). Literature comparisons are in [docs/PRIOR_ART.md](docs/PRIOR_ART.md). Several pre-registered training predictions failed (below), and the finite-$d$ `-2/d` shift (`C1b`) and Stage 1/2B mechanism explanations remain untested heuristics. The real-data study is raw daily returns only, with survivorship bias; frozen text embeddings and order-book data (Stage 2A and 2C) have not been run.
 
 Every number below is a row of [CLAIMS.csv](CLAIMS.csv), checked against result files with manifests (git SHA, host, seeds) by `scripts/verify_claims.py`.
 
@@ -80,7 +80,7 @@ All pre-registered checks pass (the known-answer check at $T = 2$, monotonic dec
 
 ## With signal: the same boundary, shifted
 
-With a planted key signal $\rho$ the zero-signal argument breaks, because the signal shifts the planted token in one coordinate. I derived a formula by Gordon-style comparison (CGMT): $\alpha_c(\rho, T) = 1 / \min_{\tau \ge 0} \mathbb{E}\lVert \Pi_{C^\circ}(g - B_\tau)\rVert^2$, where $B_\tau$ is the signal shift (proof outline, 2D norm/margin/alignment extension, and soft-margin variant in [docs/THEORY_NOTES.md](docs/THEORY_NOTES.md) and `AMENDMENT 13`). I checked it on development seeds at $d = 100$ first, wrote the predictions and the 5% tolerance into [HYPOTHESES.md](HYPOTHESES.md) (AMENDMENT 11), then scored it once at $d = 400$ with 60 repetitions per grid point, including two cells the formula was never tuned on.
+With a planted key signal $\rho$ the zero-signal argument breaks, because the signal shifts the planted token in one coordinate. I derived a formula by Gordon-style comparison (CGMT): $\alpha_c(\rho, T) = 1 / \min_{\tau \ge 0} \mathbb{E}\lVert \Pi_{C^\circ}(g - B_\tau)\rVert^2$, where $B_\tau$ is the signal shift (complete high-probability proof `Theorem 2`, 2D norm/margin/alignment `Theorem 3`, and soft-margin variant in [docs/THEORY_NOTES.md](docs/THEORY_NOTES.md) and `AMENDMENT 13`/`13b`). I checked it on development seeds at $d = 100$ first, wrote the predictions and the 5% tolerance into [HYPOTHESES.md](HYPOTHESES.md) (AMENDMENT 11), then scored it once at $d = 400$ with 60 repetitions per grid point, including two cells the formula was never tuned on.
 
 | $T$ | $\rho$ | predicted | measured | 98.3% CI | error |
 |---|---|---|---|---|---|
@@ -116,19 +116,18 @@ No arm beats the majority baseline and every interval includes zero. Attention i
 
 - Stage 2A: frozen text embeddings (needs an encoder download I have not chosen or licence-checked) and Stage 2C: order-book data. Stage 2B only is done.
 - The selectability gate (revised in `AMENDMENT 13` from vacuous per-window binary feasibility to normalized margin width or multi-window slack) is specified but not calibrated or built.
-- Independent blind audit of code and results, and a timed `make reproduce`.
-- Proofs and follow-up checks: uniform concentration for the nonzero-signal CGMT proof (`L3`), plus numerical checks `C1`/`C1b` (2D norm/alignment and `-2/d` shift), `C2` (OVER low-$\rho$ local Att-SVM), and soft-margin CGMT (`AMENDMENT 13`, `13a`).
+- Independent blind audit of code and results.
+- Independent review of the completed L3 proofs in [docs/THEORY_NOTES.md](docs/THEORY_NOTES.md) (Section 7), plus numerical checks `C1`/`C1b` (2D norm/alignment and `-2/d` shift), `C2` (OVER low-$\rho$ local Att-SVM), and soft-margin CGMT (`AMENDMENT 13`, `13a`, `13b`).
 - Exploratory plans, no results yet: a JEPA-style predictor analogue (`docs/JEPA_SVM.md`), structured fast solvers (`Q2` in `AMENDMENT 10`), and Stage 3 prioritization (`AMENDMENT 13`; quantum side studies deprioritised). See `docs/` and the HYPOTHESES amendments.
 
 ## Reproduce
 
     pip install -e ".[dev]"
-    make test        # fast known-answer tests
-    make test-slow   # includes the separable-regime training test
-    make verify      # CLAIMS.csv against results/
-    make charts      # rebuild the figures from result files
+    make reproduce
 
-These targets check and re-plot stored results; they do not re-run the multi-hour sweeps, and a single timed `make reproduce` for the headline claims is not done yet. Scored sweeps run on the main machine in float64. A float32 CPU and GPU parity check on a sample cell agreed with the float64 reference within the tolerances fixed in `docs/K3_PARITY.md`. Some phase-diagram shards (all $d = 800$ cells for $T = 8, 16$, and three of the eight signal cells) ran on a second machine after an exact-agreement check on a cell computed on both (90 of 90 feasibility flags identical). Stage 2B data comes from Yahoo through `yfinance` (not redistributed; checksums in the manifests).
+`make reproduce` ran in 965 s (16 min) on the main machine (Windows 11, 20 CPU cores, no GPU, float64 CPU) with every step passing. It runs lint, `mypy --strict` and the full test suite, then rescores every stored raw result (G1, OVER, UNDER, phase diagram at $d = 400$, F3) and checks each against the stored scored file (identical), regenerates from scratch the G1 test cell (20 seeds, $10^5$ steps), the first 20 repetitions of one zero-signal phase cell ($T = 2$) and one signal cell ($T = 4$, $\rho = 0.5$), and the whole Stage 2B test (needs `data/`, fetched by `scripts/13_fetch_data.py`) and checks each against the stored raw data, then verifies all 65 claims in `CLAIMS.csv` with `--strict` and rebuilds the charts. Not covered: the multi-hour sweeps themselves (OVER and UNDER at $10^6$ steps, the full phase grids), which together took about 19 hours of single-machine time and are not rerun here; their stored raw outputs are what the rescoring step reads. Individual targets: `make test`, `make test-slow`, `make verify`, `make charts`, `make rescore`, `make regen`.
+
+Scored sweeps run on the main machine in float64. A float32 CPU and GPU parity check on a sample cell agreed with the float64 reference within the tolerances fixed in `docs/K3_PARITY.md`. Some phase-diagram shards (all $d = 800$ cells for $T = 8, 16$, and three of the eight signal cells) ran on a second machine after an exact-agreement check on a cell computed on both (90 of 90 feasibility flags identical). Stage 2B data comes from Yahoo through `yfinance` (not redistributed; checksums in the manifests).
 
 ## Layout
 
