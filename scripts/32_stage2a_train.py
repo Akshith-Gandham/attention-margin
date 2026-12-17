@@ -18,13 +18,13 @@ from attnmargin.manifest import build_manifest, write_result
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--stage", choices=["dev", "test"], required=True)
-ap.add_argument("--emb", default="cache/stage2a/emb")
+ap.add_argument("--emb", default="cache/stage2a/npy")
 ap.add_argument("--chosen", default="")
 ap.add_argument("--encoders", nargs="+", default=["E1", "E2"])
 ap.add_argument("--datasets", nargs="+", default=["sst2", "fpb", "tfn"])
 ap.add_argument("--qs", type=float, nargs="+", default=[0.0, 0.2, 0.4])
 ap.add_argument("--ks", type=int, nargs="+", default=[0, 64])
-ap.add_argument("--seeds", type=int, default=20)
+ap.add_argument("--seeds", type=int, default=10)
 ap.add_argument("--control_seeds", type=int, default=5)
 ap.add_argument("--workers", type=int, default=12)
 ap.add_argument("--seed", type=int, default=0)
@@ -39,8 +39,8 @@ _C = {}
 
 
 def load(enc, ds, sp):
-    z = np.load(Path(args.emb) / f"{enc}_{ds}_{sp}.npz")
-    return z["X"], z["M"], z["y"].astype(np.float32)
+    base = Path(args.emb) / f"{enc}_{ds}_{sp}"
+    return [np.load(f"{base}_{n}.npy", mmap_mode="r") for n in ("X", "M", "y", "pool")]
 
 
 def flip(y, q, seed):
@@ -52,27 +52,24 @@ def flip(y, q, seed):
 
 class Split:
     def __init__(self, enc, ds, sp, k, mu, sd, seed):
-        X, M, y = load(enc, ds, sp)
-        self.X = torch.from_numpy(X)
-        self.M = torch.from_numpy(M)
-        self.y = y
+        self.X, self.M, y, self.pool = load(enc, ds, sp)
+        self.y = np.asarray(y, dtype=np.float32)
         self.k = k
         self.mu = torch.from_numpy(mu)
         self.sd = torch.from_numpy(sd)
-        pool = self.X[self.M]
-        self.pool = pool
         rng = np.random.default_rng(seed)
-        self.dist = torch.from_numpy(rng.integers(0, len(pool), size=(len(y), k))) if k else None
+        self.dist = rng.integers(0, len(self.pool), size=(len(self.y), k)) if k else None
 
     def batch(self, idx):
-        X = self.X[idx].float()
-        M = self.M[idx]
+        ii = np.sort(np.asarray(idx))
+        X = torch.from_numpy(np.asarray(self.X[ii])).float()
+        M = torch.from_numpy(np.asarray(self.M[ii]))
         if self.k:
-            Dx = self.pool[self.dist[idx]].float()
+            Dx = torch.from_numpy(np.asarray(self.pool[np.sort(self.dist[ii], axis=1)])).float()
             X = torch.cat([X, Dx], 1)
-            M = torch.cat([M, torch.ones(len(idx), self.k, dtype=torch.bool)], 1)
+            M = torch.cat([M, torch.ones(len(ii), self.k, dtype=torch.bool)], 1)
         X = (X - self.mu) / self.sd
-        return X * M.unsqueeze(2), M
+        return X * M.unsqueeze(2), M, ii
 
 
 class Net(nn.Module):
@@ -109,8 +106,8 @@ def predict(net, sp, with_mass=False):
     out, mass = [], []
     with torch.no_grad():
         for i in range(0, len(sp.y), 512):
-            idx = torch.arange(i, min(i + 512, len(sp.y)))
-            X, M = sp.batch(idx)
+            idx = np.arange(i, min(i + 512, len(sp.y)))
+            X, M, _ = sp.batch(idx)
             out.append(net(X, M).numpy().astype(np.float64))
             if with_mass:
                 mass.append(net.weights(X, M).max(1).values.numpy())
@@ -129,8 +126,7 @@ def fit(arm, lr, wd, tr, ytr, seed, epochs=None, va=None, patience=5, cap=40):
         net.train()
         perm = torch.randperm(len(yt), generator=g)
         for i in range(0, len(perm), BS):
-            b = perm[i:i + BS]
-            X, M = tr.batch(b)
+            X, M, b = tr.batch(perm[i:i + BS].numpy())
             loss = nn.functional.softplus(-yt[b] * net(X, M)).mean()
             opt.zero_grad()
             loss.backward()
@@ -145,24 +141,38 @@ def fit(arm, lr, wd, tr, ytr, seed, epochs=None, va=None, patience=5, cap=40):
     return net, hist
 
 
+_MOM = {}
+
+
 def moments(enc, ds):
-    X, M, _ = load(enc, ds, "train")
-    t = X[M].astype(np.float32)
-    return t.mean(0), t.std(0) + 1e-6
+    if (enc, ds) not in _MOM:
+        pool = load(enc, ds, "train")[3]
+        t = np.asarray(pool[::max(1, len(pool) // 200000)]).astype(np.float32)
+        _MOM[(enc, ds)] = (t.mean(0), t.std(0) + 1e-6)
+    return _MOM[(enc, ds)]
+
+
+_CELL = {}
 
 
 def cell_data(cell):
+    if cell in _CELL:
+        return _CELL[cell]
+    _CELL.clear()
     enc, ds, q, k = cell
     mu, sd = moments(enc, ds)
     tr = Split(enc, ds, "train", k, mu, sd, 1)
     dv = Split(enc, ds, "dev", k, mu, sd, 2)
     te = Split(enc, ds, "test", k, mu, sd, 3)
-    return tr, dv, te, flip(tr.y, q, 11), flip(dv.y, q, 12)
+    td = Split(enc, ds, "traindev", k, mu, sd, 5)
+    ytr, yva = flip(tr.y, q, 11), flip(dv.y, q, 12)
+    _CELL[cell] = (tr, dv, te, td, ytr, yva)
+    return _CELL[cell]
 
 
 def job_dev(j):
     cell, arm, lr, wd, s = j
-    tr, dv, _, ytr, yva = cell_data(cell)
+    tr, dv, _, _, ytr, yva = cell_data(cell)
     dv.y = yva
     net, hist = fit(arm, lr, wd, tr, ytr, s, va=dv)
     return j, hist
@@ -177,25 +187,17 @@ def pick(cells):
 def job_test(j):
     cell, arm, s = j
     c = json.load(open(args.chosen))["metrics"]["arms"]["|".join(map(str, cell))][arm]["chosen"]
-    tr, dv, te, ytr, yva = cell_data(cell)
+    tr, dv, te, td, ytr, yva = cell_data(cell)
     lr, wd, _ = c["cfg"]
-    X = torch.cat([tr.X, dv.X])
-    tr2 = Split.__new__(Split)
-    tr2.__dict__.update(tr.__dict__)
-    tr2.X, tr2.M = X, torch.cat([tr.M, dv.M])
-    tr2.y = np.concatenate([tr.y, dv.y])
-    rng = np.random.default_rng(5)
-    tr2.pool = tr2.X[tr2.M]
-    tr2.dist = torch.from_numpy(rng.integers(0, len(tr2.pool), size=(len(tr2.y), tr.k))) if tr.k else None
     y2 = np.concatenate([ytr, yva])
-    net, _ = fit(arm, lr, wd, tr2, y2, s, epochs=c["epochs"])
+    net, _ = fit(arm, lr, wd, td, y2, s, epochs=c["epochs"])
     z = predict(net, te)
     ctl = None
     if arm == "M2" and s < args.control_seeds:
         yperm = np.random.default_rng(100 + s).permutation(y2)
-        net2, _ = fit(arm, lr, wd, tr2, yperm, s, epochs=c["epochs"])
+        net2, _ = fit(arm, lr, wd, td, yperm, s, epochs=c["epochs"])
         ctl = predict(net2, te, True)[1]
-    _, mass = predict(net, te, True) if arm == "M2" else (None, None)
+    mass = predict(net, te, True)[1] if arm == "M2" else None
     return cell, arm, s, z.astype(np.float32), mass, ctl
 
 
@@ -234,9 +236,7 @@ if __name__ == "__main__":
         out["cells"] = {}
         for c in cells:
             key = "|".join(map(str, c))
-            _, _, te = None, None, Split(c[0], c[1], "test", c[3], *moments(c[0], c[1]), 3)
-            y = te.y
-            c0 = None
+            y = np.asarray(load(c[0], c[1], "test")[2], dtype=np.float32)
             r = {"n_test": int(len(y)), "arms": {}}
             for a in ARMS:
                 zs = np.stack([z for (cc, aa, s, z, m, ct) in res if cc == c and aa == a])

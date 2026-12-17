@@ -107,7 +107,7 @@ if __name__ == "__main__":
     jobs = []
     for enc in args.encoders:
         for ds in args.datasets:
-            for nb in args.nbs:
+            for nb in args.nbs + ([384] if enc == "E2" else []):
                 for cond in CONDS:
                     if cond in ("g_iso", "g_cov") and enc == "E0":
                         continue

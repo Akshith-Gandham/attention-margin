@@ -7,6 +7,7 @@ import argparse
 import itertools
 import json
 import time
+import warnings
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -33,7 +34,7 @@ DEV_DAYS = ["01302019", "03272019"]
 TEST_DAYS = ["07302019", "08302019", "10302019", "12302019", "01302020"]
 TICK = ["AAPL", "MSFT", "INTC", "AMZN", "GOOGL"]
 TIGHT = {"AAPL", "MSFT", "INTC"}
-ARMS = ["B1", "B2", "B3", "B4", "A2"]
+ARMS = ["B1", "B2", "B3", "B4", "A2", "A2P"]
 LRS, WDS, CAPS = (1e-3, 3e-3, 1e-2), (0.0, 1e-3), (5, 15, 40)
 BS = 1024
 _G = {}
@@ -87,9 +88,10 @@ class Net(nn.Module):
     def __init__(self, arm, hidden=64):
         super().__init__()
         self.arm = arm
-        if arm == "A2":
-            self.p = nn.Parameter(torch.zeros(D))
-            self.w = nn.Linear(D, 1)
+        if arm in ("A2", "A2P"):
+            dd = D + 1 if arm == "A2P" else D
+            self.p = nn.Parameter(torch.zeros(dd))
+            self.w = nn.Linear(dd, 1)
         elif arm in ("B1", "B3"):
             self.m = nn.Linear(D, 1)
         elif arm == "B2":
@@ -97,12 +99,18 @@ class Net(nn.Module):
         else:
             self.m = nn.Sequential(nn.Linear(T * D, hidden), nn.ReLU(), nn.Linear(hidden, 1))
 
+    def prep(self, X):
+        if self.arm == "A2P":
+            pos = torch.linspace(-1.0, 1.0, T).view(1, T, 1).expand(len(X), T, 1)
+            return torch.cat([X, pos], 2)
+        return X
+
     def weights(self, X):
-        return torch.softmax(X @ self.p, dim=1)
+        return torch.softmax(self.prep(X) @ self.p, dim=1)
 
     def forward(self, X):
-        if self.arm == "A2":
-            return self.w((self.weights(X).unsqueeze(2) * X).sum(1)).squeeze(1)
+        if self.arm in ("A2", "A2P"):
+            return self.w((self.weights(X).unsqueeze(2) * self.prep(X)).sum(1)).squeeze(1)
         if self.arm == "B3":
             return self.m(X.mean(1)).squeeze(1)
         if self.arm in ("B1", "B2"):
@@ -119,15 +127,15 @@ def predict(net, X):
     out = []
     with torch.no_grad():
         for i in range(0, len(X), 8192):
-            out.append(net(torch.from_numpy(X[i:i + 8192])).numpy().astype(np.float64))
+            out.append(net(torch.from_numpy(np.ascontiguousarray(X[i:i + 8192]))).numpy().astype(np.float64))
     return np.concatenate(out)
 
 
 def fit(arm, lr, wd, Xtr, ytr, seed, epochs=None, Xva=None, yva=None, patience=5, cap=40):
     torch.manual_seed(seed)
     net = Net(arm)
+    Xt, yt = torch.from_numpy(np.ascontiguousarray(Xtr)), torch.from_numpy(np.ascontiguousarray(ytr))
     opt = torch.optim.Adam(net.parameters(), lr=lr, weight_decay=wd)
-    Xt, yt = torch.from_numpy(Xtr), torch.from_numpy(ytr)
     g = torch.Generator().manual_seed(seed)
     hist, best = [], (np.inf, 0)
     for ep in range(1, (epochs or cap) + 1):
@@ -151,8 +159,9 @@ def fit(arm, lr, wd, Xtr, ytr, seed, epochs=None, Xva=None, yva=None, patience=5
 
 def init_worker(path):
     torch.set_num_threads(2)
-    z = np.load(path)
-    _G.update({k: z[k] for k in z.files})
+    warnings.filterwarnings("ignore")
+    for f in Path(path).glob("*.npy"):
+        _G[f.stem] = np.load(f, mmap_mode="r")
     if args.chosen:
         _G["chosen"] = json.load(open(args.chosen))["metrics"]["arms"]
 
@@ -169,7 +178,7 @@ def job_test(j):
     lr, wd, _cap = c["cfg"]
     net, _ = fit(arm, lr, wd, _G[f"Xtr{h}"], _G[f"ytr{h}"], s, epochs=c["epochs"])
     z = predict(net, _G[f"Xte{h}"])
-    mass = float(np.median(net.weights(torch.from_numpy(_G[f"Xte{h}"][:20000])).detach().numpy()[:, -4:].sum(1))) if arm == "A2" else None
+    mass = float(np.median(net.weights(torch.from_numpy(np.ascontiguousarray(_G[f"Xte{h}"][:20000]))).detach().numpy()[:, -4:].sum(1))) if arm in ("A2", "A2P") else None
     w = net.m.weight.detach().numpy().ravel().copy() if arm == "B1" else None
     return h, arm, s, z.astype(np.float32), mass, w
 
@@ -230,10 +239,15 @@ if __name__ == "__main__":
             data.update({f"yte{h}": ye, f"tte{h}": te, f"bte{h}": be})
             out["horizons"][str(h)] = {"n_train": int(len(y1)), "n_test": int(len(ye)), "train_up": float((y1 > 0).mean()), "test_up": float((ye > 0).mean())}
         print("built", h, {k: v for k, v in out["horizons"][str(h)].items()}, round(time.time() - t0), flush=True)
-    np.savez(cache / f"{args.stage}.npz", **data)
+    wdir = cache / args.stage
+    wdir.mkdir(exist_ok=True)
+    for f in wdir.glob("*.npy"):
+        f.unlink()
+    for k, v in data.items():
+        np.save(wdir / f"{k}.npy", v)
     if args.stage == "dev":
         jobs = [(h, a, lr, wd, s) for h in args.horizons for a in ARMS for lr in LRS for wd in WDS for s in range(3)]
-        with Pool(args.workers, initializer=init_worker, initargs=(cache / "dev.npz",)) as pool:
+        with Pool(args.workers, initializer=init_worker, initargs=(cache / "dev",)) as pool:
             res = dict(pool.map(job_dev, jobs, chunksize=1))
         out["arms"] = {}
         for h in args.horizons:
@@ -256,7 +270,7 @@ if __name__ == "__main__":
                 print(h, a, ties[0]["cfg"], ties[0]["epochs"], round(ties[0]["val_logloss"], 5), "C0", round(c0, 5), flush=True)
     else:
         jobs = [(h, a, s) for h in args.horizons for a in ARMS for s in range(args.seeds)]
-        with Pool(args.workers, initializer=init_worker, initargs=(cache / "test.npz",)) as pool:
+        with Pool(args.workers, initializer=init_worker, initargs=(cache / "test",)) as pool:
             res = pool.map(job_test, jobs, chunksize=1)
         for h in args.horizons:
             yte, te, be = data[f"yte{h}"], data[f"tte{h}"], data[f"bte{h}"]
@@ -276,8 +290,8 @@ if __name__ == "__main__":
                     rr["arms"][a] = {"logloss_minus_c0": est, "ci_low": lo, "ci_high": hi, "logloss": float(loss.mean()), "acc": acc,
                                      "acc_minus_majority": acc - rr["majority_acc"],
                                      "seed_sd_logloss": float(np.std([logloss_vec(z[m], yte[m]).mean() for z in zs]))}
-                if "A2" in rr["arms"]:
-                    rr["att_last4_mass"] = float(np.mean([mass for (hh, aa, s, z, mass, w) in res if hh == h and aa == "A2"]))
+                for aname in ("A2", "A2P"):
+                    rr["att_last4_mass_" + aname] = float(np.mean([mass for (hh, aa, s, z, mass, w) in res if hh == h and aa == aname]))
                 r["regimes"][rg] = rr
                 print(h, rg, {a: round(rr["arms"][a]["logloss_minus_c0"], 5) for a in ARMS}, flush=True)
             w = np.mean([w for (hh, aa, s, z, mass, w) in res if hh == h and aa == "B1"], axis=0).astype(np.float32)
