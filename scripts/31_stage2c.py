@@ -245,6 +245,9 @@ if __name__ == "__main__":
         f.unlink()
     for k, v in data.items():
         np.save(wdir / f"{k}.npy", v)
+    for k in list(data):
+        if k.startswith("X"):
+            data[k] = np.load(wdir / f"{k}.npy", mmap_mode="r")
     if args.stage == "dev":
         jobs = [(h, a, lr, wd, s) for h in args.horizons for a in ARMS for lr in LRS for wd in WDS for s in range(3)]
         with Pool(args.workers, initializer=init_worker, initargs=(cache / "dev",)) as pool:
