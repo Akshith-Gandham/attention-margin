@@ -645,3 +645,67 @@ All three result files carry clean manifests (`dirty: false`): `c2.json` and `c3
    - At rho in {0.5, 1, 2} the soft-margin program returns $p \approx 0$ (norm $10^{-9}$ to $10^{-13}$) at every C-tilde, while the trained model does not collapse (median norm 1.64, 1.88, 4.37; accuracy 0.521, 0.584, 0.775 vs 0.534, 0.570, 0.646 for the collapsed soft solution). The cosines reported in these cells come from numerical jitter and carry no information.
    - At rho = 4, the only non-degenerate case: cos(ERM, soft) = 0.986, 0.988, 0.987, 0.986 for C-tilde = 0.5, 2, 8, 32; norm ratio ERM/soft = 8.6, 6.4, 5.6, 5.3 (falling as C-tilde grows); $F_{\mathrm{test}}$ 0.952 vs 0.957 to 0.956; accuracy 0.982 vs 0.995 to 0.997.
    - Consequence: at these C-tilde values the soft-margin QP does not describe the trained non-convex model below rho = 4. `Theorem 4` stays scoped to the convex QP.
+
+### AMENDMENT 17 (2026-12-16): Stage 2B version 2 put in force, and clarifications to AMENDMENT 15
+**Approval.** On 2026-12-16 the user wrote "do 2A-C, dont worry about the plan, and do whatever downloads are the most impressive/gives most to talk about". I read that as approval of AMENDMENT 15 as drafted and of the yfinance fetch it needs. AMENDMENT 15 is therefore in force from this entry. Nothing has been fetched and no version-2 code has been written when this entry is committed.
+
+**Disclosure.** My training data may include broad news about 2025 and 2026 markets. I have not read any 2025 or later price in this project, and no numbers from memory are used.
+
+**Clarifications that change no prediction, tolerance or kill rule.**
+1. Version-2 files go to `data/prices_v2/` with `data/MANIFEST_v2.json`; the version-1 files are not touched. The fetch covers the 40 tickers named in AMENDMENT 15 from 2009-06-01 to the last complete trading day on the fetch date. Where a ticker has data before 2010 only partly, it is used as-is; a ticker with fewer than 1,500 rows before 2019 is dropped and the drop is recorded.
+2. Early stopping: for an Adam configuration with epoch cap 40, the fit is run once with patience 5 and the best-validation epoch is kept; the caps 5 and 15 read off the same run (the epoch of best validation loss within the first 5 or 15 epochs), because the runs share seed, initialisation and batches. This is exactly what separate runs would give.
+3. Positive control: the configuration of each arm is the one chosen on the real dev labels. For each of the 20 label draws every arm is refitted (3 seeds for Adam arms) on the dev training window with the replaced labels. An arm "detects" the edge in a draw if the upper end of the 99.17% month-block interval for its validation log loss minus C0's is below 0.
+4. Intercept of A1b: one scalar added to the logit, trained jointly with $p$ by full-batch GD from 0.
+5. Confirmatory training uses all 40 tickers, 2010-01-01 to 2018-12-31, standardised with training-window moments. The 20 Adam seeds give per-sample loss averaged over seeds; the bootstrap is conditional on those fits.
+6. The test sample for every window is its label date (the next trading day); the primary window is label dates from 2025-01-01.
+7. Results are recorded as RESULTS 7 (RESULTS 6 is used by the numerical checks).
+
+### AMENDMENT 18 (2026-12-16): Stage 2A, frozen text embeddings (written before any download or code)
+**What I have seen.** Nothing from any text dataset or embedding model. I know from the literature that sentence encoders have anisotropic token geometry and that SST-2 accuracy of a linear probe on frozen features is in the high 80s, so some predictions below are not blind to that.
+
+**Question.** On real contextual tokens, (a) are token clouds more or less selectable (Att-SVM feasible) than Gaussian clouds, and why; (b) does one-layer attention beat mean pooling when the signal is concentrated in a few tokens; and (c) do the two SNR dials of the theory (dilution of the signal among distractor tokens, and label noise) change that in the direction the theory and the time-series paper imply.
+
+**Encoders (frozen, last-layer token states, special tokens removed, at most T = 32 word pieces).** E1: `sentence-transformers/all-MiniLM-L6-v2` (d = 384, Apache-2.0 per model card, to be checked). E2: `ProsusAI/finbert` (d = 768, fine-tuned for financial sentiment, so its tokens are already label-informative). E0, a control: the static word-piece embedding matrix of E1 (no context). Licences and file SHA-256 are recorded in `docs/STAGE2A_PROVENANCE.json` and the cache is `cache/stage2a/` (gitignored, not redistributed).
+
+**Datasets (Hugging Face Hub, binary tasks; neutral class dropped and the count reported).** (1) SST-2 (GLUE): train phrases subsampled to 20,000 with a fixed seed, split 80/20 into train and dev by sentence id where available; test = GLUE validation (872 sentences). (2) Financial PhraseBank, 50%-agreement subset, positive vs negative (CC BY-NC-SA 3.0, research use, not redistributed): random split 60/20/20 with a fixed seed. (3) Twitter Financial News Sentiment (`zeroshot/twitter-financial-news-sentiment`, MIT): bullish vs bearish; test = the provided validation split, dev = 20% of the provided train split. If a dataset cannot be obtained in a standard file form, I substitute the nearest alternative and record it in an AMENDMENT 18a before any model sees it. Test sets are small (a few hundred to about 900 sentences), so intervals are wide and this is stated up front.
+
+**Arms (logistic loss, same standardised tokens, p initialised at 0 so attention starts as mean pooling).** C0 constant (training prior). M1 mean pool + linear. M2 attention: logit $= u^\top \sum_t \mathrm{softmax}(X p)_t x_t + b$ with learned $u, p, b$. M3 MLP (64 hidden) on mean pool. M4 per-dimension max pool + linear. Equal tuning: 6 configurations per arm (learning rate $\{10^{-3}, 3\times10^{-3}, 10^{-2}\}$ $\times$ weight decay $\{0, 10^{-3}\}$), 3 seeds, early stopping with patience 5 and cap 40 epochs, chosen by mean dev log loss, ties within $10^{-4}$ to the smaller learning rate. Test data are scored once, with the chosen configurations refit on train + dev with 20 seeds.
+
+**SNR dials (applied to train and dev only; test is always clean and undiluted... except dilution, which is applied to test too since it changes the input).**
+- Label noise $q \in \{0, 0.2, 0.4\}$: each train and dev label is flipped with probability $q$ (fixed seed).
+- Dilution $k \in \{0, 64\}$: $k$ distractor tokens, drawn from tokens of random other sentences of the same split and encoder, are added to every sentence (train, dev and test), with random positions; $T \le 96$.
+Primary grid: 2 encoders (E1, E2) $\times$ 3 datasets $\times$ $q \times k$ = 36 cells. E0 is run only at $q = 0$, $k \in \{0, 64\}$ for the selectability part.
+
+**Selectability measurement (no training).** The score direction $w$ is the logistic-regression direction on mean-pooled train embeddings; for a test sentence the target token is $\mathrm{opt}_i = \arg\max_t y_i (w^\top x_t)$ (as in Stage 2B). A batch of $n_b$ sentences is feasible if one $p$ makes every target token beat all others in its sentence (LP). $n_b \in \{16, 32, 64, 128, 256\}$, 200 random batches per cell, 99% Wilson intervals. Conditions: real E1, real E2, real E0, isotropic Gaussian tokens with the same $d$ and the empirical sentence-length distribution (G-iso), Gaussian with the covariance of the real tokens (G-cov), and real tokens with labels permuted within the test set.
+
+**Predictions, set now (probability in brackets).**
+- P-S1. At the $n_b$ nearest the feasibility transition of G-iso, real E1 and E2 are more often feasible than G-iso by at least 0.10 [65%]; E0 (static) by less than E1 [70%].
+- P-S2. G-cov removes at least 70% of that excess [55%]. If it does not, the excess is not a covariance effect.
+- P-S3. Permuting labels changes the feasible fraction by at most 0.05 at every $n_b$ [75%]: selectability is a property of token geometry, not of the labels, as found for returns.
+- P-A1 (clean). At $q = 0, k = 0$ attention is not better than mean pool: the 99% interval of M1 minus M2 test log loss includes 0 or is negative in at least 4 of the 6 encoder-dataset cells [65%].
+- P-A2 (dilution). At $q = 0$, the gap (M1 minus M2 log loss, positive means attention better) is larger at $k = 64$ than at $k = 0$, with the interval of the difference above 0, in at least 4 of 6 cells [70%].
+- P-A3 (label noise). At $k = 64$, the gap at $q = 0.4$ is smaller than at $q = 0$ in at least 4 of 6 cells and its interval includes 0 in at least 5 of 6 cells [70%].
+- P-A4 (selection). Median top-token attention mass of M2 at $q = 0, k = 64$ exceeds that of a copy trained on permuted labels by at least 0.05, and at $q = 0.4$ by less than 0.02 [60%].
+- Kill / limits: if M2 is within its interval of M1 in all 36 cells, the report says attention gave no measurable benefit over mean pooling on frozen text tokens in any regime tried, which would count against "attention helps when its theory applies" and not for "low SNR explains degeneration". Every cell is reported, misses included.
+
+**Not covered.** Fine-tuned encoders, longer contexts, generative LMs, and forward-return labels for headlines (no suitable open dataset chosen). Label noise is not feature noise. No trading claim.
+
+### AMENDMENT 19 (2026-12-16): Stage 2C, limit-order-book windows (written before any feature or code)
+**Data (already on disk, no download).** The Nasdaq ITCH 5.0 event files extracted by the sibling project `lobreplay` (`data/events/*.npy`, tickers AAPL, MSFT, INTC, AMZN, GOOGL). Splits follow `lobreplay`: dev days 2019-01-30 and 2019-03-27; test days 2019-07-30, 2019-08-30, 2019-10-30, 2019-12-30 and 2020-01-30. Those test days were already used by `lobreplay` for a different question (market-making P&L); no label or return from them has been used here. The books are rebuilt with the `lobreplay` reference book (read-only import), regular session 09:45 to 15:45 ET.
+
+**What I have seen.** From `lobreplay`: AAPL, MSFT and INTC are tight names (spread 1 to 2 ticks) and AMZN and GOOGL are wide (50 or more ticks), so the label balance at short horizons will differ by name. Nothing about price direction.
+
+**Tokens and labels.** A snapshot after every 8th book-changing message; token features (D = 20): for the best 5 levels per side, price offset from the mid in ticks, and $\log(1 + \text{size})$. Per-ticker standardisation with dev-day moments. A window is $T = 32$ consecutive snapshots (256 messages); windows start every 64 messages. Label: sign of the mid-price change over the next $h$ messages, windows with zero change dropped; $h \in \{16, 128, 1024, 8192\}$. The horizon is the SNR dial (predictability decays with $h$).
+
+**Arms (logistic loss).** C0 constant. B1 logistic on the last snapshot. B2 MLP (64 hidden) on the last snapshot. B3 mean pool + linear. B4 MLP on the flattened window. A2 attention (learned $u, p, b$, $p$ initialised at 0). One model for all tickers (per-ticker standardised). Tuning as in AMENDMENT 18 (6 configurations, 3 seeds, early stopping), train on the first dev day, validate on the second; the chosen configuration is refit on both dev days with 20 seeds; test days scored once.
+
+**Intervals.** Log loss minus C0, pooled over tickers, with a 99% block bootstrap (blocks of 5 minutes, resampled across test days, tickers and time; 10,000 resamples), plus the same by spread regime (tight vs wide). Also accuracy minus majority.
+
+**Predictions, set now.**
+- P-C1. At $h = 16$ the best arm beats C0 with an interval entirely below 0, pooled and in the tight regime [90%]. The improvement at $h = 8192$ is below 25% of that at $h = 16$ [65%].
+- P-C2 (degeneration at high SNR). At $h = 16$, A2 is not better than the better of B1 and B2 by more than 0.002 nats [70%]. If this holds at $h = 16$ it holds at every $h$ [75% conditional]. If it holds, attention does not degenerate here because of low SNR: it degenerates to a last-snapshot model at the highest SNR available.
+- P-C3. Median attention mass of A2 on the last 4 of 32 tokens is at least 0.5 at $h = 16$ and below 0.3 at $h = 8192$ [55%].
+- Selectability (descriptive, no prediction): Att-SVM feasibility of $n_b \in \{1, 2, 4, 8\}$ windows with target token $\arg\max_t y_i (w^\top x_t)$, $w$ from dev-day logistic regression on the last snapshot; real vs time-shuffled tokens vs Gaussian of the same $d$ and $T$. Here $d = 20 < T - 1$, so single-window feasibility is not vacuous, unlike text.
+- Kill / limits: if no arm beats C0 at $h = 16$ the data carry no short-horizon signal at this feature set and no attention statement is made. Five test days and five tickers give wide intervals; dependence within a day is handled by blocks, not removed. No trading claim: no costs, queue position or latency are modelled here (see `lobreplay` for those).
+
+**Not covered.** Message-level features (order flow events as tokens), other markets, other depths, and longer windows.
