@@ -766,3 +766,10 @@ Kill and limits. If P-K1 fails in at least 3 cells, the kNN coherence idea is dr
 **Step 4b (synthetic, exploratory).** Checks of `docs/THEORY_NOTES.md` Sections 11 to 14 by scripts `38` to `40` are run as verification only, with their own pre-registration written before any rerun; they carry no claim in the README until then.
 
 **Not covered.** Fine-tuned encoders, trading claims, and any statement about why attention loses under distractors beyond what 4-0 and 4a show.
+
+### RESULTS 8 (2026-12-17): Stage 4-0, training-free kNN native-versus-foreign check (AMENDMENT 21; dev split only)
+`results/stage4_knn_dev.json`, clean manifest (git 9957946, `dirty: false`). One E1|fpb smoke run (AUC 0.966) was seen before the scored run; the scored run repeats it exactly. The first scored run had a dirty manifest because its log sat inside the worktree; it was rerun with the log outside, with identical numbers.
+- **P-K1 holds (6 of 6).** Mean AUC: E1 0.907 (SST-2), 0.966 (FPB), 0.919 (TFN); E2 0.916, 0.865, 0.849. The lowest is E2|tfn 0.849, above the 0.80 line.
+- **P-K2 holds (3 of 3 datasets).** E0 (static embeddings) AUC is 0.502, 0.541 and 0.511, at least 0.37 below E1. Contextualised tokens are what make distractors recognisable.
+- **P-K3 misses (2 of 6; 4 needed).** Gating to the 32 highest-affinity tokens lowers M1's dev log loss at k = 64 in every cell, but the gated model is within 0.02 of ungated M1 at k = 0 only for E1|fpb (+0.014) and E1|tfn (+0.019). The shortfall is +0.154 (E1|sst2), +0.148 (E2|sst2), +0.091 (E2|fpb) and +0.054 (E2|tfn). Part of this is that gating removes native tokens as well when a sentence is shorter than 32; I did not test that.
+- Reading: distractors are identifiable without labels in these cells (the separation is partly built in, as stated in AMENDMENT 21), but a top-32 affinity gate does not recover clean-level performance. The kill rule for the kNN idea (P-K1 failing in 3 cells) is not triggered, so 4a may proceed. Nothing here says a trained attention model can use this signal.
