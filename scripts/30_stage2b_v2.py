@@ -9,6 +9,8 @@ import itertools
 import json
 import time
 from multiprocessing import Pool
+
+from _progress import imap_log
 from pathlib import Path
 
 import numpy as np
@@ -185,8 +187,8 @@ def tune(Xtr, ytr, Xva, yva, pool):
     out = {}
     adam_jobs = [(a, lr, wd, s) for a in ADAM for lr in LRS_ADAM for wd in WDS for s in range(3)]
     gd_jobs = [(a, lr, r) for a in GD for lr in LRS_GD for r in RIDGES]
-    res_a = dict(pool.map(job_dev_adam, adam_jobs))
-    res_g = dict(pool.map(job_dev_gd, gd_jobs))
+    res_a = dict(imap_log(pool, job_dev_adam, adam_jobs, "dev_adam"))
+    res_g = dict(imap_log(pool, job_dev_gd, gd_jobs, "dev_gd"))
     for a in ADAM:
         cells = []
         for lr, wd, cap in itertools.product(LRS_ADAM, WDS, CAPS):
@@ -293,7 +295,7 @@ if __name__ == "__main__":
                      ztr_content=content(Xtr_s), zva_content=content(Xva_s),
                      dva=np.asarray(dva.values.astype("datetime64[ns]").astype("int64")))
             with Pool(args.workers, initializer=init_worker, initargs=(cache / "control.npz",)) as pool:
-                res = pool.map(job_control, [(d, a, ct) for ct in ("last", "content") for d in range(args.draws) for a in ARMS])
+                res = imap_log(pool, job_control, [(d, a, ct) for ct in ("last", "content") for d in range(args.draws) for a in ARMS], "control")
             ctl = {ct: {a: {"detect": 0, "draws": []} for a in ARMS} for ct in ("last", "content")}
             for d, a, ct, est, lo, hi in res:
                 ctl[ct][a]["draws"].append({"draw": d, "diff": est, "ci_low": lo, "ci_high": hi})
@@ -327,7 +329,7 @@ if __name__ == "__main__":
 
         jobs = [(a, 0) for a in GD] + [(a, s) for a in ADAM for s in range(20)]
         with Pool(args.workers, initializer=init_worker, initargs=(cache / "test.npz",)) as pool:
-            res = pool.map(job_test, jobs)
+            res = imap_log(pool, job_test, jobs, "test")
         preds = {a: [] for a in ARMS}
         for a, s, z in res:
             preds[a].append(z)

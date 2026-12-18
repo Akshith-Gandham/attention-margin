@@ -7,6 +7,8 @@ import argparse
 import math
 import time
 from multiprocessing import Pool
+
+from _progress import imap_log
 from pathlib import Path
 
 import numpy as np
@@ -114,7 +116,7 @@ if __name__ == "__main__":
                     for c in range(args.batches // args.chunk):
                         jobs.append((enc, ds, cond, nb, 10_000 * (CONDS.index(cond) + 1) + 100 * nb + c + args.seed))
     with Pool(args.workers) as pool:
-        res = pool.map(job, jobs, chunksize=1)
+        res = imap_log(pool, job, jobs, "select")
     agg = {}
     for key, r in res:
         agg.setdefault(key, []).extend(r)

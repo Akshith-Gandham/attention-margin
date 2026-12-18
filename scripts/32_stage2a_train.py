@@ -8,6 +8,8 @@ import itertools
 import json
 import time
 from multiprocessing import Pool
+
+from _progress import imap_log
 from pathlib import Path
 
 import numpy as np
@@ -212,7 +214,7 @@ if __name__ == "__main__":
     if args.stage == "dev":
         jobs = [(c, a, lr, wd, s) for c in cells for a in ARMS for lr in LRS for wd in WDS for s in range(3)]
         with Pool(args.workers, initializer=init_worker) as pool:
-            res = dict(pool.map(job_dev, jobs, chunksize=1))
+            res = dict(imap_log(pool, job_dev, jobs, "dev"))
         out["arms"] = {}
         for c in cells:
             key = "|".join(map(str, c))
@@ -231,7 +233,7 @@ if __name__ == "__main__":
     else:
         jobs = [(c, a, s) for c in cells for a in ARMS for s in range(args.seeds)]
         with Pool(args.workers, initializer=init_worker) as pool:
-            res = pool.map(job_test, jobs, chunksize=1)
+            res = imap_log(pool, job_test, jobs, "test")
         losses = {}
         out["cells"] = {}
         for c in cells:
