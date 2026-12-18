@@ -3,12 +3,12 @@ import argparse
 import io
 import json
 import os
-from pathlib import Path
 import re
 import shlex
 import subprocess
 import tarfile
 import tempfile
+from pathlib import Path
 
 REPO = "https://github.com/Akshith-Gandham/attention-margin.git"
 TERMINAL = {"BOOT_FAIL", "CANCELLED", "COMPLETED", "DEADLINE", "FAILED",

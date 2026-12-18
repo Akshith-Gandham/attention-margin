@@ -34,5 +34,7 @@ module = ["cvxpy.*", "scipy.*", "pandas.*"]
 ignore_missing_imports = true
 
 [tool.ruff.lint.per-file-ignores]
+# Keep archived Sol scripts byte-for-byte identical to the deployed scripts.
+"random stuff/sol-sprint/source/scripts/**" = ["ALL"]
 "scripts/**" = ["ALL"]
 "tests/**" = ["ALL"]
