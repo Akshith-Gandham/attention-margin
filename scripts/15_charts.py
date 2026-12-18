@@ -7,21 +7,18 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
-INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
+BLUE, ORANGE, AQUA = "#355dc2", "#b84a28", "#087768"
+INK, MUTED, GRID, PAPER = "#172544", "#525b69", "#e7dece", "#fff9ed"
+TEXT_DATASETS = (("sst2", "SST-2"), ("fpb", "PhraseBank"), ("tfn", "Twitter Finance"))
+TEXT_ENCODERS = (("E1", "MiniLM"), ("E2", "FinBERT"))
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.edgecolor": MUTED,
                      "axes.labelcolor": INK, "xtick.color": MUTED, "ytick.color": MUTED,
                      "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True,
                      "grid.color": GRID, "grid.linewidth": 0.8, "axes.axisbelow": True,
-                     "figure.facecolor": "white", "axes.facecolor": "white"})
+                     "figure.facecolor": PAPER, "axes.facecolor": PAPER,
+                     "axes.titleweight": "bold", "axes.titlepad": 12})
 os.makedirs("charts", exist_ok=True)
 J = lambda p: json.load(open(p))["metrics"]
-
-
-def lab(ax, x, y, s, color, dx=0.0, dy=0.0, ha="left"):
-    ax.text(x + dx, y + dy, s, color=INK, fontsize=9, ha=ha, va="center",
-            bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
-    ax.plot([x], [y], marker="o", ms=0)
 
 
 def phase():
@@ -39,7 +36,7 @@ def phase():
         lo = y - np.array([src[str(t)]["ci_low"] for t in ts])
         hi = np.array([src[str(t)]["ci_high"] for t in ts]) - y
         ax.errorbar(xs, y, yerr=[lo, hi], fmt="o", ms=5.5, color=col, ecolor=col, elinewidth=1.4,
-                    capsize=0, mec="white", mew=1.0, zorder=3)
+                    capsize=0, mec=PAPER, mew=1.0, zorder=3)
     ax.set_yscale("log")
     ax.set_xticks(Ts)
     ax.set_yticks([0.4, 0.6, 1.0, 2.0])
@@ -61,15 +58,17 @@ def phase():
         a.fill_between(m, m * 0.95, m * 1.05, color=GRID, lw=0)
         a.plot(m, m, color=INK, lw=1.2, ls=(0, (4, 3)))
         a.errorbar(pr, es, yerr=[lo, hi], fmt="o", ms=5.5, color=BLUE, ecolor=BLUE, elinewidth=1.4,
-                   capsize=0, mec="white", mew=1.0)
-        for k, c in f3.items():
-            a.text(c["predicted"] * 1.04, c["alpha50"] * 0.93, f"{c['T']}/{c['rho']:g}", fontsize=7.5, color=MUTED)
+                   capsize=0, mec=PAPER, mew=1.0)
+        for c in f3.values():
+            offset = (5, 5) if (c["T"], c["rho"]) == (4, 1) else (5, -7)
+            a.annotate(f"{c['T']}/{c['rho']:g}", (c["predicted"], c["alpha50"]),
+                       xytext=offset, textcoords="offset points", fontsize=7.5, color=MUTED)
         a.set_xscale("log")
         a.set_yscale("log")
         a.set_xlabel("predicted threshold, n / d")
         a.set_ylabel("simulated threshold, n / d (d = 400)")
         a.set_title("With signal rho: predicted against simulated", loc="left", fontsize=11, color=INK)
-        a.text(0.03, 0.93, "grey band: +-5%", transform=a.transAxes, color=MUTED, fontsize=9)
+        a.text(0.03, 0.93, "shaded band: ±5%", transform=a.transAxes, color=MUTED, fontsize=9)
         a.text(0.03, 0.86, "labels: T/rho", transform=a.transAxes, color=MUTED, fontsize=9)
     fig.tight_layout()
     fig.savefig("charts/phase_boundary.png", dpi=170)
@@ -89,7 +88,7 @@ def selection():
             hi = np.array([P[str(r)][key]["ci_high"] for r in rhos]) - y
             ax.plot(rhos, y, color=col, lw=2.0, zorder=3)
             ax.errorbar(rhos, y, yerr=[lo, hi], fmt="o", ms=5.5, color=col, ecolor=col, elinewidth=1.2,
-                        capsize=0, mec="white", mew=1.0, zorder=4)
+                        capsize=0, mec=PAPER, mew=1.0, zorder=4)
         ax.axhline(1 / T, color=MUTED, lw=1.0, ls=(0, (2, 3)))
         ax.text(0.105, 1 / T + 0.025, "chance (1 / T)", color=MUTED, fontsize=8.5)
         ax.set_xscale("log")
@@ -118,7 +117,7 @@ def stage2b():
         y = 100 * e["acc_minus_majority"]
         col = BLUE if k.startswith("A") else ORANGE
         ax.plot([100 * e["ci99_low"], 100 * e["ci99_high"]], [i, i], color=col, lw=2.0, solid_capstyle="butt")
-        ax.plot([y], [i], "o", ms=6.5, color=col, mec="white", mew=1.0, zorder=3)
+        ax.plot([y], [i], "o", ms=6.5, color=col, mec=PAPER, mew=1.0, zorder=3)
     ax.axvline(0, color=INK, lw=1.2)
     ax.set_yticks(range(5))
     ax.set_yticklabels([nm for _, nm in arms])
@@ -131,13 +130,13 @@ def stage2b():
     nbs = sorted(int(k) for k in m["R2"])
     for key, col, nm in (("real", BLUE, "real returns"), ("gauss", ORANGE, "Gaussian null"), ("perm", AQUA, "labels permuted")):
         y = np.array([m["R2"][str(n)][key]["frac"] for n in nbs])
-        ax.plot(nbs, y, color=col, lw=2.0, marker="o", ms=5.5, mec="white", mew=1.0)
+        ax.plot(nbs, y, color=col, lw=2.0, marker="o", ms=5.5, mec=PAPER, mew=1.0)
     ax.set_xlabel("batch size (samples whose selections must agree)")
     ax.set_ylabel("fraction with a feasible Att-SVM")
     ax.set_title("Real tokens vs random tokens", loc="left", fontsize=11, color=INK)
     ax.text(0.98, 0.93, "blue: real returns", transform=ax.transAxes, ha="right", color=BLUE, fontsize=9)
     ax.text(0.98, 0.86, "orange: Gaussian null", transform=ax.transAxes, ha="right", color=ORANGE, fontsize=9)
-    ax.text(0.98, 0.79, "aqua: real tokens, labels permuted", transform=ax.transAxes, ha="right", color="#007a63", fontsize=9)
+    ax.text(0.98, 0.79, "aqua: real tokens, labels permuted", transform=ax.transAxes, ha="right", color=AQUA, fontsize=9)
     fig.tight_layout()
     fig.savefig("charts/stage2b.png", dpi=170)
     plt.close(fig)
@@ -145,18 +144,16 @@ def stage2b():
 
 def stage4():
     cells = J("results/stage4_knn_dev.json")["cells"]
-    datasets = (("sst2", "SST-2"), ("fpb", "PhraseBank"), ("tfn", "Twitter Finance"))
-    encoders = (("E1", "MiniLM"), ("E2", "FinBERT"))
     rows = [(f"{model} / {name}", cells[f"{enc}|{ds}"])
-            for ds, name in datasets for enc, model in encoders]
-    static = [cells[f"E0|{ds}"]["auc_mean"] for ds, _ in datasets]
+            for ds, name in TEXT_DATASETS for enc, model in TEXT_ENCODERS]
+    static = [cells[f"E0|{ds}"]["auc_mean"] for ds, _ in TEXT_DATASETS]
 
     fig, (auc, gap) = plt.subplots(1, 2, figsize=(11, 4.8), sharey=True, layout="constrained")
     fig.suptitle("Distractors are easy to spot, harder to filter", fontsize=20,
                  fontweight="bold", color=INK, x=0.02, ha="left")
     auc.axvspan(min(static), max(static), color=GRID, label="Static embedding range")
-    gap.axvspan(0, 0.02, color="#d9f3ea")
-    gap.axvline(0.02, color="#007a63", linewidth=1, linestyle="--")
+    gap.axvspan(0, 0.02, color="#dceee4")
+    gap.axvline(0.02, color=AQUA, linewidth=1, linestyle="--")
 
     for i, (_, cell) in enumerate(rows):
         score = cell["auc_mean"]
@@ -164,7 +161,7 @@ def stage4():
         auc.errorbar(score, i, xerr=interval, fmt="o", color=BLUE, capsize=3)
         auc.text(score - 0.014, i, f"{score:.3f}", va="center", ha="right", color=INK)
         delta = cell["gated_minus_k0"]
-        gap.barh(i, delta, height=0.52, color="#007a63" if delta <= 0.02 else ORANGE)
+        gap.barh(i, delta, height=0.52, color=AQUA if delta <= 0.02 else ORANGE)
         gap.text(max(delta, 0.02) + 0.004, i, f"+{delta:.3f}", va="center", color=INK)
 
     auc.set_yticks(range(len(rows)), [label for label, _ in rows])
@@ -184,8 +181,64 @@ def stage4():
     plt.close(fig)
 
 
+def cover():
+    fig = plt.figure(figsize=(11, 3.2), facecolor=INK)
+    fig.text(0.055, 0.78, "A T T E N T I O N   /   M A R G I N", color="#adbfed",
+             fontsize=11, fontfamily="monospace")
+    fig.text(0.055, 0.43, "When does attention\nfind the signal?", color=PAPER,
+             fontsize=32, fontweight="bold", linespacing=1.05, va="center")
+    fig.text(0.055, 0.13, "Token selection, noise, and the geometry of learning",
+             color="#c4cee3", fontsize=10.5)
+
+    ax = fig.add_axes((0.62, 0.13, 0.33, 0.74), facecolor=INK)
+    x, y = np.meshgrid(np.arange(11), np.arange(7))
+    ax.scatter(x, y, s=14, color="#64769f")
+    ax.scatter(7, 4, s=530, facecolors="none", edgecolors="#f4ad70", alpha=0.35)
+    ax.scatter(7, 4, s=230, facecolors="none", edgecolors="#f4ad70", alpha=0.65)
+    ax.scatter(7, 4, s=52, color="#ffb774")
+    ax.axhline(4, color="#f4ad70", alpha=0.28, linewidth=0.7)
+    ax.axvline(7, color="#f4ad70", alpha=0.28, linewidth=0.7)
+    ax.set(xlim=(-0.55, 10.55), ylim=(-0.55, 6.55), aspect="equal")
+    ax.set_axis_off()
+    fig.savefig("charts/cover.png", dpi=170)
+    plt.close(fig)
+
+
+def text_dilution():
+    cells = J("results/score_2a_noselect.json")["cells"]
+    rows = [(f"{model} / {name}", f"{enc}|{ds}|0.0")
+            for ds, name in TEXT_DATASETS for enc, model in TEXT_ENCODERS]
+    fig, ax = plt.subplots(figsize=(11, 4.5), layout="constrained")
+    ax.axvline(0, color=INK, linewidth=1.2)
+    for k, offset, color, marker, label in (
+        (0, -0.15, BLUE, "o", "Clean text"),
+        (64, 0.15, ORANGE, "s", "64 distractors"),
+    ):
+        scores = [cells[f"{key}|{k}"] for _, key in rows]
+        means = np.array([cell["gap_M1_minus_M2"] for cell in scores])
+        low = np.array([cell["ci_low"] for cell in scores])
+        high = np.array([cell["ci_high"] for cell in scores])
+        ax.errorbar(means, np.arange(len(rows)) + offset, xerr=[means - low, high - means],
+                    fmt=marker, color=color, capsize=3, markersize=5.5, label=label)
+
+    ax.set_yticks(range(len(rows)), [label for label, _ in rows])
+    ax.set_ylim(len(rows) + 0.2, -0.55)
+    ax.set_xlabel("Test log loss: mean pooling minus attention (99% intervals)")
+    ax.set_title("Distractors erase one-layer attention’s clean-text advantage",
+                 loc="left", fontsize=16)
+    ax.text(0.01, 0.14, "← Favors mean pooling", transform=ax.transAxes, color=MUTED)
+    ax.text(0.99, 0.14, "Favors attention →", transform=ax.transAxes, ha="right", color=MUTED)
+    ax.legend(loc="lower center", ncol=2, frameon=False)
+    ax.grid(axis="y", visible=False)
+    ax.tick_params(axis="y", length=0)
+    fig.savefig("charts/text_dilution.png", dpi=170)
+    plt.close(fig)
+
+
+cover()
 phase()
 selection()
 stage2b()
 stage4()
+text_dilution()
 print("charts written")

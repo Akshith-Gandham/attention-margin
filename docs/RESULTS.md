@@ -120,6 +120,8 @@ No arm beats the majority baseline and every interval includes zero. Attention i
 
 **Stage 2A** (frozen MiniLM and FinBERT token states on SST-2, Financial PhraseBank and Twitter financial news, 6 cells, `AMENDMENT 18`). All four pre-registered predictions missed. With clean labels and no distractors, attention beats mean pooling in all 6 cells but significantly in only 3 (log-loss gap +0.063, +0.067 and +0.045). Adding 64 distractor tokens reversed that: attention is significantly worse than mean pooling in 3 cells (gap -0.072, -0.049 and -0.034), the opposite of the direction I predicted. Why is untested, and I do not claim it supports or refutes "low SNR explains degeneration".
 
+![Attention versus mean pooling on clean text and text with 64 distractors, with 99% intervals across all six settings.](../charts/text_dilution.png)
+
 ## Stage 4-0 · Recognizing distractors from context
 
 With 64 distractors per sentence, within-sentence nearest-neighbor affinity gave mean AUCs of 0.849–0.966 for contextualized tokens and 0.502–0.541 for static embeddings. P-K1 and P-K2 held. Keeping the 32 highest-affinity tokens improved development log loss under dilution in all six settings, but recovered to within 0.02 of clean mean pooling in only two, so P-K3 missed. Native tokens share a sentence and distractors come from separate sentences, which contributes to the geometric separation. All measurements here are on development data. [Recorded analysis](../HYPOTHESES.md#results-8-2026-12-17-stage-4-0-training-free-knn-native-versus-foreign-check-amendment-21-dev-split-only) · [Saved scores](../results/stage4_knn_dev.json)
