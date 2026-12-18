@@ -1,22 +1,40 @@
-# Roadmap (synced 2026-12-15; HYPOTHESES.md is the authority)
+# Research roadmap
 
-| Stage | Item | Status | Where |
-|---|---|---|---|
-| 1 | G1 reproduction | **passed** | `results/g1_score.json` |
-| 1 | OVER-test T1-T3, T6 | **scored**: T1 $H_{R1}$, T2 near-miss fail, T3 not testable, T6 fail | RESULTS 1, `results/over_score.json` |
-| 1 | UNDER-test T4-T6 (+ `AMENDMENT 8` $\eta=2.0$ sensitivity) | **scored**: T4 pass, T5 fail ($\rho=2$ near miss), T6 pass on UNDER / fail overall | RESULTS 2, 2b, 2c, `results/under_score.json` |
-| 1c | Phase diagram F1-F3 ($a=0$ at $d=400, 800$ and $\rho>0$ at $d=400$) | **scored**: F1, F2, F3a, F3b pass; 8/8 within 1.2% | RESULTS 3, 5, `results/phase_score_*.json` |
-| Theory | L3 proofs (`Theorems 1-4`, `Corollaries 3.3, 4.1`) | **written** (`docs/THEORY_NOTES.md`); Sec. 1-4 internally read, awaiting external audit; Sec. 2.4 (`-2/d`) refuted by `C1b`; Theorem 4 does not describe the trained model below rho = 4 (`C3b`) | `docs/THEORY_NOTES.md`, AMENDMENT 13b, 14 |
-| 1b | Numerical theory checks `C1`, `C1b`, `C2`, `C3` | **all scored** (`RESULTS 6`): `C1` pass (`70/72`), `C1b` **fail** (no `-2/d` shift), `C2` pass (feasible 20/20, cos 0.99), `C3a` not refuted (rho=1 norm prediction MC-sensitive), `C3b` descriptive (soft QP collapses below rho = 4) | `results/checks/*.json`, RESULTS 6, AMENDMENT 16, 16a |
-| 2B | Raw returns (`R1-R4`, `n_b` feasibility + baselines) | **scored**: R1-R4 pass (caveat: A1 missing intercept per `AUDIT_1`); v2 protocol `AMENDMENT 15` DRAFT pending user yes | RESULTS 4, `docs/AUDIT_1.md`, AMENDMENT 15 |
-| 2B-abl | Range/volume mechanism ablation `R2b` & LayerNorm reconciliation | **scored pass** (`R2b`: copula drives excess; `stage2b_reconcile`: symmetric Pareto=0, LayerNorm kills real copula excess) | `results/checks/r2b.json`, `stage2b_reconcile.json`, RESULTS 6 |
-| 2A | Frozen-embedding tasks, permutation null | planned (needs user yes for encoder download & licence check) | `docs/ENCODER_PROPOSAL.md` |
-| 2D | Selectability gate (redesigned) | **re-specified, not built**: normalized margin width $\hat{\gamma}_{\mathrm{norm}}$ + $p \perp v$ orthogonal test + label-free inference gate + local-batch soft-margin gate for $d \ge T-1$ | AMENDMENT 5, 13, 14 |
-| 3 | `JEPA_SVM` unit checks `K-a..K-d` & planted checks `J4`, `J5` | **pre-registered, not run**, outside Gaussian theorem; `K-d` minimal-face LP/max-entropy operationalized | `docs/JEPA_SVM.md`, AMENDMENT 6, 7, 14 |
-| 2E | Time-series JEPA arm using the upgraded gate | planned (depends on Stage 2D & `K-a..K-d`) | AMENDMENT 6, 14 |
-| 3 | Classical structured solvers `Q2` & primal-vs-dual cost benchmark | planned (constraint generation, Toeplitz/FFT lagged windows, JL margin projections tied to CGMT) | AMENDMENT 10, `docs/SCALE_DESIGN.md` |
-| 3 | Quantum side studies (`Q1` Grover perceptron, $\le 12$-qubit VQC) | **parked / deprioritised** (Q3 tensor spectrum closed in AMENDMENT 10a) | AMENDMENT 5, 10, 10a, 13 |
-| 3 | Scale tier A (frozen LLM/JEPA) & tier B (distillation) | planned (needs approvals) | `docs/SCALE_DESIGN.md` |
-| end | `make reproduce` & charts completed (`965 s` on main); remaining: STOP-2 blind verification, external audit of `THEORY_NOTES.md`, ask before push | partial / pending audit | `README.md`, brief |
+[Project home and current priorities](../README.md#what-were-pushing-on-next) · [Preregistered protocols and decision rules](../HYPOTHESES.md)
 
-Priority order for remaining work (AMENDMENT 14/16/16a; all numerical checks scored in `RESULTS 6`): (1) done; (2) `JEPA_SVM` `K-a..K-d` followed by `J4`, `J5`; (3) Stage 2B v2 (`AMENDMENT 15` if approved), then Stage 2A / Stage 2D with the upgraded margin + $p \perp v$ + label-free gate; (4) `Q2` classical structured solvers and primal-vs-dual crossover; (5) external audit of `THEORY_NOTES.md` and `STOP-2` blind check. Quantum `Q1`/VQC remains parked unless explicitly requested alongside a sublinear classical baseline. Every item carries its own kill criterion.
+## In focus
+
+### Stage 4a · Does depth help with distractors?
+
+Stage 4-0 cleared its continuation criterion. Within-sentence nearest-neighbor affinity distinguished native tokens from distractors in all six contextual settings on development data. The top-32 gate met the clean-performance target in two settings, short of the required four. [Development result](../results/stage4_knn_dev.json)
+
+1. Build the residual, rank-32 SA2 model and the parameter-matched broadcast control alongside mean pooling (M1) and one-layer attention (M2).
+2. Use the registered equal tuning budget on development data. Score once on MiniLM/SST-2, FinBERT/SST-2, and FinBERT/Twitter Financial News at zero label noise, both with and without 64 distractors. The other three settings were exposed during earlier exploration.
+3. Report P-4a1–P-4a3 and the broadcast comparison. Stop pursuing depth rescue if P-4a1 misses. A successful depth result and a matched broadcast comparison are required before carrying the claim into finance. [Stage 4 protocol](../HYPOTHESES.md#amendment-21-2026-12-17-night-stage-4-specified-step-4-0-training-free-knn-check-fixed-before-it-is-run)
+
+### Stage 2A · Close out text selectability
+
+The attention results are scored. P-S1–S3 are pending in the repository record. Use Amendments 18 and 18a for the batch grid, ridge score direction, and LP settings. Check for an existing run before launching another. Compare real tokens against isotropic Gaussian, covariance-matched Gaussian, and permuted-label controls. The scorer provides the contrasts, which still need to be evaluated against the registered thresholds. Record the full score and verdicts in a results addendum. [Protocol and amendments](../HYPOTHESES.md#amendment-18-2026-12-16-stage-2a-frozen-text-embeddings-written-before-any-download-or-code) · [Selectability runner](../scripts/33_stage2a_select.py) · [Scorer](../scripts/35_score_stage2a.py)
+
+The separate December 15 local Stage 2A protocol remains in the log. The reported six-cell study uses the December 16 protocol. [Local protocol](../HYPOTHESES.md#amendment-17-local-protocol-2026-12-15-stage-2a-frozen-embedding-tasks-selectability-test-with-permutation-null)
+
+## Queued work
+
+| Workstream | Entry point and dependency |
+| --- | --- |
+| **Stage 2D · Label-free gate** | Start with Amendments 13 and 14. Use normalized margin width and the orthogonal-to-head diagnostic. Calibrate a label-free inference gate, with a local soft-margin batch fallback when single-window feasibility is trivial. [Amendments](../HYPOTHESES.md#amendments) |
+| **JEPA-SVM** | Run K-a–K-d, including the minimal-face LP and max-entropy check, then J4 and J5 on multi-sample planted data. Stage 2E depends on the unit checks and the Stage 2D gate. [JEPA-SVM design](JEPA_SVM.md) |
+| **Stage 4b · Synthetic depth checks** | Preregister the parity-chain, conservation, and local-angle verification before rerunning. [Stage 4 protocol](../HYPOTHESES.md#amendment-21-2026-12-17-night-stage-4-specified-step-4-0-training-free-knn-check-fixed-before-it-is-run) |
+| **Stage 3 · Classical scaling** | Q2 covers constraint generation, structure in lagged windows, margin-preserving projections, and when primal versus dual solvers are cheaper. Frozen-model scaling and distillation remain queued. Q1 and VQC are parked. [Scale design](SCALE_DESIGN.md) |
+| **Independent verification** | Seek external review of the derivations and complete the remaining STOP-2 verification. [Theory notes](THEORY_NOTES.md) · [First blind audit](AUDIT_1.md) |
+
+## Scored work
+
+| Stage | Record |
+| --- | --- |
+| **1 · Synthetic training and feasibility** | G1, OVER, UNDER, and both feasibility boundaries are scored, including failed predictions. [Tables and figures](RESULTS.md) |
+| **1 · Theory checks** | C1, C1b, C2, C3a, and C3b are scored. C1b refuted the proposed finite-dimension shift, and C3b exposed a gap between the convex soft-margin solution and the trained model. [Checks and limits](THEORY_NOTES.md) |
+| **2A · Frozen text** | Six encoder–dataset settings scored for attention versus pooling. All four attention predictions missed. [Score](../results/score_2a_noselect.json) |
+| **2B · Daily returns** | Original and fresh 2025 evaluations scored. The R2b ablation and LayerNorm reconciliation isolate the role of same-day range and volume dependence in excess feasibility. [Original study](RESULTS.md#raw-stock-returns-nothing-to-select) · [Fresh-data score](../results/score_2bc_clean.json) |
+| **2C · Order books** | Short- and long-horizon evaluations scored, with an exploratory position-aware arm. A smoke run touched test days before scoring. [Protocol and disclosures](../HYPOTHESES.md#amendment-19-2026-12-16-stage-2c-limit-order-book-windows-written-before-any-feature-or-code) · [Score](../results/score_2bc_clean.json) |
+| **4-0 · Distractor recognition** | Development-only check scored. P-K1 and P-K2 held. P-K3 missed. [Score](../results/stage4_knn_dev.json) |

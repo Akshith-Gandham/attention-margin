@@ -143,7 +143,49 @@ def stage2b():
     plt.close(fig)
 
 
+def stage4():
+    cells = J("results/stage4_knn_dev.json")["cells"]
+    datasets = (("sst2", "SST-2"), ("fpb", "PhraseBank"), ("tfn", "Twitter Finance"))
+    encoders = (("E1", "MiniLM"), ("E2", "FinBERT"))
+    rows = [(f"{model} / {name}", cells[f"{enc}|{ds}"])
+            for ds, name in datasets for enc, model in encoders]
+    static = [cells[f"E0|{ds}"]["auc_mean"] for ds, _ in datasets]
+
+    fig, (auc, gap) = plt.subplots(1, 2, figsize=(11, 4.8), sharey=True, layout="constrained")
+    fig.suptitle("Distractors are easy to spot, harder to filter", fontsize=20,
+                 fontweight="bold", color=INK, x=0.02, ha="left")
+    auc.axvspan(min(static), max(static), color=GRID, label="Static embedding range")
+    gap.axvspan(0, 0.02, color="#d9f3ea")
+    gap.axvline(0.02, color="#007a63", linewidth=1, linestyle="--")
+
+    for i, (_, cell) in enumerate(rows):
+        score = cell["auc_mean"]
+        interval = [[score - cell["ci_low"]], [cell["ci_high"] - score]]
+        auc.errorbar(score, i, xerr=interval, fmt="o", color=BLUE, capsize=3)
+        auc.text(score - 0.014, i, f"{score:.3f}", va="center", ha="right", color=INK)
+        delta = cell["gated_minus_k0"]
+        gap.barh(i, delta, height=0.52, color="#007a63" if delta <= 0.02 else ORANGE)
+        gap.text(max(delta, 0.02) + 0.004, i, f"+{delta:.3f}", va="center", color=INK)
+
+    auc.set_yticks(range(len(rows)), [label for label, _ in rows])
+    auc.set_ylim(len(rows) - 0.5, -0.5)
+    auc.set_xlim(0.47, 1.0)
+    auc.set_title("Can we identify distractors?", loc="left", fontweight="bold")
+    auc.set_xlabel("Native vs. distractor AUC (99% intervals)")
+    auc.legend(loc="lower left", frameon=False, fontsize=9)
+    gap.set_xlim(0, 0.19)
+    gap.set_title("What does the top-32 filter recover?", loc="left", fontweight="bold")
+    gap.set_xlabel("Extra dev log loss vs. clean mean pooling")
+    for ax in (auc, gap):
+        ax.grid(axis="y", visible=False)
+        ax.tick_params(axis="y", length=0)
+
+    fig.savefig("charts/stage4_distractors.png", dpi=170)
+    plt.close(fig)
+
+
 phase()
 selection()
 stage2b()
+stage4()
 print("charts written")
