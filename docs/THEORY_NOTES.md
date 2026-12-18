@@ -1,6 +1,6 @@
 # Theory Notes: Feasibility Boundaries, Exact Asymptotics, and Empirical Mechanisms
 
-Derivations and proofs accompanying `HYPOTHESES.md` (`AMENDMENT 9`, `11`, `13`, `13a`, `13b`).
+Derivations and proofs accompanying `HYPOTHESES.md` (`AMENDMENT 9`, `11`, `13`, `13a`, `13b`, `14`, `16`, `16a`).
 
 *This file is the source of truth. It is mirrored to the repository wiki (the "Theory Notes" tab) by `make wiki`, which overwrites the wiki page — so edit this file, not the wiki.*
 
@@ -17,11 +17,13 @@ Derivations and proofs accompanying `HYPOTHESES.md` (`AMENDMENT 9`, `11`, `13`, 
 | 1.1 | Zero-signal threshold $\alpha_c(T) = 1/\delta(C_T^\circ)$ | Proved | Pure noise tokens stay separable by a single query direction up to $n/d = \alpha_c(T)$, reproducing Cover's $\alpha_c(2) = 2$. |
 | 1.2 | $\text{Large-}T$ scaling $\delta(C_T^\circ) = 2\ln T - 3\ln(2\ln T) + O(1)$ | Proved | Capacity shrinks only logarithmically with context length $T$, not linearly. |
 | 2.1–2.3 | Signal-shifted threshold $\alpha_c(\rho, T) = [\min_{\tau \ge 0} f(\tau)]^{-1}$ | Proved | Adding a key signal $\rho > 0$ raises the feasibility limit strictly above $\alpha_c(0, T)$; the value coordinate drops out under balanced labels. |
-| 2.4 | $\text{Finite-}d$ offset of $-2/d = -0.50\%$ at $d=400$ | Heuristic / Open | Separable signal axes reduce the residual noise dimension from $d$ to $d-2$; consistent with `RESULTS 5`, pending check `C1b`. |
-| 3 | Exact 2D program for $\|p_{\mathrm{mm}}\|_2$, $\cos(p_{\mathrm{mm}}, e_{\mathrm{key}})$, and $F_{\mathrm{test}}$ | Proved | Below $\alpha_c(\rho, T)$, the Att-SVM norm, key alignment, and fresh-data selection converge to a 2-variable convex program. |
-| 4 | Soft-margin Att-SVM CGMT for $\alpha > \alpha_c(\rho, T)$ | Proved (QP only) | Adding sequence-level slack keeps the convex QP finite past $\alpha_c$; does **not** directly cover non-convex softmax ERM. |
-| 5 | OVER $\text{low-}\rho$ sparsity, Stage 2B excess feasibility, Stage 2D gate vacuity | Mixed | Single-window ($n_b = 1$) and $d \ge T-1$ gate vacuity are proved; OVER local-SVM and Stage 2B volatility heuristics are untested. |
-| 6 | LayerNorm/Heavy-tail/AR(1) Ablation: heavy tails (Pareto $\alpha=2$) drive +0.092 excess; LayerNorm eliminates it | Heuristic / Open | Heavy-tailed norms (CV=2.89) create spurious selectability; QK-Norm projects to sphere, removing excess. |
+| 2.4 | $\text{Finite-}d$ offset of $-2/d = -0.50\%$ at $d=400$ | Refuted by `C1b` | The `-2/d` shift from separating 2 axes was not found: at $d = 400$, $d\,e = +0.19 \pm 0.30$ ($a_v = \rho$) and $-0.11 \pm 0.32$ ($a_v = 0$) against predicted $-2$ and $-1$ (T = 2, $\rho = 1$). The $-0.5\%$ bias in `RESULTS 5` is unexplained. |
+| 3 | Exact 2D program for $\|p_{\mathrm{mm}}\|_2$, $\cos(p_{\mathrm{mm}}, e_{\mathrm{key}})$, and $F_{\mathrm{test}}$ | Proved; numerically checked (`C1` `70/72`) | Below $\alpha_c(\rho, T)$, norm, key alignment, and selection converge to a 2D convex program; `C1` at $d=400$ matches with mean signed norm error `+0.93%`. |
+| 4 | Soft-margin Att-SVM CGMT for $\alpha > 0$ (`Theorem 4`, `Corollary 4.1`) | Proved (QP only); `C3a` not refuted | Sequence slack keeps convex QP finite past $\alpha_c$ (collapsing at low $\rho$, high $\alpha$); 20-seed `C3a` confirms collapse (`3/3`) and $\rho \ge 2$ (`6/6`). `C3b`: the soft-margin QP collapses to $p \approx 0$ for $\rho \le 2$ on UNDER-test while the trained model does not, so it does not describe the non-convex ERM below $\rho = 4$. |
+| 5 | OVER $\text{low-}\rho$ sparsity, Stage 2B excess feasibility, Stage 2D gate vacuity | Mixed | Single-window ($n_b = 1$) and $d \ge T-1$ gate vacuity are proved; `OVER` local-SVM: `C2` passed (feasible 20/20, median cos 0.993 at all five $\rho$) but the planted token is selected only 3% to 55% of the time; Stage 2B heuristic tested by `R2b`. |
+| 6 | Stage 2B Excess Mechanism: Copula vs. Heavy Tails & LayerNorm | Reconciled (`R2b`) | Same-day $\|r_t\| \leftrightarrow (\log(H/L), z)$ copula drives raw excess (`+0.090`–`+0.176`); symmetric Pareto/Student-$t$ give zero excess; LayerNorm cancels real excess via $\|x_t\|_2$ denominator coupling. |
+| 7–9 | Spot checks, internal second review, & `Corollary 3.3`/`Theorem 4` proofs | Internally read | Isotonic & 2D checks, second-reader review of Sec. 1–3, plus full proofs of `Corollary 3.3` (softmax accuracy) and `Theorem 4` (soft-margin CGMT). |
+| 10 | Scored checks `C1`, `C1b`, `C2`, `C3a`, `C3b`, `R2b` | Scored | Clean manifests: `c1.json` (`70/72`), `c1b.json` (prediction refuted), `c2.json` (pass), `c3a.json` (not refuted; 3/9 norm misses at $\rho = 1$ vs seed 1, none vs seed 2), `c3b.json` (descriptive: QP collapses below $\rho = 4$), `r2b.json` (passes). |
 
 ---
 
@@ -342,7 +344,7 @@ $$f(X_{\mathrm{test}}; \beta_{\mathrm{temp}} p) = \sum_{t=1}^T s_t(\beta_{\mathr
 $$y_{\mathrm{test}} f(X_{\mathrm{test}}; \beta_{\mathrm{temp}} p^{(d)}) = a_v s_1\big(\beta_{\mathrm{temp}} (u^{(0)} + \Delta)\big) + \sum_{t=1}^T s_t\big(\beta_{\mathrm{temp}} (u^{(0)} + \Delta)\big)\tilde{\zeta}_t \xrightarrow{d} a_v s_1(\beta_{\mathrm{temp}} u^*) + \|s(\beta_{\mathrm{temp}} u^*)\|_2 W,$$
 with $W \sim \mathcal{N}(0, 1)$ independent of $u^*$. Since $\|s(\beta_{\mathrm{temp}} u^*)\|_2 \ge 1/\sqrt{T} > 0$ deterministically, the limiting distribution has zero mass at $0$, so Portmanteau's theorem gives $\mathbb{P}(y_{\mathrm{test}} f > 0) \to \mathbb{P}(a_v s_1(\beta_{\mathrm{temp}} u^*) + \|s(\beta_{\mathrm{temp}} u^*)\|_2 W > 0) = \mathbb{E}[\Phi(a_v s_1(\beta_{\mathrm{temp}} u^*)/\|s(\beta_{\mathrm{temp}} u^*)\|_2)]$. For Part 2, because $M^* > 0$, the top-two gap $u^{(0)}_{(1)} - u^{(0)}_{(2)}$ has a continuous atomless limit $\Omega_{\mathbb{P}}(1)$ while $\|\Delta\|_\infty \xrightarrow{\mathbb{P}} 0$, so $\mathbb{P}(\hat{q} \neq \arg\max_t u^{(0)}_t) \to 0$. Conditioning on $\{\arg\max_t u^{(0)}_t = 1\}$ (probability $\to F^*_{\mathrm{test}}$, independent of $\tilde{\zeta}$) yields $\Phi(a_v)$ vs. $\Phi(0) = 1/2$ when $\hat{q} \ge 2$. $\blacksquare$
 
-*Remark (Low-$a_k$ softmax vs. hard sparsification):* At $\beta_{\mathrm{temp}} \to 0^+$ (uniform pooling $s_t = 1/T$), Part 1 gives $\Phi(a_v/\sqrt{T})$. By concavity of $\Phi$ on $[0,\infty)$, when $a_k$ is small ($F^*_{\mathrm{test}} \approx 1/T$) and $a_v$ is small/moderate, hard selection yields $\frac{1}{2} + (\Phi(a_v) - \frac{1}{2})/T \approx \frac{1}{2} + \frac{a_v}{T\sqrt{2\pi}}$, losing a $\sqrt{T}$ margin factor compared with $\Phi(a_v/\sqrt{T}) \approx \frac{1}{2} + \frac{a_v}{\sqrt{2\pi T}}$—quantifying why premature sparsification onto non-signal tokens degrades test accuracy in low-$\rho$ `OVER` runs (`RESULTS 1`: test accuracy `0.50-0.52` at $\rho \le 1$).
+*Remark (Low-$a_k$ softmax vs. hard sparsification):* At $\beta_{\mathrm{temp}} \to 0^+$ (uniform pooling $s_t = 1/T$), Part 1 gives $\Phi(a_v/\sqrt{T})$. By concavity of $\Phi$ on $[0,\infty)$, when $a_k$ is small ($F^*_{\mathrm{test}} \approx 1/T$) and $a_v$ is small/moderate, hard selection yields $\frac{1}{2} + (\Phi(a_v) - \frac{1}{2})/T \approx \frac{1}{2} + \frac{a_v}{T\sqrt{2\pi}}$, losing a $\sqrt{T}$ margin factor compared with $\Phi(a_v/\sqrt{T}) \approx \frac{1}{2} + \frac{a_v}{\sqrt{2\pi T}}$—quantifying why premature sparsification onto non-signal tokens degrades test accuracy in $\text{low-}\rho$ `OVER` runs (`RESULTS 1`: test accuracy `0.50-0.52` at $\rho \le 1$).
 
 ---
 
@@ -409,64 +411,43 @@ $$\mathbb{P}\!\left(\big\|(p_{\mathrm{soft},\mathrm{val}},\, p_{\mathrm{soft},\m
 
 ---
 
-## 6. LayerNorm / Heavy-tail / AR(1) Universality Ablation (2026-12-15)
+## 6. Stage 2B Excess Mechanism: Copula Dependence vs. Heavy Tails & LayerNorm Reconciliation (2026-12-15)
 
-**Motivation.** Stage 2B (`RESULTS 4`, `HYPOTHESES.md` AMENDMENT 12) found real return windows have Att-SVM feasibility exceeding the Gaussian null by up to **+0.092 at $n_b = 4$** ($0.245$ vs $0.1525$), with label-permuted data matching real data ($0.240$). This means the excess comes from token geometry (heavy tails, dependence), not label signal. To isolate which geometric factor drives the excess, we ran a controlled ablation on the R2 protocol ($T = 20, D = 5, B = 400$ batches, $n_b \in \{1,2,3,4,6\}$, 5 seeds).
+**Background.** Stage 2B (`RESULTS 4`, `results/stage2b_test.json`) found real OHLCV return windows exceed the Gaussian Att-SVM feasibility baseline by up to `+0.092` at $n_b = 4$ (`0.245` vs. `0.1525`), with label-permuted data matching real data (`0.240`). Two competing explanations appeared in subsequent runs:
+1. *Superseded heavy-tail hypothesis (`scripts/20_ablation_layernorm_heavytail_ar1.py`, `results/ablation_multi.json`, `B = 400`, 5 seeds):* attributed the excess primarily to **marginal heavy-tailed norms** (`pareto_alpha2` CV = `2.89`, `+0.0700` at $n_b=4$), claimed dependence plays a minor role (`ar1_rho09`: `0.0000`), and reported that LayerNorm removes the excess (`layernorm_pareto_alpha2`: `-0.0075`).
+2. *Pre-registered `R2b` check (`scripts/22_check_r2b.py`, `results/checks/r2b.json`, `B = 4,000`):* kept real heavy tails intact while shuffling `(log(H/L), z)` within windows (`c2_shuffle_unsigned`) and saw excess collapse (`+0.0167` at $n_b=4$, `-0.0075` at $n_b=3$), while stripping heavy tails via rank-Gaussianization (`c1_rank_gauss`) **nearly doubled** excess (`+0.1742` at $n_b=4$, `+0.2105` at $n_b=3$).
 
-### 6.1 Generator Definitions
+To adjudicate both hypotheses quantitatively, `scripts/25_reconcile_stage2b_layernorm_copula.py` (`results/checks/stage2b_reconcile.json`, $B = 4,000$ batches, 99% Wilson/normal intervals) tested real OHLCV, rank-Gaussianized, unsigned-shuffled, symmetric vs. one-sided Pareto, Student-$t_3$, and pure Gaussian $|r_t|$-copula distributions both unnormalized and after per-token LayerNorm ($x_t \leftarrow x_t / \|x_t\|_2$), comparing every LayerNorm condition against the **same-geometry `ln_iid_gauss` null**.
 
-| Generator | Description | Key Geometric Property |
-|---|---|---|
-| `gaussian` | $\mathcal{N}(0, I)$ baseline | Isotropic, norm CV = 0.32 |
-| `layernorm_gaussian` | $x_t \leftarrow x_t / \|x_t\|_2$ | Norm CV = 0, tokens on sphere |
-| `t_df3` | Student's $t$ with $\nu = 3$ | Norm CV = 0.69, heavy tails |
-| `pareto_alpha2` | Pareto $\alpha = 2$, centered/scaled | Norm CV = **2.89**, max norm ~4500 |
-| `pareto_alpha3` | Pareto $\alpha = 3$ | Norm CV = 1.11, max norm ~250 |
-| `ar1_rho03` | AR(1) with $\rho = 0.3$ | Norm CV = 0.32, weak dependence |
-| `ar1_rho06` | AR(1) with $\rho = 0.6$ | Norm CV = 0.32, moderate dependence |
-| `ar1_rho09` | AR(1) with $\rho = 0.9$ | Norm CV = 0.32, strong dependence |
-| `layernorm_*_*` | LayerNorm + heavy-tail/AR(1) | Norm CV = 0, tests if LN removes excess |
+### 6.1 Summary table ($T = 20, D = 5, B = 4,000$, excess vs. same-geometry i.i.d. Gaussian)
 
-### 6.2 Median Excess over Gaussian (5 seeds, $B = 400$)
+| Condition | Norm CV | Opt/Med Norm | Pairwise Cos | $n_b = 3$ Excess | $n_b = 4$ Excess [99% CI] | Survives LN (`vs ln_iid`) at $n_b = 4$? |
+|---|---|---|---|---|---|---|
+| `real_full` (OHLCV) | `0.83` | `1.90` | `+0.0070` | `+0.0995` | **`+0.0898`** `[+0.0674, +0.1121]` | **No:** `-0.0003` `[-0.0192, +0.0187]` |
+| `real_rank_gauss` (Gaussian marginals, real copula) | `0.43` | `1.50` | `+0.0067` | `+0.2067` | **`+0.1760`** `[+0.1522, +0.1998]` | **No:** `+0.0043` `[-0.0148, +0.0233]` |
+| `gauss_absr_copula` ($\mathcal{N}(0,1)$ marginals, $\mathrm{Cov}=I_5$, $|r_t|\leftrightarrow\text{cols }1,4$) | `0.34` | `1.37` | `+0.0018` | `+0.1628` | **`+0.1270`** `[+0.1040, +0.1500]` | **No:** `+0.0030` `[-0.0160, +0.0220]` |
+| `real_shuffle_unsigned` (real heavy tails, broken coupling) | `0.73` | `1.77` | `+0.0097` | `-0.0225` | **`+0.0028`** `[-0.0175, +0.0230]` | **No:** `-0.0003` `[-0.0192, +0.0187]` |
+| `real_matched_cov` ($\mathcal{N}(0, \hat{\Sigma})$) | — | — | — | `-0.0170` | **`+0.0018`** `[-0.0185, +0.0220]` | **No:** `+0.0085` `[-0.0107, +0.0277]` |
+| `pareto2_script20` / `pareto2_demeaned` (one-sided right skew) | `3.36` / `2.18` | `1.78` / `1.41` | `+0.071` / `+0.129` | `+0.0450` | **`+0.0423`** `[+0.0209, +0.0636]` | **No:** `+0.0068` / `+0.0020` |
+| `pareto2_symmetric` ($\pm (1-u)^{-1/2}$, symmetric heavy tails) | `1.20` | `1.42` | `-0.0001` | `+0.0010` | **`+0.0095`** `[-0.0110, +0.0300]` | **No:** `+0.0005` `[-0.0184, +0.0194]` |
+| `t_df3` (symmetric Student-$t$, $\nu=3$) | `0.68` | `1.47` | `-0.0001` | `-0.0098` | **`+0.0173`** `[-0.0034, +0.0379]` | **No:** `+0.0060` `[-0.0131, +0.0251]` |
 
-| Generator | $n_b = 3$ | $n_b = 4$ | $n_b = 6$ | Matches Stage 2B (+0.07, +0.093, +0.037)? |
-|---|---|---|---|---|
-| **pareto_alpha2** | **+0.0775** | **+0.0700** | +0.0125 | **Best match** |
-| pareto_alpha3 | +0.0750 | +0.0575 | +0.0025 | Good at $n_b=3$ |
-| ar1_rho09_t_df3 | +0.0450 | +0.0225 | 0.0000 | Partial |
-| t_df3 | -0.0050 | -0.0075 | -0.0025 | No |
-| ar1_rho09 | +0.0275 | 0.0000 | 0.0000 | No |
-| **layernorm_gaussian** | **-0.0575** | **-0.0100** | **-0.0025** | **Reduces feasibility** |
-| layernorm_pareto_alpha2 | -0.0475 | -0.0075 | -0.0025 | **Eliminates heavy-tail excess** |
-| layernorm_ar1_rho06_t_df3 | -0.0575 | -0.0100 | +0.0025 | **Eliminates excess** |
+*(Note: unnormalized `iid_gauss` is `0.3370` [$n_b=3$], `0.1435` [$n_b=4$]; spherical `ln_iid_gauss` is `0.2630` [$n_b=3$], `0.1230` [$n_b=4$], so `LN_null - raw_null = -0.0740` at $n_b=3$ and `-0.0205` at $n_b=4$.)*
 
-### 6.3 Geometric Explanation
+### 6.2 What was wrong (kicked out) vs. what marries both results
 
-| Distribution | Norm CV | Mean Cosine | Max Norm | Excess at $n_b=4$ |
-|---|---|---|---|---|
-| Gaussian | 0.32 | ~0.0 | ~6.0 | 0 (baseline) |
-| **Pareto $\alpha=2$** | **2.89** (9× Gaussian) | **+0.064** (aligned) | **~4500** | **+0.0700** |
-| LayerNorm + Pareto | **0** (eliminated) | 0.065 | **1.0** | **-0.0075** |
+* **Falsified and removed — "marginal heavy-tailed norms drive Stage 2B excess":**
+  1. True zero-mean symmetric heavy tails produce **zero excess**: `pareto2_symmetric` (infinite variance, `norm_cv = 1.20`) yields `+0.0010` ($n_b=3$) and `+0.0095` ($n_b=4$), matching `t_df3` (`-0.0098`, `+0.0173`). The `+0.0450`/`+0.0423` excess of `pareto2_script20` (and `+0.0700` in small-sample `ablation_multi.json`) came solely from **one-sided right-skewed draws** (`(1-u)**(-0.5) - median`, leaving mean `+0.586`, pairwise cosine `+0.071`, and positive-orthant spike asymmetry between $y=+1$ and $y=-1$).
+  2. Heavy-tailed marginals without same-day range/volume coupling (`real_shuffle_unsigned`, `norm_cv = 0.73`, `opt_norm/win_med = 1.77`) yield zero excess (`+0.0028` at $n_b=4$, `-0.0225` at $n_b=3$). Conversely, pure Gaussian marginals with same-day $|r_t| \leftrightarrow (\log(H/L), z)$ copula (`real_rank_gauss` and `gauss_absr_copula`, zero heavy tails and zero linear return covariance) reproduce and exceed the Stage 2B effect (`+0.1760` and `+0.1270` at $n_b=4$). Thus marginal heavy tails are neither necessary nor sufficient.
+  3. In `results/ablation_multi.json`, comparing `layernorm_*` against *unnormalized* `gaussian` conflated the baseline sphere penalty (`ln_iid_gauss - iid_gauss = -0.0740` at $n_b=3$) with the treatment effect; relative to `ln_iid_gauss`, `layernorm_ar1_rho09` actually sat at `+0.0675` at $n_b=3$.
 
-**Key finding:** The Pareto $\alpha=2$ distribution produces extreme norm heterogeneity (CV = 2.89 vs 0.32 for Gaussian) with **positively aligned outlier directions** (mean cosine = 0.064). This makes the target token (extreme-return day) geometrically easier to separate because it tends to be an outlier in both norm and direction.
-
-**LayerNorm projects all tokens onto the unit sphere**, eliminating norm heterogeneity (CV = 0). This **removes the spurious feasibility excess** from heavy tails: `pareto_alpha2` gives +0.0700, but `layernorm_pareto_alpha2` gives -0.0075.
-
-### 6.4 Why This Matters for Practitioners
-
-**QK-Norm / LayerNorm in attention is not just "normalization" — it geometrically regularizes the token cloud.**
-
-In heavy-tailed data (financial returns, unnormalized text embeddings, medical time series), some tokens have extreme norms. The Att-SVM feasibility test picks the extreme-return day as `opt`. If that day *also* has an extreme norm, a direction $p$ aligned with it easily separates `opt` from other tokens — **even when labels carry no signal**. This is exactly the Stage 2B excess: real returns have heavy-tailed volatility/volume features, and `opt = argmax_t(y_i r_t)` picks the day with largest $|r_t|$, which correlates with large range/volume norms.
-
-**LayerNorm (or QK-Norm on keys) projects $k_t \leftarrow k_t / \|k_t\|_2$.** This forces all keys onto the unit sphere, making the token cloud isotropic in norm. The heavy-tail excess vanishes because outlier norms no longer provide a "free" separation direction. This explains **why QK-Norm helps in practice on heavy-tailed data**: it removes the geometric confound that causes spurious selection of outlier-norm tokens.
-
-### 6.5 AR(1) Dependence Contribution
-
-AR(1) dependence alone ($\rho \le 0.9$) does **not** produce meaningful excess (max +0.0275 at $n_b=3$). The Pareto + AR(1) combination (`ar1_rho09_t_df3`) gives +0.0450 at $n_b=3$ and +0.0225 at $n_b=4$, still below Pareto alone (+0.0750/+0.0575). This suggests the Stage 2B excess is driven primarily by **heavy-tailed norms**, not autoregressive dependence.
+* **Reconciled mechanism — joint radial-and-unsigned co-movement (and why LayerNorm still removes it):**
+  1. **Economic source (`R2b`):** Selecting `opt = argmax_t(y_i r_t)` picks extreme-$|r_t|$ days whose unsigned range (`log(H/L)`) and volume (`z`) shift sharply upward (`Spearman(|r_t|, col) = 0.59, 0.37`; `opt_shift = [+1.02, -0.06, 0.00, +0.86]`). Weighting `(range, volume)` separates `opt` regardless of label sign. Rank-Gaussianizing marginals (`real_rank_gauss`) **doubles** the raw excess by curbing intraday reversal outliers (high `log(H/L)` on flat-return days) that otherwise violate the unsigned margin.
+  2. **Why LayerNorm eliminates the real excess (`stage2b_reconcile.json`):** Although `opt_ln_shift` remains positive (`[+0.26, 0, 0, +0.26]` on `ln_real_full`, `[+0.30, 0, 0, +0.25]` on `ln_real_rank_gauss`), **per-token LayerNorm collapses excess feasibility to zero** on `ln_real_full` (`-0.0003` at $n_b=4$), `ln_real_rank_gauss` (`+0.0043`), and `ln_gauss_absr_copula` (`+0.0030`). Because $|r_t|$ co-moves *jointly* with `(log(H/L), z)` (`opt_norm/win_med = 1.90` real, `1.50` rank-gauss), normalizing $x_t \leftarrow x_t / \|x_t\|_2$ places the extreme-$|r_t|$ coordinate in the denominator $\|x_{\mathrm{opt}}\|_2$. Moderate-$|r_t|$ days with mildly positive range/volume keep small denominators and attain equally large spherical `(range, volume)` projections, eliminating `opt`'s separating vertex advantage on $S^4$.
 
 ---
 
-## 7. Verification Status & Exploratory Spot Checks (2026-12-15)
+## 7a. Verification status and exploratory spot checks (2026-12-15, original record kept verbatim)
 
 The proofs in Sections 1–4 underwent two internal human readings (on 2026-12-15) plus two exploratory numerical checks (`scripts/17_check_isotonic.py`, `scripts/18_check_cgmt2d.py`; outputs in `results/theory_check/`, not pre-registered and not in `CLAIMS.csv`). Cited external theorems (ALMT 2014, Thrampoulidis-Oymak-Hassibi 2015, Gordon 1985) were used by statement rather than re-proved, and no outside audit has been done yet.
 
@@ -493,7 +474,7 @@ The proofs in Sections 1–4 underwent two internal human readings (on 2026-12-1
 
 ---
 
-## 7. Resolution of the Section 6 proof gaps (2026-12-15)
+## 7b. Resolution of the proof gaps (2026-12-15, original record kept verbatim; its "Section 6" refers to the audit above in 7a)
 
 Following the Section 6 audit, Sections 1.1, 1.2, 2.3, and 3.2 above were upgraded so that every claimed theorem rests on a complete argument (keeping Section 6 verbatim above as the record of the initial draft's gaps):
 * **Section 1.1 ($\rho = 0$):** Stated explicitly as an asymptotic/exponential high-probability theorem from ALMT (2014, Theorem I) with transition width $O(\sqrt{T/d})$ (not an exact finite-$d$ threshold), and the Farkas polar form is stated as a cleaner direct formulation rather than a tangency repair.
@@ -521,4 +502,24 @@ A second reading of the revised Section 1.2 (large-$T$ scaling), Section 2.3 (Th
 After the Section 8 check above, Sections 3.3 and 4 were completed (preserving Sections 6, 7, and 8 untouched as the historical check record):
 * **Section 3.3 (`Corollary 3.3`):** Added a complete convergence proof for temperature-scaled softmax test accuracy $\mathrm{Acc}_{\mathrm{test}}(\beta_{\mathrm{temp}} p)$ and hard-selection accuracy $\mathrm{Acc}_{\mathrm{hard}}(p)$ via orthogonalization of value-noise residual $\Delta_t$, Slutsky's theorem, and Portmanteau's theorem, plus the explicit low-$a_k$ softmax vs. hard sparsification $\sqrt{T}$ margin comparison.
 * **Section 4 (`Theorem 4` and `Corollary 4.1`):** Replaced the soft-margin CGMT sketch with a complete non-asymptotic proof valid for all $\alpha > 0, \tilde{C} > 0, T \ge 2, a_v \ge 0, a_k = \rho \ge 0$ (deterministic $M_{\mathrm{soft}} = \sqrt{4\alpha\tilde{C}}$, $1$-strong convexity and evenness of $\Psi_{\mathrm{soft}}$, exact $\eta_h = \|h\|_2/\sqrt{d}$ scaling, upper bound via Sion's minimax + CGMT + two-regime uniform concentration in $\beta$, lower bound via global $O(1)$-Lipschitz 3D net down to $r=0$ + Gordon's sphere inequality + single-$\beta_0$ Bernstein concentration), and characterized both the non-degenerate test-accuracy regime ($\rho > \mathbb{E}[\max_{t \ge 2} Z_t]$) and the high-$\alpha$ corner $p_{\mathrm{soft}} = 0$ ($\rho < \mathbb{E}[\max_{t \ge 2} Z_t]$).
-* **Audit status & remaining empirical boundary:** Sections 3.3 and 4 have **not yet been independently audited** (neither by a second reader nor numerically tested via `C3` or `C1`). The connection between convex soft-margin Att-SVM (`Theorem 4`) and non-convex softmax ERM (`src/attnmargin/model.py`), the `-2/d` shift (`C1b`), low-$\rho$ OVER local Att-SVM (`C2`), and Stage 2B's range/volume heuristic (`R2b`) remain empirical hypotheses pre-registered in `HYPOTHESES.md`.
+* **Audit status & remaining empirical boundary:** Sections 3.3 and 4 have **not yet been independently audited** externally (`C3a` and `C3b` are scored in Section 10). `C3b` shows the convex soft-margin Att-SVM (`Theorem 4`) does not describe the non-convex softmax ERM (`src/attnmargin/model.py`) below $\rho = 4$ on UNDER-test, and `C1b` refuted the `-2/d` explanation.
+
+---
+
+## 10. Scored checks C1, C1b, C2, C3a, C3b, R2b (2026-12-15)
+
+* **`C1` (`results/checks/c1.json`, `scripts/20_check_c1.py`, $d = 400$, 12 cells $\times$ 30 seeds, `dirty: false`):**
+  - **Passes `AMENDMENT 16`:** `70/72` (`97.2%` $\ge 80\%$ required) `(cell, metric)` pairs fall within tolerance; mean signed norm error is `+0.93%` (tolerance `< 10%`).
+  - All 12 cells pass `cos` (`max |err| = 0.011 <= 0.03`), `F_test` (`max |err| = 0.005 <= 0.03`), and **all 36 `Corollary 3.3` accuracy predictions** at $\beta \in \{1, 4, \infty\}$ (`max |err| = 0.0064 <= 0.02`).
+  - Two single-cell `norm` misses (`> 5%`): `T8_rho1_f0.7` (`2.6194` vs. `2.8367`, `-7.66%`) and `T8_rho2_f0.4` (`1.4300` vs. `1.3518`, `+5.78%`).
+  - The 400k-draw prediction jitter between seeds reached `+5.35%` at `T4_rho2_f0.7`; the prediction is a Monte Carlo estimate with about 1% to 3% seed-to-seed error, so the two norm misses are within 2 to 3 times that error. A higher-precision recomputation was mentioned by another session but no script or result file backs it, so it is not used.
+* **`R2b` (`results/checks/r2b.json`, `scripts/22_check_r2b.py`, `B = 4,000`, `dirty: false`):** Passes both `AMENDMENT 16` predictions (`b2_signed3` excess `+0.0090` and `c2_shuffle_unsigned` excess `+0.0167` at $n_b = 4$, both $\le 0.02$; `b1_return_only` `+0.0118` and `d_matched_cov_gauss` `+0.0042` well below `75%` of `a_full`'s `+0.0972`), and together with `results/checks/stage2b_reconcile.json` refutes the old marginal heavy-tail claim (Section 6).
+* **`C3a` (`results/checks/c3a.json`, `scripts/24_check_c3.py --part a`, $d=200, T=8, \alpha=2.0$, 12 cells $\times$ 20 seeds `3000..3019`, `523.15 s`, `dirty: false`, `git_sha: 0efbbc4`):**
+  - **Collapse cells (`3/3` match):** At $\rho = 0.5$ (`C in {0.5, 2, 8}`), `soft_program` predicts collapse (`true`) and all 3 empirical norm medians collapse cleanly below `0.02` (`1.98e-9`, `1.07e-9`, `7.44e-10`), with test accuracy `0.5737` matching $\Phi(0.5/\sqrt{8}) = 0.5702$ (`+0.0035`). Note that on `0efbbc4` before our patch, unguarded `~1e-11` residual noise inside `soft_program` wrote spurious `cos = ±1.0` and shifted `pred.F_test` (`0.0567`/`0.2361`), while empirical `selection_rate` (`0.177`) reflected machine-precision `~1e-9` solver directions; fixed in `src/attnmargin/cgmt.py` (`nrm < 1e-3 -> 0`) and `scripts/24_check_c3.py` (`nrm < 1e-6 -> cos = 0, F_test = 1/T`).
+  - **Non-collapsed cells (`9` cells, `AMENDMENT 16` rule: miss if norm err `> 10%` or `cos/F_test/acc > 0.05` in `> 1/3` cells):**
+    - All `9/9` pass `cos` (`max |err| = 0.0168`), `F_test` (`max |err| = 0.0092`), and `acc_beta1` (`max |err| = 0.0027`) against `seed=1`.
+    - At $\rho \in \{2, 4\}$ (`6/6` cells), norm errors stay within `1.2%` (`+0.2%, -0.8%, +0.1%` at $\rho=2$; `-1.1%, -0.9%, +0.6%` at $\rho=4$).
+    - At $\rho = 1$ (`3/9 = 1/3` cells, not exceeding the `> 1/3` kill threshold), norms miss `seed=1` (`4,000` CRN draws) by `-17.4%` (`0.0461` vs. `0.0558`), `-17.5%` (`0.1846` vs. `0.2236`), and `-10.4%` (`0.3737` vs. `0.4171`), whereas `seed=2` (`norm_seed2`: `0.0466`, `0.1864`, `0.3777`) matches all 3 within `1.1%` (`0/9` norm misses across the whole grid vs. `seed=2`, and `cos` at $\rho=1$ matches `seed=2` to `0.0004`). Thus $\rho = 1 < \mathbb{E}[\max_{2..8} Z] \approx 1.35$ shows substantial `N = 4,000` Monte Carlo sensitivity near the collapse boundary, without refuting `Theorem 4`.
+* **`C1b` (`results/checks/c1b.json`, T = 2, $\rho = 1$, $d \in \{100, 200, 400\}$, clean manifest at `50e9ae6`):** fails. $d\,e$ is about 0 at every $d$ (`+0.19 ± 0.30` and `-0.11 ± 0.32` at $d = 400$), not $-2$ and $-1$. Section 2.4's explanation is refuted in this setting; the $-0.5\%$ bias of `RESULTS 5` is unexplained.
+* **`C2` (`results/checks/c2.json`, clean manifest at `0efbbc4`):** passes. Local SVM feasible 20/20 at $\rho \in \{0.1, 0.25, 0.5, 1, 2\}$, median final cosine 0.993 to 0.994. Planted-token selection fraction 0.03, 0.04, 0.06, 0.16, 0.55. Inverse-log fits beat inverse-sqrt at every $\rho$ ($R^2$ 0.61 to 0.70), suggestive only.
+* **`C3b` (`results/checks/c3b.json`, clean manifest at `0efbbc4`, descriptive):** for $\rho \le 2$ the soft-margin QP returns $p \approx 0$ at every $\tilde C$ while the trained model has norm 1.6 to 4.4 and higher accuracy (0.52 / 0.58 / 0.78 vs 0.53 / 0.57 / 0.65). At $\rho = 4$: cos(ERM, soft) = 0.986 to 0.988, norm ratio 5.3 to 8.6. `Theorem 4` stays scoped to the convex QP.

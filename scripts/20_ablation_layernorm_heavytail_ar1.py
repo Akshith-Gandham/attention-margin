@@ -2,8 +2,12 @@
 """
 LayerNorm / Heavy-tail / AR(1) Universality Ablation
 =======================================================
-Directly explains Stage 2B's +0.092 permuted-label selectability excess
-and tells practitioners why QK-Norm/LayerNorm matters geometrically.
+NOTE (2026-12-15): Superseded for Stage 2B mechanism attribution by
+`scripts/22_check_r2b.py` (`results/checks/r2b.json`) and
+`scripts/25_reconcile_stage2b_layernorm_copula.py` (`results/checks/stage2b_reconcile.json`).
+Specifically, `heavy_tail_pareto_tokens` below subtracts the median (`mean = +0.586`)
+from one-sided Pareto draws rather than symmetrizing, which produced spurious directional
+asymmetry; symmetric Pareto(alpha=2) yields zero excess. See `docs/THEORY_NOTES.md` Sec. 6.
 
 Tests the feasibility of Att-SVM on small batches under:
 1. Gaussian null (baseline from AMENDMENT 9 formula)

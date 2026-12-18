@@ -590,16 +590,73 @@ No prediction, tolerance or kill rule is changed by this entry. Open items and p
 
 **Reporting.** Each check is written up as a RESULTS entry with all misses, in the order C1, C1b, C3, C2, R2b, whatever the outcome. Claims enter `CLAIMS.csv` only after the result files carry clean manifests.
 
+### RESULTS 6 (2026-12-15): `C1`, `C1b`, `C2`, `C3a`, `C3b` and `R2b` scored (`results/checks/{c1,c1b,c2,c3a,c3b,r2b}.json`) plus Stage 2B LayerNorm/Pareto reconciliation (`results/checks/stage2b_reconcile.json`)
 
-### AMENDMENT 17 (2026-12-15, Stage 2A: Frozen-embedding tasks, selectability test with permutation null)
+**Scope note:** `C1` (`results/checks/c1.json`), `R2b` (`results/checks/r2b.json`), and `C3a` (`results/checks/c3a.json`) all carry clean manifests (`dirty: false`, `git_sha: 0efbbc4`). The supplementary LayerNorm/Pareto reconciliation script (`scripts/25_reconcile_stage2b_layernorm_copula.py` -> `results/checks/stage2b_reconcile.json`) ran on the local tree (`dirty: true`, same `B = 4,000` test protocol) specifically to adjudicate between `results/ablation_multi.json` (`THEORY_NOTES.md` old Section 6) and `R2b`. `C1b`, `C2` and `C3b` ran later and are scored in the "RESULTS 6, addendum" below `AMENDMENT 16a` (items 4 to 6); `C1b` used the design revised in `AMENDMENT 16a`.
+
+1. **`C1` (`results/checks/c1.json`, 12 cells $\times$ 30 seeds, `d = 400`, `2324.0 s`) — PASS:**
+   - **Overall (`AMENDMENT 16` rule):** `70/72` (`97.2%` $\ge 80\%$ threshold) `(cell, metric)` pairs are within tolerance; mean signed relative error of `||p||` is **`+0.93%`** (`< 10%` kill limit). All 12/12 cells pass `cos` (`max |err| = 0.011 <= 0.03`), `F_test` (`max |err| = 0.005 <= 0.03`), and all 36 `Corollary 3.3` test-accuracy cells at $\beta \in \{1, 4, \infty\}$ (`max |err| = 0.0064 <= 0.02`).
+   - **Misses recorded:** Two single-cell `norm` medians exceed `5%`: `T8_rho1_f0.7` (`2.6194` vs. `2.8367`, `-7.66%`, `95% CI [2.5060, 2.8067]`) and `T8_rho2_f0.4` (`1.4300` vs. `1.3518`, `+5.78%`, `CI [1.3702, 1.4831]`).
+   - **Solver MC variance diagnostic:** The 400k finite-diff `SLSQP` baseline showed up to `+5.35%` prediction jitter between `seed=1` and `seed=11` at `T4_rho2_f0.7` (`4.0588` vs. `4.2761`). Another session reported a 2M-draw antithetic recomputation that removes this jitter; no script or result file in the repository backs it, so it is not counted as a result here. The scored C1 numbers above use the committed 4,000-seed prediction as run.
+
+2. **`R2b` (`results/checks/r2b.json`, `B = 4,000`, `1244.5 s`) + Stage 2B reconciliation (`results/checks/stage2b_reconcile.json`, `B = 4,000`, `231.7 s`) — PASS & Hypothesis Adjudication:**
+   - **Pre-registered `R2b` outcome (`AMENDMENT 16`):** `a_full` excess over i.i.d. Gaussian at $n_b = 3, 4, 6$ is `+0.1035, +0.0972, +0.0260`. Both `b2_signed3` (`+0.0097, +0.0090, +0.0097`) and `c2_shuffle_unsigned` (`-0.0075, +0.0167, +0.0080`) fall **$\le 0.02$ at all three $n_b$** (prediction passes). Both `b1_return_only` (`+0.0118` at $n_b = 4$) and `d_matched_cov_gauss` (`+0.0042` at $n_b = 4$) stay far below `75%` of `a_full` (kill rule clear). Wait-note: `c1_rank_gauss` jumps to `+0.2105` ($n_b=3$), `+0.1742` ($n_b=4$), `+0.0500` ($n_b=6$).
+   - **Adjudication against `results/ablation_multi.json` (`THEORY_NOTES.md` Section 6):**
+     - **Kicked out:** Section 6's prior claim that marginal heavy-tailed norms drive Stage 2B's excess and dependence plays no role is refuted. In `stage2b_reconcile.json`, symmetric zero-mean heavy tails (`pareto2_symmetric`, `CV = 1.20`: `+0.0010, +0.0095`; `t_df3`: `-0.0098, +0.0173`) yield zero excess at $n_b=3,4$, whereas `pareto2_script20`'s `+0.0450`/`+0.0423` came solely from one-sided right-skewed `x - median` draws (`mean = +0.586`, `cos = +0.071`). Meanwhile real heavy tails without same-day `(log(H/L), z)` coupling (`real_shuffle_unsigned`: `+0.0028`) collapse to zero, and zero-heavy-tail Gaussian copulas (`real_rank_gauss`: `+0.1760`; synthetic `gauss_absr_copula`: `+0.1270` at $n_b=4$) reproduce and amplify Stage 2B.
+     - **Reconciled (why LayerNorm still eliminates the real excess):** Relative to matched spherical `ln_iid_gauss`, per-token LayerNorm (`x_t / ||x_t||_2`) completely eliminates the excess on `ln_real_full` (`-0.0098` [$n_b=3$], `-0.0003` [$n_b=4$]), `ln_real_rank_gauss` (`+0.0057`, `+0.0043`), and `ln_gauss_absr_copula` (`+0.0032`, `+0.0030`). Because $|r_t|$ co-moves *jointly* with `(log(H/L), z)` (`opt_norm/win_med = 1.90` real, `1.50` rank-gauss), normalizing by $\|x_t\|_2$ penalizes extreme-$|r_t|$ days in the denominator and pulls them back inside the sphere bulk alongside moderate-return positive-range days (`docs/THEORY_NOTES.md` Section 6 updated).
+
+3. **`C3a` (`results/checks/c3a.json`, `d = 200, T = 8, alpha = 2.0`, 12 cells $\times$ 20 seeds `3000..3019`, `523.15 s`) — not refuted (`AMENDMENT 16` rule: kill only if more than 1/3 of cells miss; exactly 1/3 miss, all at $\rho = 1$):**
+   - **Collapse (`3/3` match):** At $\rho = 0.5$ (`C in {0.5, 2, 8}`), `soft_program` predicts collapse (`true`) and all three empirical norm medians collapse below `0.02` (`1.98e-9`, `1.07e-9`, `7.44e-10`), with empirical accuracy `0.5737` matching $\Phi(0.5/\sqrt{8}) = 0.5702$. Note: `0efbbc4` recorded unguarded `cos = ±1.0` / `pred.F_test` (`0.0567`/`0.2361`) from `~1e-11` residual jitter and `selection_rate = 0.177` from `~1e-9` QP directions; fixed post-run (`cos = 0.0` when `||p|| < 1e-3` / `< 1e-6`, `F_test = 1/T`) in `src/attnmargin/cgmt.py` and `scripts/24_check_c3.py`.
+   - **Non-collapsed cells (`9` cells):** All `9/9` pass `cos` (`max |err| = 0.0168`), `F_test` (`max |err| = 0.0092`), and `acc_beta1` (`max |err| = 0.0027`) within `0.05`. At $\rho \in \{2, 4\}$ (`6/6` cells), norms agree within `1.2%`. At $\rho = 1$ (`3/9 = 1/3` cells, not exceeding `AMENDMENT 16`'s `> 1/3` kill threshold), norms miss the `N = 4,000` `seed=1` reference by `-17.4%` (`0.0461` vs `0.0558`), `-17.5%` (`0.1846` vs `0.2236`), and `-10.4%` (`0.3737` vs `0.4171`), whereas `seed=2` (`norm_seed2`: `0.0466`, `0.1864`, `0.3777`) matches all three to `1.1%` (`0/9` misses grid-wide vs `seed=2`). `C1b`, `C2` and `C3b` are scored in items 4 to 6 of the "RESULTS 6, addendum" below `AMENDMENT 16a`.
+
+### AMENDMENT 16a (2026-12-15): C1b cost overrun, revised design, and what was seen before it
+**Why.** The C1b design of AMENDMENT 16 cannot be run: the cost of one feasibility LP grows about like $d^3$, and the first cell (d = 200, 10,000 solves per $a_v$) took 28 minutes on 18 workers, which extrapolates to about 7 hours for d = 400 and over 100 hours for d = 800. I stopped my own C1b job (by process id) during d = 400.
+
+**What I saw before writing this entry (so the revised design is not blind).** The unsaved d = 200 run printed, per $a_v$ (logistic estimator; isotonic cross-check in brackets): $a_v = \rho$: $d\,e = +0.54 \pm 0.20$ (+0.74); $a_v = 0$: $+0.69 \pm 0.19$ (+0.16). Earlier, two unregistered smoke runs at d = 100 with 1,500 solves each gave $d\,e$ = +0.43 and +0.70 (logistic). The AMENDMENT 16 predictions were $-2$ ($a_v = \rho$) and $-1$ ($a_v = 0$), so d = 200 already misses both by more than $\max(0.5, 2\,\mathrm{SE})$. The raw d = 200 data were not saved (the file is written at the end), so those printed numbers are not manifest-backed and will be rerun.
+
+**Revised design (nothing in the predictions or the decision rule changes).**
+- d in {100, 200, 400} (d = 800 dropped as unaffordable); solves per $a_v$: 8,000, 10,000, 12,000; the rest as in AMENDMENT 16 (T = 2, rho = 1, 25 values of n over $\pm 12\%$, logistic estimator with isotonic cross-check, 200 bootstrap resamples).
+- Solver: HiGHS interior point (`highs-ipm`) instead of the default simplex, 3 to 5 times faster. On 120 test instances at d = 100 around the boundary the two methods never disagreed on feasible versus infeasible; simplex returned status 4 ("numerical difficulties", counted as infeasible) in 24 of them where interior point returned a clean infeasible status. A status other than feasible or infeasible is excluded and counted in the output as `lp_errors`.
+- Decision rule: unchanged as written for d = 400, now with the missing d = 800 treated as not run. Since d = 200 was already seen to miss, the verdict that will be reported is by the d = 400 row together with the scaling of $d\,e$ across d = 100, 200, 400.
+- What would be reported if $d\,e$ is roughly constant at about +0.5: the finite-d offset is of order 1/d but positive and small, so the $-2/d$ (columns-removed) account does not explain the F3 bias, and the F3 bias remains unexplained.
+
+Changes none of the earlier predictions, tolerances or kill rules.
+
+### RESULTS 6, addendum (2026-12-15): `C1b`, `C2` and `C3b` scored; supersedes the "remain unrun / pending" statements in RESULTS 6 above
+All three result files carry clean manifests (`dirty: false`): `c2.json` and `c3b.json` at git `0efbbc4`, `c1b.json` at `50e9ae6`. Scored against `AMENDMENT 16` and `AMENDMENT 16a`.
+
+4. **`C1b` (`results/checks/c1b.json`, T = 2, rho = 1, d in {100, 200, 400}, 8,000 / 10,000 / 12,000 solves per $a_v$, `highs-ipm`, 0 LP errors, 7,300 s) — FAIL (prediction refuted).** $d\,e$ (logistic estimator, bootstrap SE), predicted $-2$ for $a_v = \rho$ and $-1$ for $a_v = 0$:
+
+   | d | $a_v = \rho$ | $a_v = 0$ |
+   |---|---|---|
+   | 100 | +0.34 ± 0.15 | +0.24 ± 0.14 |
+   | 200 | −0.01 ± 0.20 | −0.15 ± 0.19 |
+   | 400 | +0.19 ± 0.30 | −0.11 ± 0.32 |
+
+   - Rule at d = 400: $a_v = \rho$ misses by 2.19 against a tolerance of 0.61; $a_v = 0$ misses by 0.89 against 0.63. Both miss. The contrast $d(e_\rho - e_0)$ is +0.30 at d = 400 (predicted $-1$, about 2.9 SE away); averaged over d = 200 and 400 it is +0.22 (about 4 SE away). The d = 800 row of `AMENDMENT 16` was not run (dropped in `AMENDMENT 16a`), so the rule is applied to d = 400 only.
+   - $d\,e$ is flat near 0 and does not grow with d. By the pre-stated reading: the offset is $O(1/d)$ or smaller, and the $d - 2$ columns account is refuted in this setting. The isotonic cross-check agrees (all $|d\,e| \le 0.55$).
+   - Consequence: the $-0.5\%$ bias in `RESULTS 5` (F3, T = 4) is not explained by the noise-column count. Caveats: C1b is T = 2, F3 is T = 4; the d = 200 printed numbers in `AMENDMENT 16a` were a first look at this same quantity and are superseded by this run.
+
+5. **`C2` (`results/checks/c2.json`, 5 rho values $\times$ 20 seeds, GD replay of the stored OVER-test runs, replay matches stored norms to 0.0, 10,702 s) — PASS.** Feasible 20/20 at every $\rho \in \{0.1, 0.25, 0.5, 1, 2\}$ (rule: at least 18/20; kill below 10/20). Median final cosine to the local-SVM direction: 0.9939, 0.9937, 0.9936, 0.9940, 0.9933 (rule: above 0.80). Descriptive items:
+   - Fraction of runs whose selected token equals the planted token: 0.031, 0.042, 0.063, 0.156, 0.552 at the five $\rho$. High cosine to the local SVM does not mean the planted token is selected at small $\rho$.
+   - D1 rate fits ($R^2$, inverse-log vs inverse-sqrt in t, median over seeds): 0.66 vs 0.45, 0.70 vs 0.23, 0.69 vs 0.07, 0.65 vs 0.55, 0.61 vs 0.38. The log form is ahead at every $\rho$, but $R^2$ is moderate (0.61 to 0.70), so this is suggestive only.
+
+6. **`C3b` (`results/checks/c3b.json`, UNDER-test replay, rho in {0.5, 1, 2, 4}, 20 seeds, C-tilde in {0.5, 2, 8, 32}, 6,166 s) — descriptive, no threshold.**
+   - At rho in {0.5, 1, 2} the soft-margin program returns $p \approx 0$ (norm $10^{-9}$ to $10^{-13}$) at every C-tilde, while the trained model does not collapse (median norm 1.64, 1.88, 4.37; accuracy 0.521, 0.584, 0.775 vs 0.534, 0.570, 0.646 for the collapsed soft solution). The cosines reported in these cells come from numerical jitter and carry no information.
+   - At rho = 4, the only non-degenerate case: cos(ERM, soft) = 0.986, 0.988, 0.987, 0.986 for C-tilde = 0.5, 2, 8, 32; norm ratio ERM/soft = 8.6, 6.4, 5.6, 5.3 (falling as C-tilde grows); $F_{\mathrm{test}}$ 0.952 vs 0.957 to 0.956; accuracy 0.982 vs 0.995 to 0.997.
+   - Consequence: at these C-tilde values the soft-margin QP does not describe the trained non-convex model below rho = 4. `Theorem 4` stays scoped to the convex QP.
+
+### AMENDMENT 17 (local protocol, 2026-12-15, Stage 2A: Frozen-embedding tasks, selectability test with permutation null)
+
+The December 15 local protocol is preserved here as a separate design. The December 16 Stage 2A protocol and its reported results are recorded in upstream AMENDMENT 18 and RESULTS 7.
 
 This amendment defines the Stage 2A falsifiable hypotheses and experimental protocol. *(Originally written as `AMENDMENT 14` on the same date; renumbered to 17 when rebasing onto `origin/main`, which had independently added `AMENDMENT 14`, `15 (DRAFT)`, and `16`. Content unchanged.)*
 
-## Question
+#### Question
 
 Do frozen contextual embeddings from pre-trained encoders exhibit spurious token selectability due to anisotropy and heavy-tailed token norms, and does this selectability persist after applying geometry transforms (L2-normalization and All-but-the-Top PCA)?
 
-## Regimes and splits
+#### Regimes and splits
 
 - **Datasets:** SST-2 (positive control), Financial PhraseBank (sentences_allagree, binary filtered)
 - **Encoders:** `sentence-transformers/all-MiniLM-L6-v2` (384-d, 6 layers), `ProsusAI/finbert` (768-d, BERT-base), `static_random_384` (lexical control)
@@ -607,7 +664,7 @@ Do frozen contextual embeddings from pre-trained encoders exhibit spurious token
 - **Stratified split:** 40/40/20 into `split_v` (probe fitting), `split_svm` (SVM optimization), `split_test` (fresh-data evaluation)
 - **Seeds:** 5 seeds (0..4), 1000 bootstrap resamples for 95% CIs
 
-## Geometry transforms
+#### Geometry transforms
 
 | Name | Description |
 |------|-------------|
@@ -615,7 +672,7 @@ Do frozen contextual embeddings from pre-trained encoders exhibit spurious token
 | `l2_norm` | Per-token x / (||x||_2 + 1e-12) |
 | `abtt` | Subtract corpus token mean, project out top k=3 PCs (fit on `split_v`), L2-normalize |
 
-## Three-tier nulls
+#### Three-tier nulls
 
 | Name | Description |
 |------|-------------|
@@ -623,37 +680,37 @@ Do frozen contextual embeddings from pre-trained encoders exhibit spurious token
 | `perm_tok` | Real frozen embeddings with opt_i sampled uniformly from non-special tokens |
 | `perm_y` | Permute labels y_i across sequences, refit v on permuted `split_v`, recompute opt_i |
 
-## Non-vacuous metrics (avoiding Section 5's d >= T - 1 trap)
+#### Non-vacuous metrics (avoiding Section 5's d >= T - 1 trap)
 
 - **Full-d metrics:** Normalized margin gamma = (||p_mm||_2 * mean_norm)^-1, hard-margin feasibility, fresh-data test selection F_test(p_mm)
 - **Phase-matched feasibility:** Project embeddings via fixed PCA basis (fit on `split_v`) to d_eff = 32, sweep n_b across alpha_c(0, T_bar) * d_eff (at least 5 n_b values spanning feasible to infeasible) with B = 200 batches per seed
 - **Soft-margin slack (Section 4):** For alpha > alpha_c, solve Section 4 convex QP with C_tilde = 1.0, record mean slack (1/n_b) * sum xi_i
 
-## Lexical control
+#### Lexical control
 
 - **`static_random_384`:** Deterministic token-ID hash to fixed N(0, I_384 / sqrt(384)) vectors, run through exact same pipeline (`raw` and `l2_norm`)
 
-## Falsifiable hypotheses
+#### Falsifiable hypotheses
 
-### H2A-1 (Geometry Confound / Section 6 Transfer)
+##### H2A-1 (Geometry Confound / Section 6 Transfer)
 
 On `raw` last-layer frozen embeddings, `perm_tok` feasibility and normalized margin exceed the matched `gaussian` null due to anisotropy and heavy-tailed token norms; applying `l2_norm` (QK-Norm) and `abtt` (All-but-the-Top, k=3) reduces `perm_tok - gaussian` excess toward zero.
 
 **Prediction:** For both encoders on both datasets, the paired bootstrap 95% CI for `perm_tok - gaussian` in gamma and F_test should be strictly positive for `raw`, and should contain zero or be negative for `l2_norm` and `abtt`.
 
-### H2A-2 (True Label-Aligned Selectability)
+##### H2A-2 (True Label-Aligned Selectability)
 
 On SST-2 (positive control) and Financial PhraseBank, `real` beats `perm_y` on normalized margin gamma, phase-matched feasibility, and fresh-data selection F_test(p_mm) even after `l2_norm` and `abtt`.
 
 **Prediction:** For both encoders on both datasets, the paired bootstrap 95% CI for `real - perm_y` in gamma and F_test should be strictly positive for all transforms.
 
-### H2A-3 (Contextual vs. Lexical Control)
+##### H2A-3 (Contextual vs. Lexical Control)
 
 Contextual encoders (`all-MiniLM-L6-v2`, `ProsusAI/finbert`) outperform `static_random_384` on `real - perm_y` test selection F_test(p_mm).
 
 **Prediction:** For both SST-2 and Financial PhraseBank, the paired bootstrap 95% CI for `contextual - static_random` in F_test should be strictly positive.
 
-## Experimental protocol
+#### Experimental protocol
 
 1. **Pre-registration:** All hypotheses, transforms, nulls, and metrics are pre-registered in this amendment.
 2. **Data loading:** Download datasets and encoders on first run; record provenance in `docs/STAGE2A_PROVENANCE.json`.
@@ -666,7 +723,7 @@ Contextual encoders (`all-MiniLM-L6-v2`, `ProsusAI/finbert`) outperform `static_
 9. **Metrics computation:** Compute gamma, feasibility, and F_test for each null.
 10. **Bootstrap CIs:** Compute paired bootstrap 95% CIs (1000 resamples) for all paired differences.
 
-## Provenance tracking
+#### Provenance tracking
 
 All downloaded models and datasets must record:
 - Exact Hugging Face commit hash
@@ -675,7 +732,7 @@ All downloaded models and datasets must record:
 
 Record in `docs/STAGE2A_PROVENANCE.json`.
 
-## Code structure
+#### Code structure
 
 - `src/attnmargin/stage2a.py`: Core Stage 2A implementation
 - `scripts/19_stage2a_frozen.py`: Main Stage 2A runner
@@ -683,9 +740,137 @@ Record in `docs/STAGE2A_PROVENANCE.json`.
 - `results/stage2a/`: Output directory for Stage 2A results
 - `cache/stage2a/`: Cache directory for extracted embeddings
 
-## Verification
+#### Verification
 
 1. Run `pytest tests/test_stage2a.py` to verify no [CLS]/[SEP]/[PAD] leakage, proper ABTT fitting on `split_v` only, and deterministic reproducibility.
 2. Run full Stage 2A sweep with `python scripts/19_stage2a_frozen.py --encoder <encoder> --dataset <dataset> --transform <transform> --null_type <null_type> --seed0 0 --n_seeds 5 --out results/stage2a/<config>.json`
 3. Compute paired bootstrap 95% CIs for `real - perm_y`, `perm_y - perm_tok`, and `perm_tok - gaussian`.
 4. Update `CLAIMS.csv` and write results summary in `results/stage2a/SUMMARY.md`.
+
+### AMENDMENT 17 (2026-12-16): Stage 2B version 2 put in force, and clarifications to AMENDMENT 15
+**Approval.** On 2026-12-16 the user wrote "do 2A-C, dont worry about the plan, and do whatever downloads are the most impressive/gives most to talk about". I read that as approval of AMENDMENT 15 as drafted and of the yfinance fetch it needs. AMENDMENT 15 is therefore in force from this entry. Nothing has been fetched and no version-2 code has been written when this entry is committed.
+
+**Disclosure.** My training data may include broad news about 2025 and 2026 markets. I have not read any 2025 or later price in this project, and no numbers from memory are used.
+
+**Clarifications that change no prediction, tolerance or kill rule.**
+1. Version-2 files go to `data/prices_v2/` with `data/MANIFEST_v2.json`; the version-1 files are not touched. The fetch covers the 40 tickers named in AMENDMENT 15 from 2009-06-01 to the last complete trading day on the fetch date. Where a ticker has data before 2010 only partly, it is used as-is; a ticker with fewer than 1,500 rows before 2019 is dropped and the drop is recorded.
+2. Early stopping: for an Adam configuration with epoch cap 40, the fit is run once with patience 5 and the best-validation epoch is kept; the caps 5 and 15 read off the same run (the epoch of best validation loss within the first 5 or 15 epochs), because the runs share seed, initialisation and batches. This is exactly what separate runs would give.
+3. Positive control: the configuration of each arm is the one chosen on the real dev labels. For each of the 20 label draws every arm is refitted (3 seeds for Adam arms) on the dev training window with the replaced labels. An arm "detects" the edge in a draw if the upper end of the 99.17% month-block interval for its validation log loss minus C0's is below 0.
+4. Intercept of A1b: one scalar added to the logit, trained jointly with $p$ by full-batch GD from 0.
+5. Confirmatory training uses all 40 tickers, 2010-01-01 to 2018-12-31, standardised with training-window moments. The 20 Adam seeds give per-sample loss averaged over seeds; the bootstrap is conditional on those fits.
+6. The test sample for every window is its label date (the next trading day); the primary window is label dates from 2025-01-01.
+7. Results are recorded as RESULTS 7 (RESULTS 6 is used by the numerical checks).
+
+### AMENDMENT 18 (2026-12-16): Stage 2A, frozen text embeddings (written before any download or code)
+**What I have seen.** Nothing from any text dataset or embedding model. I know from the literature that sentence encoders have anisotropic token geometry and that SST-2 accuracy of a linear probe on frozen features is in the high 80s, so some predictions below are not blind to that.
+
+**Question.** On real contextual tokens, (a) are token clouds more or less selectable (Att-SVM feasible) than Gaussian clouds, and why; (b) does one-layer attention beat mean pooling when the signal is concentrated in a few tokens; and (c) do the two SNR dials of the theory (dilution of the signal among distractor tokens, and label noise) change that in the direction the theory and the time-series paper imply.
+
+**Encoders (frozen, last-layer token states, special tokens removed, at most T = 32 word pieces).** E1: `sentence-transformers/all-MiniLM-L6-v2` (d = 384, Apache-2.0 per model card, to be checked). E2: `ProsusAI/finbert` (d = 768, fine-tuned for financial sentiment, so its tokens are already label-informative). E0, a control: the static word-piece embedding matrix of E1 (no context). Licences and file SHA-256 are recorded in `docs/STAGE2A_PROVENANCE.json` and the cache is `cache/stage2a/` (gitignored, not redistributed).
+
+**Datasets (Hugging Face Hub, binary tasks; neutral class dropped and the count reported).** (1) SST-2 (GLUE): train phrases subsampled to 20,000 with a fixed seed, split 80/20 into train and dev by sentence id where available; test = GLUE validation (872 sentences). (2) Financial PhraseBank, 50%-agreement subset, positive vs negative (CC BY-NC-SA 3.0, research use, not redistributed): random split 60/20/20 with a fixed seed. (3) Twitter Financial News Sentiment (`zeroshot/twitter-financial-news-sentiment`, MIT): bullish vs bearish; test = the provided validation split, dev = 20% of the provided train split. If a dataset cannot be obtained in a standard file form, I substitute the nearest alternative and record it in an AMENDMENT 18a before any model sees it. Test sets are small (a few hundred to about 900 sentences), so intervals are wide and this is stated up front.
+
+**Arms (logistic loss, same standardised tokens, p initialised at 0 so attention starts as mean pooling).** C0 constant (training prior). M1 mean pool + linear. M2 attention: logit $= u^\top \sum_t \mathrm{softmax}(X p)_t x_t + b$ with learned $u, p, b$. M3 MLP (64 hidden) on mean pool. M4 per-dimension max pool + linear. Equal tuning: 6 configurations per arm (learning rate $\{10^{-3}, 3\times10^{-3}, 10^{-2}\}$ $\times$ weight decay $\{0, 10^{-3}\}$), 3 seeds, early stopping with patience 5 and cap 40 epochs, chosen by mean dev log loss, ties within $10^{-4}$ to the smaller learning rate. Test data are scored once, with the chosen configurations refit on train + dev with 20 seeds.
+
+**SNR dials (applied to train and dev only; test is always clean and undiluted... except dilution, which is applied to test too since it changes the input).**
+- Label noise $q \in \{0, 0.2, 0.4\}$: each train and dev label is flipped with probability $q$ (fixed seed).
+- Dilution $k \in \{0, 64\}$: $k$ distractor tokens, drawn from tokens of random other sentences of the same split and encoder, are added to every sentence (train, dev and test), with random positions; $T \le 96$.
+Primary grid: 2 encoders (E1, E2) $\times$ 3 datasets $\times$ $q \times k$ = 36 cells. E0 is run only at $q = 0$, $k \in \{0, 64\}$ for the selectability part.
+
+**Selectability measurement (no training).** The score direction $w$ is the logistic-regression direction on mean-pooled train embeddings; for a test sentence the target token is $\mathrm{opt}_i = \arg\max_t y_i (w^\top x_t)$ (as in Stage 2B). A batch of $n_b$ sentences is feasible if one $p$ makes every target token beat all others in its sentence (LP). $n_b \in \{16, 32, 64, 128, 256\}$, 200 random batches per cell, 99% Wilson intervals. Conditions: real E1, real E2, real E0, isotropic Gaussian tokens with the same $d$ and the empirical sentence-length distribution (G-iso), Gaussian with the covariance of the real tokens (G-cov), and real tokens with labels permuted within the test set.
+
+**Predictions, set now (probability in brackets).**
+- P-S1. At the $n_b$ nearest the feasibility transition of G-iso, real E1 and E2 are more often feasible than G-iso by at least 0.10 [65%]; E0 (static) by less than E1 [70%].
+- P-S2. G-cov removes at least 70% of that excess [55%]. If it does not, the excess is not a covariance effect.
+- P-S3. Permuting labels changes the feasible fraction by at most 0.05 at every $n_b$ [75%]: selectability is a property of token geometry, not of the labels, as found for returns.
+- P-A1 (clean). At $q = 0, k = 0$ attention is not better than mean pool: the 99% interval of M1 minus M2 test log loss includes 0 or is negative in at least 4 of the 6 encoder-dataset cells [65%].
+- P-A2 (dilution). At $q = 0$, the gap (M1 minus M2 log loss, positive means attention better) is larger at $k = 64$ than at $k = 0$, with the interval of the difference above 0, in at least 4 of 6 cells [70%].
+- P-A3 (label noise). At $k = 64$, the gap at $q = 0.4$ is smaller than at $q = 0$ in at least 4 of 6 cells and its interval includes 0 in at least 5 of 6 cells [70%].
+- P-A4 (selection). Median top-token attention mass of M2 at $q = 0, k = 64$ exceeds that of a copy trained on permuted labels by at least 0.05, and at $q = 0.4$ by less than 0.02 [60%].
+- Kill / limits: if M2 is within its interval of M1 in all 36 cells, the report says attention gave no measurable benefit over mean pooling on frozen text tokens in any regime tried, which would count against "attention helps when its theory applies" and not for "low SNR explains degeneration". Every cell is reported, misses included.
+
+**Not covered.** Fine-tuned encoders, longer contexts, generative LMs, and forward-return labels for headlines (no suitable open dataset chosen). Label noise is not feature noise. No trading claim.
+
+### AMENDMENT 19 (2026-12-16): Stage 2C, limit-order-book windows (written before any feature or code)
+**Data (already on disk, no download).** The Nasdaq ITCH 5.0 event files extracted by the sibling project `lobreplay` (`data/events/*.npy`, tickers AAPL, MSFT, INTC, AMZN, GOOGL). Splits follow `lobreplay`: dev days 2019-01-30 and 2019-03-27; test days 2019-07-30, 2019-08-30, 2019-10-30, 2019-12-30 and 2020-01-30. Those test days were already used by `lobreplay` for a different question (market-making P&L); no label or return from them has been used here. The books are rebuilt with the `lobreplay` reference book (read-only import), regular session 09:45 to 15:45 ET.
+
+**What I have seen.** From `lobreplay`: AAPL, MSFT and INTC are tight names (spread 1 to 2 ticks) and AMZN and GOOGL are wide (50 or more ticks), so the label balance at short horizons will differ by name. Nothing about price direction.
+
+**Tokens and labels.** A snapshot after every 8th book-changing message; token features (D = 20): for the best 5 levels per side, price offset from the mid in ticks, and $\log(1 + \text{size})$. Per-ticker standardisation with dev-day moments. A window is $T = 32$ consecutive snapshots (256 messages); windows start every 64 messages. Label: sign of the mid-price change over the next $h$ messages, windows with zero change dropped; $h \in \{16, 128, 1024, 8192\}$. The horizon is the SNR dial (predictability decays with $h$).
+
+**Arms (logistic loss).** C0 constant. B1 logistic on the last snapshot. B2 MLP (64 hidden) on the last snapshot. B3 mean pool + linear. B4 MLP on the flattened window. A2 attention (learned $u, p, b$, $p$ initialised at 0). One model for all tickers (per-ticker standardised). Tuning as in AMENDMENT 18 (6 configurations, 3 seeds, early stopping), train on the first dev day, validate on the second; the chosen configuration is refit on both dev days with 20 seeds; test days scored once.
+
+**Intervals.** Log loss minus C0, pooled over tickers, with a 99% block bootstrap (blocks of 5 minutes, resampled across test days, tickers and time; 10,000 resamples), plus the same by spread regime (tight vs wide). Also accuracy minus majority.
+
+**Predictions, set now.**
+- P-C1. At $h = 16$ the best arm beats C0 with an interval entirely below 0, pooled and in the tight regime [90%]. The improvement at $h = 8192$ is below 25% of that at $h = 16$ [65%].
+- P-C2 (degeneration at high SNR). At $h = 16$, A2 is not better than the better of B1 and B2 by more than 0.002 nats [70%]. If this holds at $h = 16$ it holds at every $h$ [75% conditional]. If it holds, attention does not degenerate here because of low SNR: it degenerates to a last-snapshot model at the highest SNR available.
+- P-C3. Median attention mass of A2 on the last 4 of 32 tokens is at least 0.5 at $h = 16$ and below 0.3 at $h = 8192$ [55%].
+- Selectability (descriptive, no prediction): Att-SVM feasibility of $n_b \in \{1, 2, 4, 8\}$ windows with target token $\arg\max_t y_i (w^\top x_t)$, $w$ from dev-day logistic regression on the last snapshot; real vs time-shuffled tokens vs Gaussian of the same $d$ and $T$. Here $d = 20 < T - 1$, so single-window feasibility is not vacuous, unlike text.
+- Kill / limits: if no arm beats C0 at $h = 16$ the data carry no short-horizon signal at this feature set and no attention statement is made. Five test days and five tickers give wide intervals; dependence within a day is handled by blocks, not removed. No trading claim: no costs, queue position or latency are modelled here (see `lobreplay` for those).
+
+**Not covered.** Message-level features (order flow events as tokens), other markets, other depths, and longer windows.
+
+### AMENDMENT 17a (2026-12-16): Stage 2B version 2, what was seen in smoke runs, and a second positive control
+**Seen before the confirmatory run.** (1) The yfinance fetch finished (60 tickers to 2026-12-15; the 40 test tickers' 2025 and later returns were not read, only counted). Returns on dates present in both fetches agree to about 1e-6, so Yahoo's revisions to 2010 to 2024 history are negligible. (2) A full dev-tuning run (`scripts/30_stage2b_v2.py --stage dev`, not scored) showed all six arms at or slightly above C0's validation log loss (C0 0.6918; best arm 0.6919). (3) A 2-draw smoke test of the positive control of AMENDMENT 15 showed that only B2 and B3 (which see the flattened window) detect an edge placed in the **last** token's return; A1, A1b, A2 and B1 do not, because they have no positional information and cannot single out the last day. This is a flaw of the control as drafted, not of those arms.
+**Change.** The control of AMENDMENT 15 is run as written (`last`) and reported with its per-arm detection counts. A second control (`content`) is added, defined the same way but with $z$ the standardised return of the token with the largest standardised log-range in the window, which an attention arm can select by content. The rule of AMENDMENT 15 (an arm that detects in fewer than 16 of 20 draws is "underpowered" and its null is not interpreted) is applied to each control; the report states which arms pass which. V4 is scored on `content`; the `last` result is reported next to it. This addition was made after the smoke test above and is labelled so.
+**Epoch rule for confirmatory fits.** Adam arms are refit on the full 2010 to 2018 window for the median best epoch of the 3 dev seeds under the chosen cap (no validation data at that stage).
+
+### AMENDMENT 18a (2026-12-16): Stage 2A, what was seen and clarifications (before any scored run)
+**Seen.** Sizes and class balance of the splits only (Financial PhraseBank positive vs negative is about 74% positive, so its majority baseline is high and log loss versus C0 is the main metric there). One 2-cell dev smoke test (E1, FPB, $q = 0$, $k \in \{0, 64\}$, not scored) gave dev log loss 0.18 for attention against 0.28 for mean pool at $k = 0$ and the reverse at $k = 64$ (0.44 vs 0.33). That is the opposite of P-A2 and may indicate P-A1 will miss; the predictions are not changed.
+**Clarifications, no prediction or kill rule changed.** (1) Dilution: distractor token indices are fixed per sentence from the sentence's own split pool (a different fixed seed per split). In the AMENDMENT 18 sentence on the dials, the intended reading is: label noise touches train and dev labels only; dilution touches train, dev and test inputs. (2) SST-2 train is made of phrases (about 11 tokens) and the test of full sentences (about 22 tokens), a distribution shift that is reported, not removed. (3) Selectability: 100 batches per cell instead of 200 (cost; the LP at $d = 384$ and 768 takes seconds); for E2 ($d = 768$, transition near $n_b \approx 250$ to 370) the extra size $n_b = 384$ is added and labelled exploratory. The target-token direction $w$ is a ridge regression ($\lambda = 1$) on standardised mean-pooled train embeddings, not a logistic regression; the Gaussian conditions use a random label and the same $w$. LP solver: HiGHS interior point. (4) Test refits use 10 seeds instead of 20 (cost); seed standard deviations are reported. (5) Mini-batch 256, Adam; standardisation with train-token moments.
+
+### AMENDMENT 19a (2026-12-16): Stage 2C, what was seen and clarifications (before any scored run)
+**Seen.** A smoke dev run with at most 300 windows per ticker-day at $h = 16$ (not scored): the last-snapshot models (B1, B2) reach dev log loss about 0.60 against 0.693 for C0, the mean-pool arm (B3) 0.690, the flattened MLP (B4) 0.651 and attention (A2, $p$ starting at 0) 0.688, i.e. about the mean-pool value. So there is strong short-horizon signal in the last snapshot, and with the pre-registered training budget attention does not move away from mean pooling. This makes P-C2 true by construction if it persists (A2 is worse than the last-snapshot models), and the informative statement is then that attention does not find the last snapshot within the budget. I add one descriptive arm, **A2-last** (attention whose $p$ is initialised so that the last snapshot gets most of the weight: $p$ initialised to $c\,\hat w$ with $\hat w$ the dev-day last-snapshot logistic direction and $c$ chosen so the last token has weight 0.5 at initialisation); it is labelled exploratory, tuned with the same grid, and does not enter P-C1 to P-C3.
+**Clarifications.** (1) The time-shuffled-token control of AMENDMENT 19 is invalid: the Att-SVM constraints do not depend on token order (the softmax is permutation invariant), so shuffling time cannot change feasibility. It is replaced by a pool control (tokens drawn independently from the pool of all test snapshots of the same ticker-days) and a Gaussian control with the covariance of the real tokens. (2) Mini-batch 1024; the window-selection stride is 8 snapshots; zero-change labels are dropped as stated. (3) The direction $w$ for the selectability target is the mean over seeds of the B1 weight vector fit on the dev days at the same horizon. (4) Blocks are 5-minute buckets of the snapshot time stamps, per ticker and day.
+
+### AMENDMENT 19b (2026-12-16): Stage 2C, a smoke run touched test windows; the extra arm is A2P, not A2-last
+**Disclosure (the test days were read once before the scored run).** While checking the pipeline I ran `scripts/31_stage2c.py --stage test` with at most 300 windows per ticker-day, horizon 16, 2 seeds and a chosen-configuration file from the dev smoke run. It printed pooled test log loss minus C0 of about −0.06 (B1, last snapshot), −0.05 (B2), −0.005 (B3), +0.010 (B4), +0.003 (A2) and −0.013 (A2P), with the wide names near or above 0. These come from 7,500 windows and 2 seeds, were not saved, and are not used. The scored run uses all windows and 20 seeds. Predictions P-C1 to P-C3 were written before this and are unchanged, but they are no longer blind at $h = 16$.
+**Change.** The extra arm of AMENDMENT 19a (A2-last) cannot work: with no positional input, attention cannot single out the last snapshot because consecutive snapshots are nearly identical. It is replaced by **A2P**: attention whose keys and values include one extra input, the window position scaled to $[-1, 1]$. It is exploratory, tuned with the same grid, and does not enter P-C1 to P-C3. That plain A2 will track mean pooling at short horizons is expected for this reason: it is a statement about the architecture (exchangeable tokens), not about SNR.
+
+---
+
+### RESULTS 7 (2026-12-17, corrected): Stage 2B v2, Stage 2C and Stage 2A (6 of 6 cells; selectability P-S1..S3 pending)
+*Supersedes the earlier draft of this entry (5 of 6 cells, dirty manifest, an overstated P-A1 and an untested causal sentence). Numbers come from `results/score_2bc_clean.json` and `results/score_2a_noselect.json`, both scored from the clean worktree (`dirty: false`, git 15dd5f9). `scripts/33_stage2a_select.py` had not finished when this was written; P-S1..S3 are scored in a later addendum.*
+
+**Stage 2B v2** (`results/stage2b_v2_*.json`). V1, V3, V4 (content control) and V5 hold. V2 misses: A1 minus A1b is 9.5e-5, below the 5e-4 threshold. No arm beats the constant forecast; A1 and A1b are significantly worse than C0 (+0.0028 and +0.0027 log loss, 99.17% month-block intervals above 0). The other arms' intervals include 0.
+
+**Stage 2C** (`results/stage2c_*.json`). P-C1 and P-C2 hold. P-C3 misses: plain attention A2 puts mass 0.12 on the last 4 snapshots at every horizon, which is mean pooling. This follows from exchangeable tokens, not from SNR (AMENDMENT 19b). The exploratory arm A2P (adds a position input) moves its last-4 mass from 0.89 at h = 16 to 0.12 at h = 8192; this is descriptive, outside P-C1..P-C3, and does not by itself say why the mass moves.
+
+**Stage 2A** (6 encoder-dataset cells, 10 seeds, `results/score_2a_noselect.json`). All four predictions miss.
+- P-A1 misses (3 of 6 cells where the M1 minus M2 interval includes 0 or is negative; 4 needed). At q = 0, k = 0 the gap favours attention in all 6 cells but is significant (interval above 0) in only 3: E1|tfn +0.063, E2|tfn +0.067, E2|sst2 +0.045.
+- P-A2 misses (0 of 6). At q = 0 the gap at k = 64 is lower than at k = 0 in every cell; the dilution contrast is significantly negative in 4 of 6 cells (E1|fpb, E1|tfn, E2|tfn, E2|sst2). At k = 64, attention is significantly worse than mean pooling in E1|fpb, E1|tfn, E2|tfn and tied in the other 3.
+- P-A3 misses (the gap is smaller at q = 0.4 in 2 of 6 cells; its interval includes 0 in 2 of 6).
+- P-A4 misses. At q = 0, k = 64, M2's top-token mass is below the permuted-label copy in all 6 cells (0.03 to 0.07 against 0.15 to 0.28).
+- Not tested: why attention loses under distractors. A key-value confounding account (`docs/THEORY_NOTES.md`, Proposition 7) is a hypothesis; no experiment here separates it from optimisation difficulty or the sentence-length shift of AMENDMENT 18a. Nothing here supports or refutes "low SNR explains degeneration": attention beat mean pooling in clean text and lost when distractors were added, so only the distractor dial moved the gap, and in the direction opposite to P-A2.
+
+### AMENDMENT 20 (2026-12-17): Conic/$L$-Layer Synthesis & Scoped Stage 4 Queue
+After Stage 2A completion (`E2|sst2`, `33_stage2a_select.py`, full `score_2a.json`), `Stage 2D` (using Theorem 5's $\mathrm{dist}(0, \mathcal{P}_{\mathrm{diff}})$ normalized margin), and `JEPA_SVM` (`K-a..K-d`, `J4`, `J5`), exploratory **Stage 4** will test: (4a) whether a 2-layer contextual self-attention head (`Theorem 8 Part 4`) rescues `Stage 2A` `k=64` distractor confounding over matched 1-layer and broadcast controls; (4b) standalone `L=2..4` parity-chain, conservation, and two-timescale local-angle tracking checks (`docs/THEORY_NOTES.md` Sections 11–14, scripts `38..40`). **Kill criterion:** do not transfer depth claims onto financial series (`Stage 2B/2C`) unless Stage 4 rescues `Stage 2A` `k=64` dilution or improves held-out planted margin over matched 1-layer + broadcast controls.
+
+
+### AMENDMENT 21 (2026-12-17, night): Stage 4 specified; step 4-0 (training-free kNN check) fixed before it is run
+*Replaces the unscored queue of AMENDMENT 20, which had no predictions. Nothing in this amendment has been run by me.*
+
+**What I have seen (disclosure).** `docs/HANDOFF_COMBOS.md` records exploratory runs from another session that I did not do and cannot fully audit. They report: (i) a training-free intra-sentence kNN affinity (m = 6, cosine) separating native from foreign tokens at k = 64 with AUC 0.96 (E1|fpb), 0.92 (E1|tfn) and 0.86 (E2|fpb); (ii) an untuned 2-layer self-attention model (SA2) at k = 64 on E1|fpb with log loss 0.354 to 0.359 against 0.3997 for M2 and 0.3278 for M1; (iii) several geometry, sparsity and parity smoke results. The M1 and M2 values it compares with are the test values of `results/score_2a_noselect.json`, so I cannot rule out that those exploratory numbers were read against test sentences. **Consequences:** cells E1|fpb, E1|tfn and E2|fpb are treated as seen at k = 64 and are reported but not counted as confirmatory below. E1|sst2, E2|sst2 and E2|tfn are the confirmatory cells; as far as the handoff says, no kNN or SA2 number was produced for them. The scripts `38` to `40` are untracked, I have not read them, and nothing from them enters a claim until I have.
+
+**Step 4-0: can distractors be recognised without labels? (training-free, dev split only, no test sentence is read.)**
+Setup. For each of the 6 encoder-dataset cells, take the dev split at q = 0, k = 64 exactly as built by `scripts/32_stage2a_train.py` (same distractor seed rule, train-token standardisation). For every token of a diluted sentence compute its affinity: the mean cosine to its m = 6 nearest other tokens in that same diluted sentence. Native tokens are the sentence's own tokens, foreign the 64 distractors. Per sentence compute the AUC of affinity for native versus foreign; the cell score is the mean over dev sentences, with a 99% bootstrap interval over sentences. The control E0 (static embeddings, no context) is run at the same settings.
+Caveat fixed in advance: native tokens share one sentence and foreign tokens come from 64 different ones, so some separation is expected from geometry alone. A high AUC shows only that the distractors are recognisable from unlabeled context; it does not show that a trained attention model can use that.
+Predictions (probability in brackets).
+- P-K1. Mean AUC for E1 and E2 is at least 0.80 in every one of the 6 cells [70%].
+- P-K2. E0 AUC is lower than E1 AUC by at least 0.10 in at least 2 of 3 datasets [60%]. If not, contextualisation is not the source of the separation.
+- P-K3 (label-free gate, dev only). Keep, in each diluted sentence, the 32 tokens with the highest affinity (the native count is at most 32), and fit M1 (the grid of AMENDMENT 18, same seeds and early stopping) on the kept tokens. In at least 4 of 6 cells the dev log loss of gated M1 at k = 64 is within 0.02 of ungated M1 at k = 0 [50%].
+Kill and limits. If P-K1 fails in at least 3 cells, the kNN coherence idea is dropped and not carried into 4a. P-K1..P-K3 are scored on dev and reported with every cell, misses included. No test sentence is scored in 4-0.
+
+**Step 4a (specified, not run; starts only after 4-0 is scored and recorded).** Question: does a 2-layer contextual self-attention head (SA2) recover what 1-layer attention (M2) loses at k = 64? Arms: M1, M2, SA2 (rank-32 factored second layer, residual), and a broadcast 2-layer control with the same parameter count; equal tuning (6 configurations per arm, 3 seeds, early stopping as in AMENDMENT 18); dev only for tuning; test scored once with 10 refit seeds on the three confirmatory cells at q = 0, k = 64 and k = 0. Predictions: P-4a1: SA2 beats M2 at k = 64 with the interval of the log-loss gap above 0 in at least 2 of 3 confirmatory cells [55%]. P-4a2: SA2 is within 0.02 of M1 or better at k = 64 in at least 2 of 3 [40%]. P-4a3: SA2 at k = 0 is not worse than M2 by more than 0.02 in at least 2 of 3 [60%]. Kill: if P-4a1 fails, depth rescue is dropped. The kill rule of AMENDMENT 20 stands: no depth claim is moved to Stage 2B or 2C unless 4a succeeds and a matched broadcast control does not.
+
+**Step 4b (synthetic, exploratory).** Checks of `docs/THEORY_NOTES.md` Sections 11 to 14 by scripts `38` to `40` are run as verification only, with their own pre-registration written before any rerun; they carry no claim in the README until then.
+
+**Not covered.** Fine-tuned encoders, trading claims, and any statement about why attention loses under distractors beyond what 4-0 and 4a show.
+
+### RESULTS 8 (2026-12-17): Stage 4-0, training-free kNN native-versus-foreign check (AMENDMENT 21; dev split only)
+`results/stage4_knn_dev.json`, clean manifest (git 9957946, `dirty: false`). One E1|fpb smoke run (AUC 0.966) was seen before the scored run; the scored run repeats it exactly. The first scored run had a dirty manifest because its log sat inside the worktree; it was rerun with the log outside, with identical numbers.
+- **P-K1 holds (6 of 6).** Mean AUC: E1 0.907 (SST-2), 0.966 (FPB), 0.919 (TFN); E2 0.916, 0.865, 0.849. The lowest is E2|tfn 0.849, above the 0.80 line.
+- **P-K2 holds (3 of 3 datasets).** E0 (static embeddings) AUC is 0.502, 0.541 and 0.511, at least 0.37 below E1. Contextualised tokens are what make distractors recognisable.
+- **P-K3 misses (2 of 6; 4 needed).** Gating to the 32 highest-affinity tokens lowers M1's dev log loss at k = 64 in every cell, but the gated model is within 0.02 of ungated M1 at k = 0 only for E1|fpb (+0.014) and E1|tfn (+0.019). The shortfall is +0.154 (E1|sst2), +0.148 (E2|sst2), +0.091 (E2|fpb) and +0.054 (E2|tfn). Part of this is that gating removes native tokens as well when a sentence is shorter than 32; I did not test that.
+- Reading: distractors are identifiable without labels in these cells (the separation is partly built in, as stated in AMENDMENT 21), but a top-32 affinity gate does not recover clean-level performance. The kill rule for the kNN idea (P-K1 failing in 3 cells) is not triggered, so 4a may proceed. Nothing here says a trained attention model can use this signal.

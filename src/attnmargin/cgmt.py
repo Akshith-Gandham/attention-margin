@@ -194,4 +194,6 @@ def soft_program(alpha: float, rho: float, T: int, ctil: float, N: int = 4000, s
                    options={"xatol": 1e-4, "fatol": 1e-7, "maxiter": 400})
     c, r = float(res.x[0]), float(max(res.x[1], 0.0))
     nrm = float(np.hypot(c, r))
-    return Prediction(c, r, nrm, c / nrm if nrm > 0 else 0.0)
+    if nrm < 1e-3:
+        return Prediction(0.0, 0.0, 0.0, 0.0)
+    return Prediction(c, r, nrm, c / nrm)
