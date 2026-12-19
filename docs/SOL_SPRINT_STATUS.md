@@ -22,6 +22,12 @@ E0 shards using `highs-ipm` made no progress for hours. A direct E0/FPB batch ch
 
 The submitted source was clean commit `1d7e4a4`. The Sol results publisher waits until the full submitted job set is terminal, then pushes the whitelisted numeric outputs to [`random stuff/sol-sprint/sol-4586196/`](../random%20stuff/sol-sprint/). The publisher does not publish while unrelated jobs remain active.
 
+## Closeout verification (2026-12-19)
+
+- The non-slow local suite passed: 27 tests, 1 slow test deselected. Ruff, mypy, and strict claim verification also passed; `verify_claims.py --strict` checked all 149 claims.
+- Re-running `scripts/44_score_selectability.py` against the nine archived Stage 2A shard files reproduced `score-select.json` metrics and predictions exactly. Every saved condition has 100 batches and zero LP errors. This validates scoring and archive completeness, not the underlying LP results.
+- No fresh LP rerun was attempted: this checkout has no Stage 2A embedding cache or raw inputs. The remaining compute is limited to targeted clean-source checks of E1 at $n_b=256$ and the FPB real-vs-G-iso transition, not another full grid.
+
 ## Other completed Sol work
 
 The smoke check (4586428), dependency fetch/preparation (4586430/4586433), embedding cache tasks (4586431), and all six synthetic controls (4586429) completed successfully. The six synthetic controls and their limits are summarized below; they are development experiments, not the registered text test.
@@ -90,5 +96,5 @@ These are small synthetic experiments, not evidence that real text embeddings or
 ## Next actions
 
 1. The Stage 2A score is interpreted in [RESULTS 10](../HYPOTHESES.md#results-10-2026-12-19-stage-2a-selectability-score-amendments-18-and-18a): P-S1–P-S3 missed overall; E0 static-less-than-E1 held 3/3.
-2. Reproduce the FPB real-vs-G-iso excess and E1 batch-256 permutation effect from a clean source tree; the archived scorer manifest is dirty.
+2. Reproduce the FPB real-vs-G-iso excess and E1 batch-256 permutation effect from a clean source tree on Sol; the local checkout lacks the embedding cache, and the archived scorer manifest is dirty.
 3. Then decide whether a Stage 2D gate test is justified. Separately, the local synthetic line can test a shift detector before adaptation and stress paired alignment with missing or incorrect pairs.
