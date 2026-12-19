@@ -1,0 +1,1942 @@
+{
+  "config": {
+    "train": 4096,
+    "eval": 2048,
+    "epochs": 25,
+    "seeds": [
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61
+    ],
+    "cue": 3.0,
+    "training_seed_offset": 17000,
+    "evaluation_seed_offset": 18000
+  },
+  "rows": [
+    {
+      "correlation": 0.75,
+      "seed": 54,
+      "intervention": "intact",
+      "reference_partner_recovery": 0.8388671875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.54150390625,
+          "log_loss": 0.6892179734582501
+        },
+        "broadcast": {
+          "accuracy": 0.53369140625,
+          "log_loss": 0.8966960714041501
+        },
+        "contextual": {
+          "accuracy": 0.724609375,
+          "log_loss": 0.6421932031746943
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.9169921875,
+          "log_loss": 0.4023645520210266
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 54,
+      "intervention": "break_partner_key",
+      "reference_partner_recovery": 0.04736328125,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5478515625,
+          "log_loss": 0.6873310359530358
+        },
+        "broadcast": {
+          "accuracy": 0.5302734375,
+          "log_loss": 0.896432889075859
+        },
+        "contextual": {
+          "accuracy": 0.5322265625,
+          "log_loss": 1.207219649703113
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.5244140625,
+          "log_loss": 0.7936386466026306
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 54,
+      "intervention": "replace_partner",
+      "reference_partner_recovery": 0.04736328125,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.505859375,
+          "log_loss": 0.7085884694102285
+        },
+        "broadcast": {
+          "accuracy": 0.5,
+          "log_loss": 0.9494392539943028
+        },
+        "contextual": {
+          "accuracy": 0.4951171875,
+          "log_loss": 1.343865177490156
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.50244140625,
+          "log_loss": 0.8157206177711487
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 54,
+      "intervention": "move_cue",
+      "reference_partner_recovery": 0.0107421875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.54296875,
+          "log_loss": 0.6893617800095189
+        },
+        "broadcast": {
+          "accuracy": 0.5419921875,
+          "log_loss": 0.899051005048076
+        },
+        "contextual": {
+          "accuracy": 0.533203125,
+          "log_loss": 1.3967488304884392
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.5009765625,
+          "log_loss": 0.8192563056945801
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 54,
+      "intervention": "drop_cue",
+      "reference_partner_recovery": 0.05908203125,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5439453125,
+          "log_loss": 0.6890502006686139
+        },
+        "broadcast": {
+          "accuracy": 0.53564453125,
+          "log_loss": 0.8900098393019504
+        },
+        "contextual": {
+          "accuracy": 0.56591796875,
+          "log_loss": 0.9897816855793229
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.51416015625,
+          "log_loss": 0.7998294830322266
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 55,
+      "intervention": "intact",
+      "reference_partner_recovery": 0.84033203125,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5634765625,
+          "log_loss": 0.6885245304519794
+        },
+        "broadcast": {
+          "accuracy": 0.5400390625,
+          "log_loss": 0.8268562025280424
+        },
+        "contextual": {
+          "accuracy": 0.5517578125,
+          "log_loss": 0.9116440359515319
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.9248046875,
+          "log_loss": 0.3937693238258362
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 55,
+      "intervention": "break_partner_key",
+      "reference_partner_recovery": 0.044921875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5625,
+          "log_loss": 0.6895796362676365
+        },
+        "broadcast": {
+          "accuracy": 0.5361328125,
+          "log_loss": 0.8302878251515531
+        },
+        "contextual": {
+          "accuracy": 0.54345703125,
+          "log_loss": 0.915163305440859
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.5234375,
+          "log_loss": 0.7963862419128418
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 55,
+      "intervention": "replace_partner",
+      "reference_partner_recovery": 0.044921875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.51953125,
+          "log_loss": 0.7104468328135813
+        },
+        "broadcast": {
+          "accuracy": 0.5078125,
+          "log_loss": 0.8816830209316553
+        },
+        "contextual": {
+          "accuracy": 0.5087890625,
+          "log_loss": 0.9829171822544498
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.501953125,
+          "log_loss": 0.8178574442863464
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 55,
+      "intervention": "move_cue",
+      "reference_partner_recovery": 0.017578125,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.55517578125,
+          "log_loss": 0.6890910111976183
+        },
+        "broadcast": {
+          "accuracy": 0.54052734375,
+          "log_loss": 0.8293633358183108
+        },
+        "contextual": {
+          "accuracy": 0.5517578125,
+          "log_loss": 0.9194929333244934
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.51220703125,
+          "log_loss": 0.8061314225196838
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 55,
+      "intervention": "drop_cue",
+      "reference_partner_recovery": 0.06494140625,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.560546875,
+          "log_loss": 0.6892175666009069
+        },
+        "broadcast": {
+          "accuracy": 0.541015625,
+          "log_loss": 0.8263284482197426
+        },
+        "contextual": {
+          "accuracy": 0.546875,
+          "log_loss": 0.9159917792164429
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.54052734375,
+          "log_loss": 0.7790899276733398
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 56,
+      "intervention": "intact",
+      "reference_partner_recovery": 0.84765625,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5400390625,
+          "log_loss": 0.6885863521256466
+        },
+        "broadcast": {
+          "accuracy": 0.521484375,
+          "log_loss": 0.8572161486038632
+        },
+        "contextual": {
+          "accuracy": 0.541015625,
+          "log_loss": 0.9496987043697295
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.92578125,
+          "log_loss": 0.3951241374015808
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 56,
+      "intervention": "break_partner_key",
+      "reference_partner_recovery": 0.04541015625,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5302734375,
+          "log_loss": 0.688959767561468
+        },
+        "broadcast": {
+          "accuracy": 0.53076171875,
+          "log_loss": 0.8480227002328286
+        },
+        "contextual": {
+          "accuracy": 0.52880859375,
+          "log_loss": 0.9789078014139813
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.52978515625,
+          "log_loss": 0.7891008853912354
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 56,
+      "intervention": "replace_partner",
+      "reference_partner_recovery": 0.04541015625,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.49169921875,
+          "log_loss": 0.7058441078575526
+        },
+        "broadcast": {
+          "accuracy": 0.4912109375,
+          "log_loss": 0.902197466910563
+        },
+        "contextual": {
+          "accuracy": 0.49169921875,
+          "log_loss": 1.050461186638101
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.50439453125,
+          "log_loss": 0.8132244348526001
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 56,
+      "intervention": "move_cue",
+      "reference_partner_recovery": 0.01220703125,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.54345703125,
+          "log_loss": 0.6885251358296507
+        },
+        "broadcast": {
+          "accuracy": 0.5185546875,
+          "log_loss": 0.8555477269244379
+        },
+        "contextual": {
+          "accuracy": 0.52880859375,
+          "log_loss": 0.9654587806218556
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.48681640625,
+          "log_loss": 0.836705207824707
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 56,
+      "intervention": "drop_cue",
+      "reference_partner_recovery": 0.06103515625,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.54296875,
+          "log_loss": 0.6885994416381231
+        },
+        "broadcast": {
+          "accuracy": 0.5263671875,
+          "log_loss": 0.8521733315190618
+        },
+        "contextual": {
+          "accuracy": 0.53466796875,
+          "log_loss": 0.9342658762078683
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.52587890625,
+          "log_loss": 0.7964555025100708
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 57,
+      "intervention": "intact",
+      "reference_partner_recovery": 0.82421875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.55615234375,
+          "log_loss": 0.6841393149220879
+        },
+        "broadcast": {
+          "accuracy": 0.5517578125,
+          "log_loss": 0.8453088738611607
+        },
+        "contextual": {
+          "accuracy": 0.55859375,
+          "log_loss": 0.9470290663364278
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.91162109375,
+          "log_loss": 0.41190218925476074
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 57,
+      "intervention": "break_partner_key",
+      "reference_partner_recovery": 0.04638671875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.55712890625,
+          "log_loss": 0.6829785695596251
+        },
+        "broadcast": {
+          "accuracy": 0.54736328125,
+          "log_loss": 0.8511202357450746
+        },
+        "contextual": {
+          "accuracy": 0.5419921875,
+          "log_loss": 0.9993053997483388
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.5263671875,
+          "log_loss": 0.7948280572891235
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 57,
+      "intervention": "replace_partner",
+      "reference_partner_recovery": 0.04638671875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5009765625,
+          "log_loss": 0.7052596408201868
+        },
+        "broadcast": {
+          "accuracy": 0.515625,
+          "log_loss": 0.9092256948277839
+        },
+        "contextual": {
+          "accuracy": 0.49951171875,
+          "log_loss": 1.0849703224515295
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.50634765625,
+          "log_loss": 0.8146381378173828
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 57,
+      "intervention": "move_cue",
+      "reference_partner_recovery": 0.00927734375,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.56298828125,
+          "log_loss": 0.6841029145742443
+        },
+        "broadcast": {
+          "accuracy": 0.5537109375,
+          "log_loss": 0.8470744194638773
+        },
+        "contextual": {
+          "accuracy": 0.52880859375,
+          "log_loss": 1.0156571316146854
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.4912109375,
+          "log_loss": 0.8292523622512817
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 57,
+      "intervention": "drop_cue",
+      "reference_partner_recovery": 0.0537109375,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5576171875,
+          "log_loss": 0.6842698623835877
+        },
+        "broadcast": {
+          "accuracy": 0.55810546875,
+          "log_loss": 0.8437609235934209
+        },
+        "contextual": {
+          "accuracy": 0.537109375,
+          "log_loss": 0.9503044735812012
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.52197265625,
+          "log_loss": 0.7964086532592773
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 58,
+      "intervention": "intact",
+      "reference_partner_recovery": 0.84326171875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.580078125,
+          "log_loss": 0.6791511287072457
+        },
+        "broadcast": {
+          "accuracy": 0.5595703125,
+          "log_loss": 0.8415197012619969
+        },
+        "contextual": {
+          "accuracy": 0.61279296875,
+          "log_loss": 0.8797780099496328
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.9306640625,
+          "log_loss": 0.38698095083236694
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 58,
+      "intervention": "break_partner_key",
+      "reference_partner_recovery": 0.04638671875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5771484375,
+          "log_loss": 0.6797307209697422
+        },
+        "broadcast": {
+          "accuracy": 0.54833984375,
+          "log_loss": 0.8477813293017025
+        },
+        "contextual": {
+          "accuracy": 0.546875,
+          "log_loss": 1.042334923704488
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.52734375,
+          "log_loss": 0.7928918600082397
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 58,
+      "intervention": "replace_partner",
+      "reference_partner_recovery": 0.04638671875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5302734375,
+          "log_loss": 0.698135683250925
+        },
+        "broadcast": {
+          "accuracy": 0.5126953125,
+          "log_loss": 0.9029514397704975
+        },
+        "contextual": {
+          "accuracy": 0.5107421875,
+          "log_loss": 1.1297471353822073
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.5029296875,
+          "log_loss": 0.8168834447860718
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 58,
+      "intervention": "move_cue",
+      "reference_partner_recovery": 0.01171875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.57421875,
+          "log_loss": 0.6791162525113704
+        },
+        "broadcast": {
+          "accuracy": 0.560546875,
+          "log_loss": 0.8398822734204887
+        },
+        "contextual": {
+          "accuracy": 0.55224609375,
+          "log_loss": 1.0946679711128904
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.50341796875,
+          "log_loss": 0.8141451478004456
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 58,
+      "intervention": "drop_cue",
+      "reference_partner_recovery": 0.0634765625,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.57666015625,
+          "log_loss": 0.6791922576522551
+        },
+        "broadcast": {
+          "accuracy": 0.5673828125,
+          "log_loss": 0.8398687308173585
+        },
+        "contextual": {
+          "accuracy": 0.552734375,
+          "log_loss": 1.00615697822781
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.5341796875,
+          "log_loss": 0.7888863682746887
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 59,
+      "intervention": "intact",
+      "reference_partner_recovery": 0.85205078125,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.53515625,
+          "log_loss": 0.6887688295736937
+        },
+        "broadcast": {
+          "accuracy": 0.5341796875,
+          "log_loss": 0.8926032727280999
+        },
+        "contextual": {
+          "accuracy": 0.55078125,
+          "log_loss": 0.9625500833815342
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.93115234375,
+          "log_loss": 0.3897410035133362
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 59,
+      "intervention": "break_partner_key",
+      "reference_partner_recovery": 0.03759765625,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.53466796875,
+          "log_loss": 0.688513344750887
+        },
+        "broadcast": {
+          "accuracy": 0.5244140625,
+          "log_loss": 0.8782667312961131
+        },
+        "contextual": {
+          "accuracy": 0.548828125,
+          "log_loss": 0.9774300101982704
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.515625,
+          "log_loss": 0.8068342208862305
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 59,
+      "intervention": "replace_partner",
+      "reference_partner_recovery": 0.03759765625,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.49658203125,
+          "log_loss": 0.7045746412525913
+        },
+        "broadcast": {
+          "accuracy": 0.49169921875,
+          "log_loss": 0.935906796665536
+        },
+        "contextual": {
+          "accuracy": 0.51171875,
+          "log_loss": 1.0641424311017262
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.4921875,
+          "log_loss": 0.8314361572265625
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 59,
+      "intervention": "move_cue",
+      "reference_partner_recovery": 0.01416015625,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.53662109375,
+          "log_loss": 0.6887638394444813
+        },
+        "broadcast": {
+          "accuracy": 0.52880859375,
+          "log_loss": 0.8927280171950901
+        },
+        "contextual": {
+          "accuracy": 0.52783203125,
+          "log_loss": 1.0044361237215518
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.51220703125,
+          "log_loss": 0.8071498274803162
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 59,
+      "intervention": "drop_cue",
+      "reference_partner_recovery": 0.07080078125,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.53515625,
+          "log_loss": 0.6887184778920299
+        },
+        "broadcast": {
+          "accuracy": 0.53173828125,
+          "log_loss": 0.8888477487591271
+        },
+        "contextual": {
+          "accuracy": 0.53662109375,
+          "log_loss": 0.9688902734666639
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.53076171875,
+          "log_loss": 0.7938916683197021
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 60,
+      "intervention": "intact",
+      "reference_partner_recovery": 0.84375,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.53076171875,
+          "log_loss": 0.7009350951412325
+        },
+        "broadcast": {
+          "accuracy": 0.5146484375,
+          "log_loss": 0.8799054123400437
+        },
+        "contextual": {
+          "accuracy": 0.51171875,
+          "log_loss": 0.927938480654668
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.9296875,
+          "log_loss": 0.39395785331726074
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 60,
+      "intervention": "break_partner_key",
+      "reference_partner_recovery": 0.04345703125,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5234375,
+          "log_loss": 0.7006642863150416
+        },
+        "broadcast": {
+          "accuracy": 0.529296875,
+          "log_loss": 0.8606908817269091
+        },
+        "contextual": {
+          "accuracy": 0.51953125,
+          "log_loss": 0.9333571506214011
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.52490234375,
+          "log_loss": 0.8005591034889221
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 60,
+      "intervention": "replace_partner",
+      "reference_partner_recovery": 0.04345703125,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.48583984375,
+          "log_loss": 0.7222793525136764
+        },
+        "broadcast": {
+          "accuracy": 0.49658203125,
+          "log_loss": 0.9118549352147426
+        },
+        "contextual": {
+          "accuracy": 0.482421875,
+          "log_loss": 0.997564829713365
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.50048828125,
+          "log_loss": 0.8242644667625427
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 60,
+      "intervention": "move_cue",
+      "reference_partner_recovery": 0.0107421875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.529296875,
+          "log_loss": 0.7016732288519356
+        },
+        "broadcast": {
+          "accuracy": 0.52197265625,
+          "log_loss": 0.8778090589683782
+        },
+        "contextual": {
+          "accuracy": 0.5224609375,
+          "log_loss": 0.9328700387941657
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.49072265625,
+          "log_loss": 0.8275720477104187
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 60,
+      "intervention": "drop_cue",
+      "reference_partner_recovery": 0.0673828125,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5244140625,
+          "log_loss": 0.7022940225730188
+        },
+        "broadcast": {
+          "accuracy": 0.52099609375,
+          "log_loss": 0.8726363416633538
+        },
+        "contextual": {
+          "accuracy": 0.517578125,
+          "log_loss": 0.9258156542185183
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.52880859375,
+          "log_loss": 0.7933456301689148
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 61,
+      "intervention": "intact",
+      "reference_partner_recovery": 0.8359375,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5478515625,
+          "log_loss": 0.6857341316176371
+        },
+        "broadcast": {
+          "accuracy": 0.53076171875,
+          "log_loss": 0.8623504035389562
+        },
+        "contextual": {
+          "accuracy": 0.703125,
+          "log_loss": 0.712532462957572
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.9169921875,
+          "log_loss": 0.40286046266555786
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 61,
+      "intervention": "break_partner_key",
+      "reference_partner_recovery": 0.04443359375,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5634765625,
+          "log_loss": 0.6824920936723609
+        },
+        "broadcast": {
+          "accuracy": 0.53173828125,
+          "log_loss": 0.8699963926041631
+        },
+        "contextual": {
+          "accuracy": 0.5517578125,
+          "log_loss": 1.1085941164841624
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.51025390625,
+          "log_loss": 0.8044387102127075
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 61,
+      "intervention": "replace_partner",
+      "reference_partner_recovery": 0.04443359375,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.509765625,
+          "log_loss": 0.7018003733532885
+        },
+        "broadcast": {
+          "accuracy": 0.5029296875,
+          "log_loss": 0.9191455345349242
+        },
+        "contextual": {
+          "accuracy": 0.5126953125,
+          "log_loss": 1.2448751244471294
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.48681640625,
+          "log_loss": 0.8291364312171936
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 61,
+      "intervention": "move_cue",
+      "reference_partner_recovery": 0.01171875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.54736328125,
+          "log_loss": 0.6861664944121546
+        },
+        "broadcast": {
+          "accuracy": 0.53466796875,
+          "log_loss": 0.8649723943048944
+        },
+        "contextual": {
+          "accuracy": 0.5341796875,
+          "log_loss": 1.2699812805076802
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.49951171875,
+          "log_loss": 0.8172950744628906
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 61,
+      "intervention": "drop_cue",
+      "reference_partner_recovery": 0.06591796875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.54443359375,
+          "log_loss": 0.6836451669571038
+        },
+        "broadcast": {
+          "accuracy": 0.53564453125,
+          "log_loss": 0.8576403596854284
+        },
+        "contextual": {
+          "accuracy": 0.55908203125,
+          "log_loss": 0.9499215065656803
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.53515625,
+          "log_loss": 0.7819339632987976
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 54,
+      "intervention": "intact",
+      "reference_partner_recovery": 0.84326171875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.54541015625,
+          "log_loss": 0.6900867034394218
+        },
+        "broadcast": {
+          "accuracy": 0.53271484375,
+          "log_loss": 0.8967602073148538
+        },
+        "contextual": {
+          "accuracy": 0.935546875,
+          "log_loss": 0.24929675337094906
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.9169921875,
+          "log_loss": 0.40070807933807373
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 54,
+      "intervention": "break_partner_key",
+      "reference_partner_recovery": 0.0517578125,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.54931640625,
+          "log_loss": 0.688004984656664
+        },
+        "broadcast": {
+          "accuracy": 0.5185546875,
+          "log_loss": 0.8964168526864182
+        },
+        "contextual": {
+          "accuracy": 0.5419921875,
+          "log_loss": 3.904027783642711
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.5166015625,
+          "log_loss": 0.7988418340682983
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 54,
+      "intervention": "replace_partner",
+      "reference_partner_recovery": 0.0517578125,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.50830078125,
+          "log_loss": 0.7092453506086509
+        },
+        "broadcast": {
+          "accuracy": 0.49365234375,
+          "log_loss": 0.9503399461477728
+        },
+        "contextual": {
+          "accuracy": 0.501953125,
+          "log_loss": 4.460086499615694
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.4912109375,
+          "log_loss": 0.8243454694747925
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 54,
+      "intervention": "move_cue",
+      "reference_partner_recovery": 0.0087890625,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.54345703125,
+          "log_loss": 0.6903294709157392
+        },
+        "broadcast": {
+          "accuracy": 0.52978515625,
+          "log_loss": 0.8999855944298123
+        },
+        "contextual": {
+          "accuracy": 0.51220703125,
+          "log_loss": 6.320217250976998
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.501953125,
+          "log_loss": 0.8182305693626404
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 54,
+      "intervention": "drop_cue",
+      "reference_partner_recovery": 0.05078125,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.541015625,
+          "log_loss": 0.6901165646561027
+        },
+        "broadcast": {
+          "accuracy": 0.52587890625,
+          "log_loss": 0.8901707537256001
+        },
+        "contextual": {
+          "accuracy": 0.57763671875,
+          "log_loss": 2.691884177273143
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.51220703125,
+          "log_loss": 0.8024303317070007
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 55,
+      "intervention": "intact",
+      "reference_partner_recovery": 0.83642578125,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.55859375,
+          "log_loss": 0.6903711564577271
+        },
+        "broadcast": {
+          "accuracy": 0.54248046875,
+          "log_loss": 0.8221478968445204
+        },
+        "contextual": {
+          "accuracy": 0.916015625,
+          "log_loss": 0.26689703952835625
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.9189453125,
+          "log_loss": 0.3998020887374878
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 55,
+      "intervention": "break_partner_key",
+      "reference_partner_recovery": 0.04638671875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5546875,
+          "log_loss": 0.6910297384832922
+        },
+        "broadcast": {
+          "accuracy": 0.53369140625,
+          "log_loss": 0.830962078951954
+        },
+        "contextual": {
+          "accuracy": 0.54638671875,
+          "log_loss": 2.303225949065271
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.51611328125,
+          "log_loss": 0.8027501106262207
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 55,
+      "intervention": "replace_partner",
+      "reference_partner_recovery": 0.04638671875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5126953125,
+          "log_loss": 0.7116717264551673
+        },
+        "broadcast": {
+          "accuracy": 0.5009765625,
+          "log_loss": 0.8851418034069282
+        },
+        "contextual": {
+          "accuracy": 0.50830078125,
+          "log_loss": 2.5764048507084896
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.494140625,
+          "log_loss": 0.8239403367042542
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 55,
+      "intervention": "move_cue",
+      "reference_partner_recovery": 0.01318359375,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.55517578125,
+          "log_loss": 0.6909752641685672
+        },
+        "broadcast": {
+          "accuracy": 0.5458984375,
+          "log_loss": 0.8234176540946329
+        },
+        "contextual": {
+          "accuracy": 0.52294921875,
+          "log_loss": 3.3752183853091973
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.513671875,
+          "log_loss": 0.8049062490463257
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 55,
+      "intervention": "drop_cue",
+      "reference_partner_recovery": 0.05322265625,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.55419921875,
+          "log_loss": 0.6910320042599518
+        },
+        "broadcast": {
+          "accuracy": 0.54296875,
+          "log_loss": 0.8220251459806404
+        },
+        "contextual": {
+          "accuracy": 0.57568359375,
+          "log_loss": 1.6325822194663218
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.53759765625,
+          "log_loss": 0.7834454774856567
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 56,
+      "intervention": "intact",
+      "reference_partner_recovery": 0.84619140625,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.548828125,
+          "log_loss": 0.6866408600592846
+        },
+        "broadcast": {
+          "accuracy": 0.53173828125,
+          "log_loss": 0.8550793695420852
+        },
+        "contextual": {
+          "accuracy": 0.7587890625,
+          "log_loss": 0.5549043360476822
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.919921875,
+          "log_loss": 0.4014570415019989
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 56,
+      "intervention": "break_partner_key",
+      "reference_partner_recovery": 0.0400390625,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.53857421875,
+          "log_loss": 0.6868786247226903
+        },
+        "broadcast": {
+          "accuracy": 0.52783203125,
+          "log_loss": 0.8522047406075073
+        },
+        "contextual": {
+          "accuracy": 0.54931640625,
+          "log_loss": 1.1294176985272615
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.52197265625,
+          "log_loss": 0.7991530895233154
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 56,
+      "intervention": "replace_partner",
+      "reference_partner_recovery": 0.0400390625,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.50146484375,
+          "log_loss": 0.7037593277801546
+        },
+        "broadcast": {
+          "accuracy": 0.49462890625,
+          "log_loss": 0.9055982399274941
+        },
+        "contextual": {
+          "accuracy": 0.49658203125,
+          "log_loss": 1.2653530258070051
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.5009765625,
+          "log_loss": 0.8192135095596313
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 56,
+      "intervention": "move_cue",
+      "reference_partner_recovery": 0.009765625,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.546875,
+          "log_loss": 0.6871159596892699
+        },
+        "broadcast": {
+          "accuracy": 0.53173828125,
+          "log_loss": 0.8562377701496265
+        },
+        "contextual": {
+          "accuracy": 0.53955078125,
+          "log_loss": 1.2505396161521392
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.482421875,
+          "log_loss": 0.8413928747177124
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 56,
+      "intervention": "drop_cue",
+      "reference_partner_recovery": 0.052734375,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.53857421875,
+          "log_loss": 0.6870141161689666
+        },
+        "broadcast": {
+          "accuracy": 0.53125,
+          "log_loss": 0.8506091542410404
+        },
+        "contextual": {
+          "accuracy": 0.5732421875,
+          "log_loss": 0.9640619285462397
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.51513671875,
+          "log_loss": 0.8067758083343506
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 57,
+      "intervention": "intact",
+      "reference_partner_recovery": 0.83056640625,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.55029296875,
+          "log_loss": 0.6843408411073327
+        },
+        "broadcast": {
+          "accuracy": 0.5634765625,
+          "log_loss": 0.8474111952552598
+        },
+        "contextual": {
+          "accuracy": 0.93310546875,
+          "log_loss": 0.32074586557575724
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.9130859375,
+          "log_loss": 0.41025489568710327
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 57,
+      "intervention": "break_partner_key",
+      "reference_partner_recovery": 0.04296875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.556640625,
+          "log_loss": 0.6834656828937866
+        },
+        "broadcast": {
+          "accuracy": 0.54931640625,
+          "log_loss": 0.8599262762081649
+        },
+        "contextual": {
+          "accuracy": 0.5322265625,
+          "log_loss": 3.751695459634819
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.52099609375,
+          "log_loss": 0.803892970085144
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 57,
+      "intervention": "replace_partner",
+      "reference_partner_recovery": 0.04296875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.50048828125,
+          "log_loss": 0.7058970291149016
+        },
+        "broadcast": {
+          "accuracy": 0.52294921875,
+          "log_loss": 0.9182345484113644
+        },
+        "contextual": {
+          "accuracy": 0.49755859375,
+          "log_loss": 4.222680166578254
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.498046875,
+          "log_loss": 0.8256862759590149
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 57,
+      "intervention": "move_cue",
+      "reference_partner_recovery": 0.00732421875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.552734375,
+          "log_loss": 0.6845224865545521
+        },
+        "broadcast": {
+          "accuracy": 0.5673828125,
+          "log_loss": 0.848092363652029
+        },
+        "contextual": {
+          "accuracy": 0.50048828125,
+          "log_loss": 6.069721037438706
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.48828125,
+          "log_loss": 0.8325507640838623
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 57,
+      "intervention": "drop_cue",
+      "reference_partner_recovery": 0.04736328125,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.54931640625,
+          "log_loss": 0.6846627478147795
+        },
+        "broadcast": {
+          "accuracy": 0.5673828125,
+          "log_loss": 0.8444913751367614
+        },
+        "contextual": {
+          "accuracy": 0.5498046875,
+          "log_loss": 2.7543295318534002
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.5185546875,
+          "log_loss": 0.8006336688995361
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 58,
+      "intervention": "intact",
+      "reference_partner_recovery": 0.85888671875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.57275390625,
+          "log_loss": 0.6780877573619716
+        },
+        "broadcast": {
+          "accuracy": 0.55419921875,
+          "log_loss": 0.8378341710104962
+        },
+        "contextual": {
+          "accuracy": 0.93701171875,
+          "log_loss": 0.24315473328910853
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.93408203125,
+          "log_loss": 0.3842543065547943
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 58,
+      "intervention": "break_partner_key",
+      "reference_partner_recovery": 0.0380859375,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5693359375,
+          "log_loss": 0.6789575519710735
+        },
+        "broadcast": {
+          "accuracy": 0.53759765625,
+          "log_loss": 0.8501722155504723
+        },
+        "contextual": {
+          "accuracy": 0.54052734375,
+          "log_loss": 3.2311475684358593
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.51708984375,
+          "log_loss": 0.8046751022338867
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 58,
+      "intervention": "replace_partner",
+      "reference_partner_recovery": 0.0380859375,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.521484375,
+          "log_loss": 0.6972003253085777
+        },
+        "broadcast": {
+          "accuracy": 0.50830078125,
+          "log_loss": 0.905128627538474
+        },
+        "contextual": {
+          "accuracy": 0.4970703125,
+          "log_loss": 3.6283717358219096
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.4951171875,
+          "log_loss": 0.8263179063796997
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 58,
+      "intervention": "move_cue",
+      "reference_partner_recovery": 0.01220703125,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5771484375,
+          "log_loss": 0.6779835434418415
+        },
+        "broadcast": {
+          "accuracy": 0.55517578125,
+          "log_loss": 0.8337101735389871
+        },
+        "contextual": {
+          "accuracy": 0.5009765625,
+          "log_loss": 5.498562783374293
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.50439453125,
+          "log_loss": 0.8129647374153137
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 58,
+      "intervention": "drop_cue",
+      "reference_partner_recovery": 0.05224609375,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.576171875,
+          "log_loss": 0.6780999976079464
+        },
+        "broadcast": {
+          "accuracy": 0.55810546875,
+          "log_loss": 0.8348707284779129
+        },
+        "contextual": {
+          "accuracy": 0.56103515625,
+          "log_loss": 2.292774143064944
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.5283203125,
+          "log_loss": 0.7952654361724854
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 59,
+      "intervention": "intact",
+      "reference_partner_recovery": 0.8525390625,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.53369140625,
+          "log_loss": 0.6891268422911174
+        },
+        "broadcast": {
+          "accuracy": 0.5185546875,
+          "log_loss": 0.9163084586052355
+        },
+        "contextual": {
+          "accuracy": 0.94287109375,
+          "log_loss": 0.24021647085116304
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.9306640625,
+          "log_loss": 0.38905659317970276
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 59,
+      "intervention": "break_partner_key",
+      "reference_partner_recovery": 0.03759765625,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5361328125,
+          "log_loss": 0.6885267380380723
+        },
+        "broadcast": {
+          "accuracy": 0.5185546875,
+          "log_loss": 0.8982816024330988
+        },
+        "contextual": {
+          "accuracy": 0.52587890625,
+          "log_loss": 3.0581123806104693
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.52294921875,
+          "log_loss": 0.8023362159729004
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 59,
+      "intervention": "replace_partner",
+      "reference_partner_recovery": 0.03759765625,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.49853515625,
+          "log_loss": 0.7047576831930678
+        },
+        "broadcast": {
+          "accuracy": 0.4775390625,
+          "log_loss": 0.9621695573931432
+        },
+        "contextual": {
+          "accuracy": 0.48095703125,
+          "log_loss": 3.452522712292155
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.50146484375,
+          "log_loss": 0.8243036270141602
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 59,
+      "intervention": "move_cue",
+      "reference_partner_recovery": 0.0087890625,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.53515625,
+          "log_loss": 0.6891277040238986
+        },
+        "broadcast": {
+          "accuracy": 0.51953125,
+          "log_loss": 0.9187677932828187
+        },
+        "contextual": {
+          "accuracy": 0.5126953125,
+          "log_loss": 5.129362562022811
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.513671875,
+          "log_loss": 0.8054372072219849
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 59,
+      "intervention": "drop_cue",
+      "reference_partner_recovery": 0.05615234375,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.53466796875,
+          "log_loss": 0.6890763528310545
+        },
+        "broadcast": {
+          "accuracy": 0.5185546875,
+          "log_loss": 0.9123792026755678
+        },
+        "contextual": {
+          "accuracy": 0.55078125,
+          "log_loss": 2.162405901056991
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.52490234375,
+          "log_loss": 0.7992343902587891
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 60,
+      "intervention": "intact",
+      "reference_partner_recovery": 0.83349609375,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5244140625,
+          "log_loss": 0.6997386569088951
+        },
+        "broadcast": {
+          "accuracy": 0.53125,
+          "log_loss": 0.8822843391069892
+        },
+        "contextual": {
+          "accuracy": 0.54541015625,
+          "log_loss": 0.8942235587252071
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.92236328125,
+          "log_loss": 0.4021449387073517
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 60,
+      "intervention": "break_partner_key",
+      "reference_partner_recovery": 0.04248046875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.525390625,
+          "log_loss": 0.6986057221072159
+        },
+        "broadcast": {
+          "accuracy": 0.525390625,
+          "log_loss": 0.8643686716254522
+        },
+        "contextual": {
+          "accuracy": 0.54638671875,
+          "log_loss": 0.9177328533002972
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.51708984375,
+          "log_loss": 0.8125207424163818
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 60,
+      "intervention": "replace_partner",
+      "reference_partner_recovery": 0.04248046875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.48486328125,
+          "log_loss": 0.7204054108163072
+        },
+        "broadcast": {
+          "accuracy": 0.49267578125,
+          "log_loss": 0.9171179325307599
+        },
+        "contextual": {
+          "accuracy": 0.51318359375,
+          "log_loss": 0.9842640767724
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.4921875,
+          "log_loss": 0.835608959197998
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 60,
+      "intervention": "move_cue",
+      "reference_partner_recovery": 0.00927734375,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5244140625,
+          "log_loss": 0.700462945977121
+        },
+        "broadcast": {
+          "accuracy": 0.5322265625,
+          "log_loss": 0.8814113285356726
+        },
+        "contextual": {
+          "accuracy": 0.52001953125,
+          "log_loss": 0.9386579730972407
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.48974609375,
+          "log_loss": 0.8283378481864929
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 60,
+      "intervention": "drop_cue",
+      "reference_partner_recovery": 0.05712890625,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.52001953125,
+          "log_loss": 0.7010847420908375
+        },
+        "broadcast": {
+          "accuracy": 0.5302734375,
+          "log_loss": 0.8777847506148946
+        },
+        "contextual": {
+          "accuracy": 0.53125,
+          "log_loss": 0.9071736403680163
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.53076171875,
+          "log_loss": 0.791636049747467
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 61,
+      "intervention": "intact",
+      "reference_partner_recovery": 0.8408203125,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.541015625,
+          "log_loss": 0.6846620409129658
+        },
+        "broadcast": {
+          "accuracy": 0.541015625,
+          "log_loss": 0.8571258054345672
+        },
+        "contextual": {
+          "accuracy": 0.9326171875,
+          "log_loss": 0.299716513459901
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.92333984375,
+          "log_loss": 0.3970109224319458
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 61,
+      "intervention": "break_partner_key",
+      "reference_partner_recovery": 0.044921875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5556640625,
+          "log_loss": 0.6814258047350391
+        },
+        "broadcast": {
+          "accuracy": 0.53662109375,
+          "log_loss": 0.8694606424582255
+        },
+        "contextual": {
+          "accuracy": 0.55224609375,
+          "log_loss": 3.6176682156034867
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.51025390625,
+          "log_loss": 0.8050352931022644
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 61,
+      "intervention": "replace_partner",
+      "reference_partner_recovery": 0.044921875,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5,
+          "log_loss": 0.7012993656631997
+        },
+        "broadcast": {
+          "accuracy": 0.50634765625,
+          "log_loss": 0.9188301896049672
+        },
+        "contextual": {
+          "accuracy": 0.50732421875,
+          "log_loss": 4.141361699389824
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.48779296875,
+          "log_loss": 0.8276340961456299
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 61,
+      "intervention": "move_cue",
+      "reference_partner_recovery": 0.0087890625,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.54541015625,
+          "log_loss": 0.6852864227738517
+        },
+        "broadcast": {
+          "accuracy": 0.5390625,
+          "log_loss": 0.861098070361308
+        },
+        "contextual": {
+          "accuracy": 0.51904296875,
+          "log_loss": 5.838045653959911
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.49755859375,
+          "log_loss": 0.8189131617546082
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 61,
+      "intervention": "drop_cue",
+      "reference_partner_recovery": 0.048828125,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.54443359375,
+          "log_loss": 0.6833309207015821
+        },
+        "broadcast": {
+          "accuracy": 0.54736328125,
+          "log_loss": 0.8558099748261359
+        },
+        "contextual": {
+          "accuracy": 0.5712890625,
+          "log_loss": 2.4707029729157814
+        },
+        "cue_cosine_reference": {
+          "accuracy": 0.53125,
+          "log_loss": 0.7851489782333374
+        }
+      }
+    }
+  ]
+}

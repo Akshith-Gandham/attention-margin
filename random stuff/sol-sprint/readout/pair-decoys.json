@@ -1,0 +1,4825 @@
+{
+  "config": {
+    "train": 4096,
+    "cal_per_strength": 1024,
+    "eval_per_setting": 2048,
+    "epochs": 25,
+    "seeds": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+    ],
+    "decoy_correlation": 0.9409,
+    "training_seed_offset": 5000,
+    "calibration_seed_offset": 7000,
+    "evaluation_seed_offset": 9000,
+    "decoy_seed_offset": 11000
+  },
+  "rows": [
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.35,
+      "seed": 30,
+      "gap_gate": [
+        5.782936204923317e-05,
+        0.5
+      ],
+      "mutual_gate": [
+        0.5,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.0595703125,
+          "mutual_agreement": 0.64697265625,
+          "gap_gate_pair_weight": 0.5805894268487464,
+          "mutual_gate_pair_weight": 0.6617431640625
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.62939453125,
+            "log_loss": 0.8030447346795901
+          },
+          "learned_pair": {
+            "accuracy": 0.57763671875,
+            "log_loss": 0.7638383677045028
+          },
+          "gap_gate": {
+            "accuracy": 0.6103515625,
+            "log_loss": 0.7588368127293564
+          },
+          "mutual_gate": {
+            "accuracy": 0.62353515625,
+            "log_loss": 0.7123912072382173
+          },
+          "constant_mix": {
+            "accuracy": 0.6181640625,
+            "log_loss": 0.7153270039396913
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.02099609375,
+          "mutual_agreement": 0.9228515625,
+          "gap_gate_pair_weight": 0.8304844832871296,
+          "mutual_gate_pair_weight": 0.730712890625,
+          "decoy_pair_selected": 0.7451171875
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.60693359375,
+            "log_loss": 0.8742384032028684
+          },
+          "learned_pair": {
+            "accuracy": 0.52783203125,
+            "log_loss": 1.0172289257066558
+          },
+          "gap_gate": {
+            "accuracy": 0.5400390625,
+            "log_loss": 0.998557295507078
+          },
+          "mutual_gate": {
+            "accuracy": 0.56298828125,
+            "log_loss": 0.9161740049930946
+          },
+          "constant_mix": {
+            "accuracy": 0.560546875,
+            "log_loss": 0.91804734230519
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.5,
+      "seed": 30,
+      "gap_gate": [
+        5.782936204923317e-05,
+        0.5
+      ],
+      "mutual_gate": [
+        0.5,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.16162109375,
+          "mutual_agreement": 0.6728515625,
+          "gap_gate_pair_weight": 0.5961836133278666,
+          "mutual_gate_pair_weight": 0.668212890625
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.65576171875,
+            "log_loss": 0.740359488061334
+          },
+          "learned_pair": {
+            "accuracy": 0.6181640625,
+            "log_loss": 0.7028547614909095
+          },
+          "gap_gate": {
+            "accuracy": 0.64892578125,
+            "log_loss": 0.6887820153334911
+          },
+          "mutual_gate": {
+            "accuracy": 0.66259765625,
+            "log_loss": 0.6529941076426022
+          },
+          "constant_mix": {
+            "accuracy": 0.65283203125,
+            "log_loss": 0.6541608310364437
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.06103515625,
+          "mutual_agreement": 0.923828125,
+          "gap_gate_pair_weight": 0.8254151074244831,
+          "mutual_gate_pair_weight": 0.73095703125,
+          "decoy_pair_selected": 0.7255859375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.63818359375,
+            "log_loss": 0.8074100675500586
+          },
+          "learned_pair": {
+            "accuracy": 0.5439453125,
+            "log_loss": 0.9884053276485584
+          },
+          "gap_gate": {
+            "accuracy": 0.560546875,
+            "log_loss": 0.9564880408613163
+          },
+          "mutual_gate": {
+            "accuracy": 0.58447265625,
+            "log_loss": 0.876097595356482
+          },
+          "constant_mix": {
+            "accuracy": 0.5810546875,
+            "log_loss": 0.877522555299656
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.75,
+      "seed": 30,
+      "gap_gate": [
+        5.782936204923317e-05,
+        0.5
+      ],
+      "mutual_gate": [
+        0.5,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.4658203125,
+          "mutual_agreement": 0.787109375,
+          "gap_gate_pair_weight": 0.6940623667744532,
+          "mutual_gate_pair_weight": 0.69677734375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.72509765625,
+            "log_loss": 0.6032639599250428
+          },
+          "learned_pair": {
+            "accuracy": 0.7490234375,
+            "log_loss": 0.4914439833612556
+          },
+          "gap_gate": {
+            "accuracy": 0.7666015625,
+            "log_loss": 0.48159438665422744
+          },
+          "mutual_gate": {
+            "accuracy": 0.77587890625,
+            "log_loss": 0.46009354319830364
+          },
+          "constant_mix": {
+            "accuracy": 0.775390625,
+            "log_loss": 0.4618972537535965
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.234375,
+          "mutual_agreement": 0.9453125,
+          "gap_gate_pair_weight": 0.8236778584464659,
+          "mutual_gate_pair_weight": 0.736328125,
+          "decoy_pair_selected": 0.626953125
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.6982421875,
+            "log_loss": 0.661610389677548
+          },
+          "learned_pair": {
+            "accuracy": 0.61962890625,
+            "log_loss": 0.8448418637858948
+          },
+          "gap_gate": {
+            "accuracy": 0.6396484375,
+            "log_loss": 0.8056742430050756
+          },
+          "mutual_gate": {
+            "accuracy": 0.6650390625,
+            "log_loss": 0.7329180641785187
+          },
+          "constant_mix": {
+            "accuracy": 0.6630859375,
+            "log_loss": 0.7342837896841032
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.9409,
+      "seed": 30,
+      "gap_gate": [
+        5.782936204923317e-05,
+        0.5
+      ],
+      "mutual_gate": [
+        0.5,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.71826171875,
+          "mutual_agreement": 0.90576171875,
+          "gap_gate_pair_weight": 0.8004506956331383,
+          "mutual_gate_pair_weight": 0.7264404296875
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.76416015625,
+            "log_loss": 0.5168781908960844
+          },
+          "learned_pair": {
+            "accuracy": 0.8603515625,
+            "log_loss": 0.3014501928901094
+          },
+          "gap_gate": {
+            "accuracy": 0.873046875,
+            "log_loss": 0.2945594837394194
+          },
+          "mutual_gate": {
+            "accuracy": 0.8818359375,
+            "log_loss": 0.2911733524768172
+          },
+          "constant_mix": {
+            "accuracy": 0.8779296875,
+            "log_loss": 0.29483673768526475
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.41796875,
+          "mutual_agreement": 0.97119140625,
+          "gap_gate_pair_weight": 0.8529721863796951,
+          "mutual_gate_pair_weight": 0.7427978515625,
+          "decoy_pair_selected": 0.50244140625
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.73681640625,
+            "log_loss": 0.570835900114187
+          },
+          "learned_pair": {
+            "accuracy": 0.70751953125,
+            "log_loss": 0.6691459099965826
+          },
+          "gap_gate": {
+            "accuracy": 0.72314453125,
+            "log_loss": 0.6331940270189755
+          },
+          "mutual_gate": {
+            "accuracy": 0.75341796875,
+            "log_loss": 0.5725232841788044
+          },
+          "constant_mix": {
+            "accuracy": 0.75244140625,
+            "log_loss": 0.5739617414343672
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.35,
+      "seed": 31,
+      "gap_gate": [
+        0.0003559976757969707,
+        0.25
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.06494140625,
+          "mutual_agreement": 0.65625,
+          "gap_gate_pair_weight": 0.7525274106198481,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.6279296875,
+            "log_loss": 0.8364654334549215
+          },
+          "learned_pair": {
+            "accuracy": 0.5751953125,
+            "log_loss": 0.7561386820702253
+          },
+          "gap_gate": {
+            "accuracy": 0.595703125,
+            "log_loss": 0.7499066309500764
+          },
+          "mutual_gate": {
+            "accuracy": 0.60986328125,
+            "log_loss": 0.7181695957161118
+          },
+          "constant_mix": {
+            "accuracy": 0.60986328125,
+            "log_loss": 0.7181695957161118
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.02734375,
+          "mutual_agreement": 0.9189453125,
+          "gap_gate_pair_weight": 0.8947252352601822,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.72900390625
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.61669921875,
+            "log_loss": 0.8746564930178444
+          },
+          "learned_pair": {
+            "accuracy": 0.5517578125,
+            "log_loss": 0.9482533774093973
+          },
+          "gap_gate": {
+            "accuracy": 0.55859375,
+            "log_loss": 0.9473562912196327
+          },
+          "mutual_gate": {
+            "accuracy": 0.59912109375,
+            "log_loss": 0.8663608919914363
+          },
+          "constant_mix": {
+            "accuracy": 0.59912109375,
+            "log_loss": 0.8663608919914363
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.5,
+      "seed": 31,
+      "gap_gate": [
+        0.0003559976757969707,
+        0.25
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.16064453125,
+          "mutual_agreement": 0.67041015625,
+          "gap_gate_pair_weight": 0.7666734445766679,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.66015625,
+            "log_loss": 0.767970569575692
+          },
+          "learned_pair": {
+            "accuracy": 0.61962890625,
+            "log_loss": 0.6942204690352123
+          },
+          "gap_gate": {
+            "accuracy": 0.634765625,
+            "log_loss": 0.689875304929594
+          },
+          "mutual_gate": {
+            "accuracy": 0.650390625,
+            "log_loss": 0.6546119633827274
+          },
+          "constant_mix": {
+            "accuracy": 0.650390625,
+            "log_loss": 0.6546119633827274
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.07568359375,
+          "mutual_agreement": 0.91748046875,
+          "gap_gate_pair_weight": 0.8951752798878942,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.70166015625
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.6533203125,
+            "log_loss": 0.8034831838783496
+          },
+          "learned_pair": {
+            "accuracy": 0.57470703125,
+            "log_loss": 0.9075225140939049
+          },
+          "gap_gate": {
+            "accuracy": 0.58837890625,
+            "log_loss": 0.9009017364337992
+          },
+          "mutual_gate": {
+            "accuracy": 0.62841796875,
+            "log_loss": 0.8175228101367232
+          },
+          "constant_mix": {
+            "accuracy": 0.62841796875,
+            "log_loss": 0.8175228101367232
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.75,
+      "seed": 31,
+      "gap_gate": [
+        0.0003559976757969707,
+        0.25
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.443359375,
+          "mutual_agreement": 0.7978515625,
+          "gap_gate_pair_weight": 0.8216532200850111,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.7265625,
+            "log_loss": 0.6288177493546729
+          },
+          "learned_pair": {
+            "accuracy": 0.7431640625,
+            "log_loss": 0.4930130560016189
+          },
+          "gap_gate": {
+            "accuracy": 0.75390625,
+            "log_loss": 0.4887442551606285
+          },
+          "mutual_gate": {
+            "accuracy": 0.77099609375,
+            "log_loss": 0.46867373391886
+          },
+          "constant_mix": {
+            "accuracy": 0.77099609375,
+            "log_loss": 0.46867373391886
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.236328125,
+          "mutual_agreement": 0.94091796875,
+          "gap_gate_pair_weight": 0.9051732398547756,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.61474609375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.70703125,
+            "log_loss": 0.6621318742966025
+          },
+          "learned_pair": {
+            "accuracy": 0.63623046875,
+            "log_loss": 0.7852448173757924
+          },
+          "gap_gate": {
+            "accuracy": 0.64697265625,
+            "log_loss": 0.7783484216729974
+          },
+          "mutual_gate": {
+            "accuracy": 0.6962890625,
+            "log_loss": 0.688291255447226
+          },
+          "constant_mix": {
+            "accuracy": 0.6962890625,
+            "log_loss": 0.688291255447226
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.9409,
+      "seed": 31,
+      "gap_gate": [
+        0.0003559976757969707,
+        0.25
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.68603515625,
+          "mutual_agreement": 0.892578125,
+          "gap_gate_pair_weight": 0.8896173583158316,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.763671875,
+            "log_loss": 0.5305373682788321
+          },
+          "learned_pair": {
+            "accuracy": 0.8447265625,
+            "log_loss": 0.3182283721227668
+          },
+          "gap_gate": {
+            "accuracy": 0.8544921875,
+            "log_loss": 0.31460851906739085
+          },
+          "mutual_gate": {
+            "accuracy": 0.8701171875,
+            "log_loss": 0.30834975895561284
+          },
+          "constant_mix": {
+            "accuracy": 0.8701171875,
+            "log_loss": 0.30834975895561284
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.40966796875,
+          "mutual_agreement": 0.96630859375,
+          "gap_gate_pair_weight": 0.9112189698218458,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.49267578125
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.751953125,
+            "log_loss": 0.5645000138575997
+          },
+          "learned_pair": {
+            "accuracy": 0.71533203125,
+            "log_loss": 0.6326230926909421
+          },
+          "gap_gate": {
+            "accuracy": 0.71923828125,
+            "log_loss": 0.6224542056701101
+          },
+          "mutual_gate": {
+            "accuracy": 0.77099609375,
+            "log_loss": 0.5469987249794338
+          },
+          "constant_mix": {
+            "accuracy": 0.77099609375,
+            "log_loss": 0.5469987249794338
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.35,
+      "seed": 32,
+      "gap_gate": [
+        3.889996514772065e-05,
+        0.1
+      ],
+      "mutual_gate": [
+        0.5,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.0537109375,
+          "mutual_agreement": 0.70166015625,
+          "gap_gate_pair_weight": 0.8913789807746113,
+          "mutual_gate_pair_weight": 0.6754150390625
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.6455078125,
+            "log_loss": 0.8032199993680305
+          },
+          "learned_pair": {
+            "accuracy": 0.57958984375,
+            "log_loss": 0.7292378658775643
+          },
+          "gap_gate": {
+            "accuracy": 0.58642578125,
+            "log_loss": 0.7359345077485141
+          },
+          "mutual_gate": {
+            "accuracy": 0.6298828125,
+            "log_loss": 0.6840148605825136
+          },
+          "constant_mix": {
+            "accuracy": 0.6279296875,
+            "log_loss": 0.6814536864210707
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.02294921875,
+          "mutual_agreement": 0.93505859375,
+          "gap_gate_pair_weight": 0.9561340468799777,
+          "mutual_gate_pair_weight": 0.7337646484375,
+          "decoy_pair_selected": 0.740234375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.619140625,
+            "log_loss": 0.9024713867111425
+          },
+          "learned_pair": {
+            "accuracy": 0.5224609375,
+            "log_loss": 1.0163861957492508
+          },
+          "gap_gate": {
+            "accuracy": 0.52880859375,
+            "log_loss": 1.0159245258125629
+          },
+          "mutual_gate": {
+            "accuracy": 0.57080078125,
+            "log_loss": 0.9178809581260787
+          },
+          "constant_mix": {
+            "accuracy": 0.5693359375,
+            "log_loss": 0.9151947611080237
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.5,
+      "seed": 32,
+      "gap_gate": [
+        3.889996514772065e-05,
+        0.1
+      ],
+      "mutual_gate": [
+        0.5,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.15576171875,
+          "mutual_agreement": 0.71240234375,
+          "gap_gate_pair_weight": 0.8896265287187255,
+          "mutual_gate_pair_weight": 0.6781005859375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.689453125,
+            "log_loss": 0.723113689209353
+          },
+          "learned_pair": {
+            "accuracy": 0.623046875,
+            "log_loss": 0.6608301719304686
+          },
+          "gap_gate": {
+            "accuracy": 0.63134765625,
+            "log_loss": 0.6604851055230554
+          },
+          "mutual_gate": {
+            "accuracy": 0.673828125,
+            "log_loss": 0.6141426603113997
+          },
+          "constant_mix": {
+            "accuracy": 0.671875,
+            "log_loss": 0.6099482613635148
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.0634765625,
+          "mutual_agreement": 0.9365234375,
+          "gap_gate_pair_weight": 0.9580569095241742,
+          "mutual_gate_pair_weight": 0.734130859375,
+          "decoy_pair_selected": 0.7216796875
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.6591796875,
+            "log_loss": 0.8170505141616724
+          },
+          "learned_pair": {
+            "accuracy": 0.541015625,
+            "log_loss": 0.983869511667239
+          },
+          "gap_gate": {
+            "accuracy": 0.54833984375,
+            "log_loss": 0.9802894015795752
+          },
+          "mutual_gate": {
+            "accuracy": 0.60107421875,
+            "log_loss": 0.8690510623276873
+          },
+          "constant_mix": {
+            "accuracy": 0.59912109375,
+            "log_loss": 0.8657665781463101
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.75,
+      "seed": 32,
+      "gap_gate": [
+        3.889996514772065e-05,
+        0.1
+      ],
+      "mutual_gate": [
+        0.5,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.453125,
+          "mutual_agreement": 0.81103515625,
+          "gap_gate_pair_weight": 0.9157323283863512,
+          "mutual_gate_pair_weight": 0.7027587890625
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.75537109375,
+            "log_loss": 0.5576818004397506
+          },
+          "learned_pair": {
+            "accuracy": 0.75146484375,
+            "log_loss": 0.4610116083451082
+          },
+          "gap_gate": {
+            "accuracy": 0.7529296875,
+            "log_loss": 0.46262980643162066
+          },
+          "mutual_gate": {
+            "accuracy": 0.79638671875,
+            "log_loss": 0.4272747367838089
+          },
+          "constant_mix": {
+            "accuracy": 0.79638671875,
+            "log_loss": 0.42552879858757064
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.22265625,
+          "mutual_agreement": 0.94970703125,
+          "gap_gate_pair_weight": 0.9630409522406147,
+          "mutual_gate_pair_weight": 0.7374267578125,
+          "decoy_pair_selected": 0.6298828125
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.73291015625,
+            "log_loss": 0.6388793775151759
+          },
+          "learned_pair": {
+            "accuracy": 0.611328125,
+            "log_loss": 0.8481537858505578
+          },
+          "gap_gate": {
+            "accuracy": 0.619140625,
+            "log_loss": 0.8395538827239355
+          },
+          "mutual_gate": {
+            "accuracy": 0.68115234375,
+            "log_loss": 0.7175974465926682
+          },
+          "constant_mix": {
+            "accuracy": 0.6806640625,
+            "log_loss": 0.7148202899858567
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.9409,
+      "seed": 32,
+      "gap_gate": [
+        3.889996514772065e-05,
+        0.1
+      ],
+      "mutual_gate": [
+        0.5,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.69677734375,
+          "mutual_agreement": 0.90380859375,
+          "gap_gate_pair_weight": 0.9568580090389922,
+          "mutual_gate_pair_weight": 0.7259521484375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.7998046875,
+            "log_loss": 0.4479393684896472
+          },
+          "learned_pair": {
+            "accuracy": 0.859375,
+            "log_loss": 0.28655520091661424
+          },
+          "gap_gate": {
+            "accuracy": 0.8681640625,
+            "log_loss": 0.2790823762248595
+          },
+          "mutual_gate": {
+            "accuracy": 0.89013671875,
+            "log_loss": 0.26224301689828916
+          },
+          "constant_mix": {
+            "accuracy": 0.88671875,
+            "log_loss": 0.2650212755827096
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.404296875,
+          "mutual_agreement": 0.9716796875,
+          "gap_gate_pair_weight": 0.9616601518618744,
+          "mutual_gate_pair_weight": 0.742919921875,
+          "decoy_pair_selected": 0.5
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.77392578125,
+            "log_loss": 0.5242255524532685
+          },
+          "learned_pair": {
+            "accuracy": 0.70068359375,
+            "log_loss": 0.6809714064175032
+          },
+          "gap_gate": {
+            "accuracy": 0.7060546875,
+            "log_loss": 0.6684813157170142
+          },
+          "mutual_gate": {
+            "accuracy": 0.75927734375,
+            "log_loss": 0.559093275437349
+          },
+          "constant_mix": {
+            "accuracy": 0.7578125,
+            "log_loss": 0.5588092628402994
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.35,
+      "seed": 33,
+      "gap_gate": [
+        3.487118192424532e-06,
+        0.5
+      ],
+      "mutual_gate": [
+        0.5,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.05908203125,
+          "mutual_agreement": 0.6728515625,
+          "gap_gate_pair_weight": 0.5770359653725636,
+          "mutual_gate_pair_weight": 0.668212890625
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.638671875,
+            "log_loss": 0.8448927082917377
+          },
+          "learned_pair": {
+            "accuracy": 0.5751953125,
+            "log_loss": 0.7490043577056182
+          },
+          "gap_gate": {
+            "accuracy": 0.61572265625,
+            "log_loss": 0.7560654235445275
+          },
+          "mutual_gate": {
+            "accuracy": 0.619140625,
+            "log_loss": 0.7184352196874686
+          },
+          "constant_mix": {
+            "accuracy": 0.61328125,
+            "log_loss": 0.7126645596693616
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.0205078125,
+          "mutual_agreement": 0.93115234375,
+          "gap_gate_pair_weight": 0.8224105507898134,
+          "mutual_gate_pair_weight": 0.7327880859375,
+          "decoy_pair_selected": 0.75927734375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.6123046875,
+            "log_loss": 0.9198666187289679
+          },
+          "learned_pair": {
+            "accuracy": 0.53271484375,
+            "log_loss": 1.0148328267216775
+          },
+          "gap_gate": {
+            "accuracy": 0.54833984375,
+            "log_loss": 0.998063846067425
+          },
+          "mutual_gate": {
+            "accuracy": 0.56787109375,
+            "log_loss": 0.9237103669132427
+          },
+          "constant_mix": {
+            "accuracy": 0.56689453125,
+            "log_loss": 0.9225024337131238
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.5,
+      "seed": 33,
+      "gap_gate": [
+        3.487118192424532e-06,
+        0.5
+      ],
+      "mutual_gate": [
+        0.5,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.16015625,
+          "mutual_agreement": 0.70703125,
+          "gap_gate_pair_weight": 0.5997540738542533,
+          "mutual_gate_pair_weight": 0.6767578125
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.67138671875,
+            "log_loss": 0.7695433941850307
+          },
+          "learned_pair": {
+            "accuracy": 0.6201171875,
+            "log_loss": 0.6786476551957106
+          },
+          "gap_gate": {
+            "accuracy": 0.66064453125,
+            "log_loss": 0.6807897061795856
+          },
+          "mutual_gate": {
+            "accuracy": 0.669921875,
+            "log_loss": 0.6460233668242517
+          },
+          "constant_mix": {
+            "accuracy": 0.66162109375,
+            "log_loss": 0.6420313483906039
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.060546875,
+          "mutual_agreement": 0.93408203125,
+          "gap_gate_pair_weight": 0.8178445814204576,
+          "mutual_gate_pair_weight": 0.7335205078125,
+          "decoy_pair_selected": 0.73291015625
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.64453125,
+            "log_loss": 0.8389568397155811
+          },
+          "learned_pair": {
+            "accuracy": 0.552734375,
+            "log_loss": 0.9732091692239269
+          },
+          "gap_gate": {
+            "accuracy": 0.57177734375,
+            "log_loss": 0.952263145605864
+          },
+          "mutual_gate": {
+            "accuracy": 0.6025390625,
+            "log_loss": 0.8700340333796674
+          },
+          "constant_mix": {
+            "accuracy": 0.59912109375,
+            "log_loss": 0.8703407539746731
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.75,
+      "seed": 33,
+      "gap_gate": [
+        3.487118192424532e-06,
+        0.5
+      ],
+      "mutual_gate": [
+        0.5,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.4462890625,
+          "mutual_agreement": 0.81689453125,
+          "gap_gate_pair_weight": 0.6829856825615233,
+          "mutual_gate_pair_weight": 0.7042236328125
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.73828125,
+            "log_loss": 0.6127547581998097
+          },
+          "learned_pair": {
+            "accuracy": 0.73681640625,
+            "log_loss": 0.493674170920939
+          },
+          "gap_gate": {
+            "accuracy": 0.76123046875,
+            "log_loss": 0.48154816346682294
+          },
+          "mutual_gate": {
+            "accuracy": 0.77490234375,
+            "log_loss": 0.46615863972901483
+          },
+          "constant_mix": {
+            "accuracy": 0.7724609375,
+            "log_loss": 0.4615934284836496
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.22509765625,
+          "mutual_agreement": 0.95458984375,
+          "gap_gate_pair_weight": 0.8169944195739456,
+          "mutual_gate_pair_weight": 0.7386474609375,
+          "decoy_pair_selected": 0.63134765625
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.716796875,
+            "log_loss": 0.6741320734113062
+          },
+          "learned_pair": {
+            "accuracy": 0.6279296875,
+            "log_loss": 0.8400636857165802
+          },
+          "gap_gate": {
+            "accuracy": 0.64453125,
+            "log_loss": 0.8050922545004637
+          },
+          "mutual_gate": {
+            "accuracy": 0.671875,
+            "log_loss": 0.7285771141297286
+          },
+          "constant_mix": {
+            "accuracy": 0.67138671875,
+            "log_loss": 0.7278011401176286
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.9409,
+      "seed": 33,
+      "gap_gate": [
+        3.487118192424532e-06,
+        0.5
+      ],
+      "mutual_gate": [
+        0.5,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.6953125,
+          "mutual_agreement": 0.91455078125,
+          "gap_gate_pair_weight": 0.7905226401517655,
+          "mutual_gate_pair_weight": 0.7286376953125
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.77978515625,
+            "log_loss": 0.5039425203233129
+          },
+          "learned_pair": {
+            "accuracy": 0.8466796875,
+            "log_loss": 0.30396924866388153
+          },
+          "gap_gate": {
+            "accuracy": 0.86328125,
+            "log_loss": 0.30088653567498225
+          },
+          "mutual_gate": {
+            "accuracy": 0.87744140625,
+            "log_loss": 0.28784121730781365
+          },
+          "constant_mix": {
+            "accuracy": 0.876953125,
+            "log_loss": 0.2884452476828477
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.41162109375,
+          "mutual_agreement": 0.9794921875,
+          "gap_gate_pair_weight": 0.8403356379553832,
+          "mutual_gate_pair_weight": 0.744873046875,
+          "decoy_pair_selected": 0.50341796875
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.76513671875,
+            "log_loss": 0.5612979066519065
+          },
+          "learned_pair": {
+            "accuracy": 0.7158203125,
+            "log_loss": 0.6496637768500981
+          },
+          "gap_gate": {
+            "accuracy": 0.7333984375,
+            "log_loss": 0.6180613536468273
+          },
+          "mutual_gate": {
+            "accuracy": 0.765625,
+            "log_loss": 0.5525926711819121
+          },
+          "constant_mix": {
+            "accuracy": 0.7646484375,
+            "log_loss": 0.5532922036521417
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.35,
+      "seed": 34,
+      "gap_gate": [
+        0.00017509760800749063,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.0625,
+          "mutual_agreement": 0.6416015625,
+          "gap_gate_pair_weight": 0.8898397925706263,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.634765625,
+            "log_loss": 0.8393557639141754
+          },
+          "learned_pair": {
+            "accuracy": 0.56298828125,
+            "log_loss": 0.7431290877788468
+          },
+          "gap_gate": {
+            "accuracy": 0.5751953125,
+            "log_loss": 0.7494490643577211
+          },
+          "mutual_gate": {
+            "accuracy": 0.61669921875,
+            "log_loss": 0.7008466888447972
+          },
+          "constant_mix": {
+            "accuracy": 0.61669921875,
+            "log_loss": 0.7008466888447972
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.021484375,
+          "mutual_agreement": 0.91845703125,
+          "gap_gate_pair_weight": 0.9557752501536072,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.755859375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.61328125,
+            "log_loss": 0.9604834356108509
+          },
+          "learned_pair": {
+            "accuracy": 0.49853515625,
+            "log_loss": 1.0613935703926232
+          },
+          "gap_gate": {
+            "accuracy": 0.5,
+            "log_loss": 1.0567229990256117
+          },
+          "mutual_gate": {
+            "accuracy": 0.5654296875,
+            "log_loss": 0.9582553208993094
+          },
+          "constant_mix": {
+            "accuracy": 0.5654296875,
+            "log_loss": 0.9582553208993094
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.5,
+      "seed": 34,
+      "gap_gate": [
+        0.00017509760800749063,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.15380859375,
+          "mutual_agreement": 0.67138671875,
+          "gap_gate_pair_weight": 0.8932322384349618,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.67041015625,
+            "log_loss": 0.7585612783750014
+          },
+          "learned_pair": {
+            "accuracy": 0.6015625,
+            "log_loss": 0.688113952620744
+          },
+          "gap_gate": {
+            "accuracy": 0.619140625,
+            "log_loss": 0.6905815181682363
+          },
+          "mutual_gate": {
+            "accuracy": 0.65966796875,
+            "log_loss": 0.639697299529572
+          },
+          "constant_mix": {
+            "accuracy": 0.65966796875,
+            "log_loss": 0.639697299529572
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.056640625,
+          "mutual_agreement": 0.92724609375,
+          "gap_gate_pair_weight": 0.9525742007467386,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.7421875
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.65185546875,
+            "log_loss": 0.8739072084429748
+          },
+          "learned_pair": {
+            "accuracy": 0.51611328125,
+            "log_loss": 1.0396237594186293
+          },
+          "gap_gate": {
+            "accuracy": 0.5244140625,
+            "log_loss": 1.0257868848120664
+          },
+          "mutual_gate": {
+            "accuracy": 0.59228515625,
+            "log_loss": 0.9181241397963129
+          },
+          "constant_mix": {
+            "accuracy": 0.59228515625,
+            "log_loss": 0.9181241397963129
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.75,
+      "seed": 34,
+      "gap_gate": [
+        0.00017509760800749063,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.44287109375,
+          "mutual_agreement": 0.7744140625,
+          "gap_gate_pair_weight": 0.9063262067735991,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.75244140625,
+            "log_loss": 0.5817034097457956
+          },
+          "learned_pair": {
+            "accuracy": 0.732421875,
+            "log_loss": 0.49150746389439026
+          },
+          "gap_gate": {
+            "accuracy": 0.7470703125,
+            "log_loss": 0.49038953229233606
+          },
+          "mutual_gate": {
+            "accuracy": 0.77783203125,
+            "log_loss": 0.450267310798689
+          },
+          "constant_mix": {
+            "accuracy": 0.77783203125,
+            "log_loss": 0.450267310798689
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.22216796875,
+          "mutual_agreement": 0.94677734375,
+          "gap_gate_pair_weight": 0.9578770655490985,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.6435546875
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.71728515625,
+            "log_loss": 0.6859762569983602
+          },
+          "learned_pair": {
+            "accuracy": 0.59765625,
+            "log_loss": 0.8909934115873751
+          },
+          "gap_gate": {
+            "accuracy": 0.6064453125,
+            "log_loss": 0.8800464464675805
+          },
+          "mutual_gate": {
+            "accuracy": 0.671875,
+            "log_loss": 0.7567627687886578
+          },
+          "constant_mix": {
+            "accuracy": 0.671875,
+            "log_loss": 0.7567627687886578
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.9409,
+      "seed": 34,
+      "gap_gate": [
+        0.00017509760800749063,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.70166015625,
+          "mutual_agreement": 0.896484375,
+          "gap_gate_pair_weight": 0.9434127404981609,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.7939453125,
+            "log_loss": 0.46842390601050704
+          },
+          "learned_pair": {
+            "accuracy": 0.85107421875,
+            "log_loss": 0.2982504029031475
+          },
+          "gap_gate": {
+            "accuracy": 0.8583984375,
+            "log_loss": 0.2956870728951643
+          },
+          "mutual_gate": {
+            "accuracy": 0.880859375,
+            "log_loss": 0.2798361611494988
+          },
+          "constant_mix": {
+            "accuracy": 0.880859375,
+            "log_loss": 0.2798361611494988
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.41796875,
+          "mutual_agreement": 0.9716796875,
+          "gap_gate_pair_weight": 0.9605276647559009,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.4990234375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.75830078125,
+            "log_loss": 0.5621585789913883
+          },
+          "learned_pair": {
+            "accuracy": 0.70068359375,
+            "log_loss": 0.6918937116976455
+          },
+          "gap_gate": {
+            "accuracy": 0.70458984375,
+            "log_loss": 0.6883691578296642
+          },
+          "mutual_gate": {
+            "accuracy": 0.763671875,
+            "log_loss": 0.574407849463854
+          },
+          "constant_mix": {
+            "accuracy": 0.763671875,
+            "log_loss": 0.574407849463854
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.35,
+      "seed": 35,
+      "gap_gate": [
+        0.00020618250709958375,
+        0.5
+      ],
+      "mutual_gate": [
+        0.5,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.07568359375,
+          "mutual_agreement": 0.6494140625,
+          "gap_gate_pair_weight": 0.5898011606700777,
+          "mutual_gate_pair_weight": 0.662353515625
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.61767578125,
+            "log_loss": 0.8253961671609727
+          },
+          "learned_pair": {
+            "accuracy": 0.55859375,
+            "log_loss": 0.766743522705572
+          },
+          "gap_gate": {
+            "accuracy": 0.58984375,
+            "log_loss": 0.7625186257753999
+          },
+          "mutual_gate": {
+            "accuracy": 0.603515625,
+            "log_loss": 0.7255629529166838
+          },
+          "constant_mix": {
+            "accuracy": 0.58935546875,
+            "log_loss": 0.7250358084300188
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.02734375,
+          "mutual_agreement": 0.919921875,
+          "gap_gate_pair_weight": 0.8079530526412668,
+          "mutual_gate_pair_weight": 0.72998046875,
+          "decoy_pair_selected": 0.73046875
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.59423828125,
+            "log_loss": 0.8973758044835198
+          },
+          "learned_pair": {
+            "accuracy": 0.51708984375,
+            "log_loss": 0.985584476769121
+          },
+          "gap_gate": {
+            "accuracy": 0.52734375,
+            "log_loss": 0.9679092493025316
+          },
+          "mutual_gate": {
+            "accuracy": 0.5517578125,
+            "log_loss": 0.9003931158815711
+          },
+          "constant_mix": {
+            "accuracy": 0.54931640625,
+            "log_loss": 0.9016467319860434
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.5,
+      "seed": 35,
+      "gap_gate": [
+        0.00020618250709958375,
+        0.5
+      ],
+      "mutual_gate": [
+        0.5,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.19189453125,
+          "mutual_agreement": 0.677734375,
+          "gap_gate_pair_weight": 0.6155125267817425,
+          "mutual_gate_pair_weight": 0.66943359375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.64453125,
+            "log_loss": 0.7645279539348697
+          },
+          "learned_pair": {
+            "accuracy": 0.61865234375,
+            "log_loss": 0.6903602480310199
+          },
+          "gap_gate": {
+            "accuracy": 0.63818359375,
+            "log_loss": 0.6956706106100192
+          },
+          "mutual_gate": {
+            "accuracy": 0.650390625,
+            "log_loss": 0.6546185444273194
+          },
+          "constant_mix": {
+            "accuracy": 0.640625,
+            "log_loss": 0.652552478191426
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.087890625,
+          "mutual_agreement": 0.921875,
+          "gap_gate_pair_weight": 0.810853308278439,
+          "mutual_gate_pair_weight": 0.73046875,
+          "decoy_pair_selected": 0.6953125
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.619140625,
+            "log_loss": 0.8327877823515522
+          },
+          "learned_pair": {
+            "accuracy": 0.54443359375,
+            "log_loss": 0.9399855640348066
+          },
+          "gap_gate": {
+            "accuracy": 0.548828125,
+            "log_loss": 0.9195433313604808
+          },
+          "mutual_gate": {
+            "accuracy": 0.5869140625,
+            "log_loss": 0.8494145847798331
+          },
+          "constant_mix": {
+            "accuracy": 0.58642578125,
+            "log_loss": 0.8497641355547205
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.75,
+      "seed": 35,
+      "gap_gate": [
+        0.00020618250709958375,
+        0.5
+      ],
+      "mutual_gate": [
+        0.5,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.470703125,
+          "mutual_agreement": 0.79052734375,
+          "gap_gate_pair_weight": 0.7068328292930914,
+          "mutual_gate_pair_weight": 0.6976318359375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.70947265625,
+            "log_loss": 0.6301243337381944
+          },
+          "learned_pair": {
+            "accuracy": 0.744140625,
+            "log_loss": 0.49540246041113317
+          },
+          "gap_gate": {
+            "accuracy": 0.75927734375,
+            "log_loss": 0.48099699905696336
+          },
+          "mutual_gate": {
+            "accuracy": 0.7685546875,
+            "log_loss": 0.4750096709066268
+          },
+          "constant_mix": {
+            "accuracy": 0.763671875,
+            "log_loss": 0.4709870561814503
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.2548828125,
+          "mutual_agreement": 0.94873046875,
+          "gap_gate_pair_weight": 0.8148225233323387,
+          "mutual_gate_pair_weight": 0.7371826171875,
+          "decoy_pair_selected": 0.59912109375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.685546875,
+            "log_loss": 0.6904599896890461
+          },
+          "learned_pair": {
+            "accuracy": 0.62548828125,
+            "log_loss": 0.7826467559281329
+          },
+          "gap_gate": {
+            "accuracy": 0.6337890625,
+            "log_loss": 0.7628512222265972
+          },
+          "mutual_gate": {
+            "accuracy": 0.6767578125,
+            "log_loss": 0.6903230516448344
+          },
+          "constant_mix": {
+            "accuracy": 0.67626953125,
+            "log_loss": 0.6911840365336602
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.9409,
+      "seed": 35,
+      "gap_gate": [
+        0.00020618250709958375,
+        0.5
+      ],
+      "mutual_gate": [
+        0.5,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.71240234375,
+          "mutual_agreement": 0.8994140625,
+          "gap_gate_pair_weight": 0.8076644068206065,
+          "mutual_gate_pair_weight": 0.724853515625
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.7490234375,
+            "log_loss": 0.536977183375593
+          },
+          "learned_pair": {
+            "accuracy": 0.8603515625,
+            "log_loss": 0.30317169494762597
+          },
+          "gap_gate": {
+            "accuracy": 0.86474609375,
+            "log_loss": 0.3077638995312902
+          },
+          "mutual_gate": {
+            "accuracy": 0.88427734375,
+            "log_loss": 0.2981264071928888
+          },
+          "constant_mix": {
+            "accuracy": 0.8798828125,
+            "log_loss": 0.2984642533378764
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.43359375,
+          "mutual_agreement": 0.970703125,
+          "gap_gate_pair_weight": 0.8362466303517522,
+          "mutual_gate_pair_weight": 0.74267578125,
+          "decoy_pair_selected": 0.48095703125
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.72705078125,
+            "log_loss": 0.5929497981728693
+          },
+          "learned_pair": {
+            "accuracy": 0.71435546875,
+            "log_loss": 0.640401522522243
+          },
+          "gap_gate": {
+            "accuracy": 0.728515625,
+            "log_loss": 0.6004109235510479
+          },
+          "mutual_gate": {
+            "accuracy": 0.7587890625,
+            "log_loss": 0.5570042679541065
+          },
+          "constant_mix": {
+            "accuracy": 0.75830078125,
+            "log_loss": 0.5586407110799194
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.35,
+      "seed": 36,
+      "gap_gate": [
+        0.00020864346879534423,
+        0.5
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.07421875,
+          "mutual_agreement": 0.72607421875,
+          "gap_gate_pair_weight": 0.5897941446492325,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.62841796875,
+            "log_loss": 0.9075487800377011
+          },
+          "learned_pair": {
+            "accuracy": 0.5791015625,
+            "log_loss": 0.7447533900961066
+          },
+          "gap_gate": {
+            "accuracy": 0.6025390625,
+            "log_loss": 0.7786119372367216
+          },
+          "mutual_gate": {
+            "accuracy": 0.6220703125,
+            "log_loss": 0.710257703026581
+          },
+          "constant_mix": {
+            "accuracy": 0.6220703125,
+            "log_loss": 0.710257703026581
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.02001953125,
+          "mutual_agreement": 0.95458984375,
+          "gap_gate_pair_weight": 0.8490111833429808,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.79443359375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.6103515625,
+            "log_loss": 1.0512017097365691
+          },
+          "learned_pair": {
+            "accuracy": 0.51025390625,
+            "log_loss": 1.147129114373298
+          },
+          "gap_gate": {
+            "accuracy": 0.52685546875,
+            "log_loss": 1.140828595784438
+          },
+          "mutual_gate": {
+            "accuracy": 0.55810546875,
+            "log_loss": 1.0378902547051667
+          },
+          "constant_mix": {
+            "accuracy": 0.55810546875,
+            "log_loss": 1.0378902547051667
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.5,
+      "seed": 36,
+      "gap_gate": [
+        0.00020864346879534423,
+        0.5
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.1708984375,
+          "mutual_agreement": 0.7646484375,
+          "gap_gate_pair_weight": 0.6049999484940543,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.67236328125,
+            "log_loss": 0.8062627415506507
+          },
+          "learned_pair": {
+            "accuracy": 0.62646484375,
+            "log_loss": 0.6794373198783212
+          },
+          "gap_gate": {
+            "accuracy": 0.65185546875,
+            "log_loss": 0.6948054946959447
+          },
+          "mutual_gate": {
+            "accuracy": 0.66357421875,
+            "log_loss": 0.63491359240411
+          },
+          "constant_mix": {
+            "accuracy": 0.66357421875,
+            "log_loss": 0.63491359240411
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.0615234375,
+          "mutual_agreement": 0.9599609375,
+          "gap_gate_pair_weight": 0.8459351541480657,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.76904296875
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.64453125,
+            "log_loss": 0.9383744069316574
+          },
+          "learned_pair": {
+            "accuracy": 0.52880859375,
+            "log_loss": 1.1058528265799077
+          },
+          "gap_gate": {
+            "accuracy": 0.54833984375,
+            "log_loss": 1.0907494323089186
+          },
+          "mutual_gate": {
+            "accuracy": 0.59423828125,
+            "log_loss": 0.9743336338528111
+          },
+          "constant_mix": {
+            "accuracy": 0.59423828125,
+            "log_loss": 0.9743336338528111
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.75,
+      "seed": 36,
+      "gap_gate": [
+        0.00020864346879534423,
+        0.5
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.47265625,
+          "mutual_agreement": 0.84521484375,
+          "gap_gate_pair_weight": 0.6932066851623802,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.75732421875,
+            "log_loss": 0.5915251431096545
+          },
+          "learned_pair": {
+            "accuracy": 0.76513671875,
+            "log_loss": 0.4526034419722635
+          },
+          "gap_gate": {
+            "accuracy": 0.79248046875,
+            "log_loss": 0.4426167827433416
+          },
+          "mutual_gate": {
+            "accuracy": 0.80419921875,
+            "log_loss": 0.4133688648672195
+          },
+          "constant_mix": {
+            "accuracy": 0.80419921875,
+            "log_loss": 0.4133688648672195
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.220703125,
+          "mutual_agreement": 0.9716796875,
+          "gap_gate_pair_weight": 0.8338536356249051,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.6640625
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.7294921875,
+            "log_loss": 0.7034264482859874
+          },
+          "learned_pair": {
+            "accuracy": 0.60498046875,
+            "log_loss": 0.9428586215837922
+          },
+          "gap_gate": {
+            "accuracy": 0.6279296875,
+            "log_loss": 0.9009825480505509
+          },
+          "mutual_gate": {
+            "accuracy": 0.685546875,
+            "log_loss": 0.7857815860274565
+          },
+          "constant_mix": {
+            "accuracy": 0.685546875,
+            "log_loss": 0.7857815860274565
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.9409,
+      "seed": 36,
+      "gap_gate": [
+        0.00020864346879534423,
+        0.5
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.73046875,
+          "mutual_agreement": 0.93701171875,
+          "gap_gate_pair_weight": 0.8060725198203329,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.8046875,
+            "log_loss": 0.4629386320035396
+          },
+          "learned_pair": {
+            "accuracy": 0.876953125,
+            "log_loss": 0.250031186795447
+          },
+          "gap_gate": {
+            "accuracy": 0.89208984375,
+            "log_loss": 0.2402339406840598
+          },
+          "mutual_gate": {
+            "accuracy": 0.90380859375,
+            "log_loss": 0.23100619194386013
+          },
+          "constant_mix": {
+            "accuracy": 0.90380859375,
+            "log_loss": 0.23100619194386013
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.39697265625,
+          "mutual_agreement": 0.9853515625,
+          "gap_gate_pair_weight": 0.8502127230684664,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.5361328125
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.7763671875,
+            "log_loss": 0.5652121506116404
+          },
+          "learned_pair": {
+            "accuracy": 0.7021484375,
+            "log_loss": 0.7287021413895686
+          },
+          "gap_gate": {
+            "accuracy": 0.72265625,
+            "log_loss": 0.6848644482534049
+          },
+          "mutual_gate": {
+            "accuracy": 0.775390625,
+            "log_loss": 0.5876472102780286
+          },
+          "constant_mix": {
+            "accuracy": 0.775390625,
+            "log_loss": 0.5876472102780286
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.35,
+      "seed": 37,
+      "gap_gate": [
+        0.000417571107391268,
+        0.5
+      ],
+      "mutual_gate": [
+        0.5,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.07470703125,
+          "mutual_agreement": 0.61328125,
+          "gap_gate_pair_weight": 0.5739909298722523,
+          "mutual_gate_pair_weight": 0.6533203125
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.6220703125,
+            "log_loss": 0.7859463737906307
+          },
+          "learned_pair": {
+            "accuracy": 0.57373046875,
+            "log_loss": 0.7488772504754327
+          },
+          "gap_gate": {
+            "accuracy": 0.59375,
+            "log_loss": 0.7521353804623707
+          },
+          "mutual_gate": {
+            "accuracy": 0.60205078125,
+            "log_loss": 0.708410709003597
+          },
+          "constant_mix": {
+            "accuracy": 0.59912109375,
+            "log_loss": 0.7079067292133165
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.03857421875,
+          "mutual_agreement": 0.89013671875,
+          "gap_gate_pair_weight": 0.8022689867339636,
+          "mutual_gate_pair_weight": 0.7225341796875,
+          "decoy_pair_selected": 0.68310546875
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.6064453125,
+            "log_loss": 0.8460447779027042
+          },
+          "learned_pair": {
+            "accuracy": 0.5322265625,
+            "log_loss": 0.9449302930464533
+          },
+          "gap_gate": {
+            "accuracy": 0.54443359375,
+            "log_loss": 0.9354604905469998
+          },
+          "mutual_gate": {
+            "accuracy": 0.57763671875,
+            "log_loss": 0.8669401301241488
+          },
+          "constant_mix": {
+            "accuracy": 0.57470703125,
+            "log_loss": 0.8669647064429128
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.5,
+      "seed": 37,
+      "gap_gate": [
+        0.000417571107391268,
+        0.5
+      ],
+      "mutual_gate": [
+        0.5,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.1796875,
+          "mutual_agreement": 0.64013671875,
+          "gap_gate_pair_weight": 0.5979725751126068,
+          "mutual_gate_pair_weight": 0.6600341796875
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.65576171875,
+            "log_loss": 0.733006923628948
+          },
+          "learned_pair": {
+            "accuracy": 0.61572265625,
+            "log_loss": 0.6892755951260583
+          },
+          "gap_gate": {
+            "accuracy": 0.63818359375,
+            "log_loss": 0.6841698092096811
+          },
+          "mutual_gate": {
+            "accuracy": 0.6455078125,
+            "log_loss": 0.6480653146863133
+          },
+          "constant_mix": {
+            "accuracy": 0.6416015625,
+            "log_loss": 0.6491992102172578
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.09228515625,
+          "mutual_agreement": 0.89453125,
+          "gap_gate_pair_weight": 0.8036899140091975,
+          "mutual_gate_pair_weight": 0.7236328125,
+          "decoy_pair_selected": 0.65771484375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.6396484375,
+            "log_loss": 0.7911809332502839
+          },
+          "learned_pair": {
+            "accuracy": 0.55322265625,
+            "log_loss": 0.9084532495612957
+          },
+          "gap_gate": {
+            "accuracy": 0.5625,
+            "log_loss": 0.8954017749218472
+          },
+          "mutual_gate": {
+            "accuracy": 0.59765625,
+            "log_loss": 0.8242020675446579
+          },
+          "constant_mix": {
+            "accuracy": 0.595703125,
+            "log_loss": 0.8242099041853594
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.75,
+      "seed": 37,
+      "gap_gate": [
+        0.000417571107391268,
+        0.5
+      ],
+      "mutual_gate": [
+        0.5,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.431640625,
+          "mutual_agreement": 0.7607421875,
+          "gap_gate_pair_weight": 0.6881937696465457,
+          "mutual_gate_pair_weight": 0.690185546875
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.7099609375,
+            "log_loss": 0.6216643835454563
+          },
+          "learned_pair": {
+            "accuracy": 0.72900390625,
+            "log_loss": 0.5055950680817412
+          },
+          "gap_gate": {
+            "accuracy": 0.7509765625,
+            "log_loss": 0.5033085770218103
+          },
+          "mutual_gate": {
+            "accuracy": 0.76220703125,
+            "log_loss": 0.47901627882001974
+          },
+          "constant_mix": {
+            "accuracy": 0.7578125,
+            "log_loss": 0.4812756938884385
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.23779296875,
+          "mutual_agreement": 0.9267578125,
+          "gap_gate_pair_weight": 0.8195368671267715,
+          "mutual_gate_pair_weight": 0.731689453125,
+          "decoy_pair_selected": 0.5859375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.68896484375,
+            "log_loss": 0.6751062433953425
+          },
+          "learned_pair": {
+            "accuracy": 0.623046875,
+            "log_loss": 0.7882669793932293
+          },
+          "gap_gate": {
+            "accuracy": 0.638671875,
+            "log_loss": 0.7578683202574293
+          },
+          "mutual_gate": {
+            "accuracy": 0.67138671875,
+            "log_loss": 0.7012714835817446
+          },
+          "constant_mix": {
+            "accuracy": 0.6708984375,
+            "log_loss": 0.7005287105869287
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.75,
+      "eval_correlation": 0.9409,
+      "seed": 37,
+      "gap_gate": [
+        0.000417571107391268,
+        0.5
+      ],
+      "mutual_gate": [
+        0.5,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.67333984375,
+          "mutual_agreement": 0.86572265625,
+          "gap_gate_pair_weight": 0.7713174416501829,
+          "mutual_gate_pair_weight": 0.7164306640625
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.748046875,
+            "log_loss": 0.5409525558641117
+          },
+          "learned_pair": {
+            "accuracy": 0.83447265625,
+            "log_loss": 0.34026513920256773
+          },
+          "gap_gate": {
+            "accuracy": 0.8505859375,
+            "log_loss": 0.34082414423616403
+          },
+          "mutual_gate": {
+            "accuracy": 0.8564453125,
+            "log_loss": 0.3307046920496993
+          },
+          "constant_mix": {
+            "accuracy": 0.85400390625,
+            "log_loss": 0.33400396141139443
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.42138671875,
+          "mutual_agreement": 0.9609375,
+          "gap_gate_pair_weight": 0.8355036626784909,
+          "mutual_gate_pair_weight": 0.740234375,
+          "decoy_pair_selected": 0.4697265625
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.7294921875,
+            "log_loss": 0.5894706636134669
+          },
+          "learned_pair": {
+            "accuracy": 0.71044921875,
+            "log_loss": 0.6318008627903823
+          },
+          "gap_gate": {
+            "accuracy": 0.72412109375,
+            "log_loss": 0.6085690805678788
+          },
+          "mutual_gate": {
+            "accuracy": 0.7626953125,
+            "log_loss": 0.5580333019887831
+          },
+          "constant_mix": {
+            "accuracy": 0.76318359375,
+            "log_loss": 0.5587077170602031
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.35,
+      "seed": 30,
+      "gap_gate": [
+        0.0002208739024354145,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.0478515625,
+          "mutual_agreement": 0.72900390625,
+          "gap_gate_pair_weight": 0.8807682711918545,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.62255859375,
+            "log_loss": 1.3925616811721577
+          },
+          "learned_pair": {
+            "accuracy": 0.57275390625,
+            "log_loss": 0.7758138597909134
+          },
+          "gap_gate": {
+            "accuracy": 0.58154296875,
+            "log_loss": 0.8293152918068816
+          },
+          "mutual_gate": {
+            "accuracy": 0.61962890625,
+            "log_loss": 0.7923859653730236
+          },
+          "constant_mix": {
+            "accuracy": 0.61962890625,
+            "log_loss": 0.7923859653730236
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.01318359375,
+          "mutual_agreement": 0.95751953125,
+          "gap_gate_pair_weight": 0.9674048601919623,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.814453125
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.5751953125,
+            "log_loss": 1.7996337435542102
+          },
+          "learned_pair": {
+            "accuracy": 0.52685546875,
+            "log_loss": 1.39198770754911
+          },
+          "gap_gate": {
+            "accuracy": 0.52880859375,
+            "log_loss": 1.3987341594565168
+          },
+          "mutual_gate": {
+            "accuracy": 0.55419921875,
+            "log_loss": 1.3634165783877585
+          },
+          "constant_mix": {
+            "accuracy": 0.55419921875,
+            "log_loss": 1.3634165783877585
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.5,
+      "seed": 30,
+      "gap_gate": [
+        0.0002208739024354145,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.1494140625,
+          "mutual_agreement": 0.74169921875,
+          "gap_gate_pair_weight": 0.8879335915564326,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.67724609375,
+            "log_loss": 1.209649290916996
+          },
+          "learned_pair": {
+            "accuracy": 0.62255859375,
+            "log_loss": 0.7042388597193483
+          },
+          "gap_gate": {
+            "accuracy": 0.63134765625,
+            "log_loss": 0.7487789377436822
+          },
+          "mutual_gate": {
+            "accuracy": 0.67724609375,
+            "log_loss": 0.6986508552690482
+          },
+          "constant_mix": {
+            "accuracy": 0.67724609375,
+            "log_loss": 0.6986508552690482
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.04443359375,
+          "mutual_agreement": 0.958984375,
+          "gap_gate_pair_weight": 0.9664591166814773,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.79638671875
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.62646484375,
+            "log_loss": 1.579219615379533
+          },
+          "learned_pair": {
+            "accuracy": 0.5419921875,
+            "log_loss": 1.3620663911010005
+          },
+          "gap_gate": {
+            "accuracy": 0.541015625,
+            "log_loss": 1.3686948820174258
+          },
+          "mutual_gate": {
+            "accuracy": 0.58740234375,
+            "log_loss": 1.2761821787868395
+          },
+          "constant_mix": {
+            "accuracy": 0.58740234375,
+            "log_loss": 1.2761821787868395
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.75,
+      "seed": 30,
+      "gap_gate": [
+        0.0002208739024354145,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.46630859375,
+          "mutual_agreement": 0.84228515625,
+          "gap_gate_pair_weight": 0.9159956324767222,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.77587890625,
+            "log_loss": 0.7987388628799608
+          },
+          "learned_pair": {
+            "accuracy": 0.7431640625,
+            "log_loss": 0.48134617468304464
+          },
+          "gap_gate": {
+            "accuracy": 0.7578125,
+            "log_loss": 0.49968669789620124
+          },
+          "mutual_gate": {
+            "accuracy": 0.806640625,
+            "log_loss": 0.4408486599306686
+          },
+          "constant_mix": {
+            "accuracy": 0.806640625,
+            "log_loss": 0.4408486599306686
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.19091796875,
+          "mutual_agreement": 0.97265625,
+          "gap_gate_pair_weight": 0.9682401856577627,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.7001953125
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.7294921875,
+            "log_loss": 1.0774675484426
+          },
+          "learned_pair": {
+            "accuracy": 0.60302734375,
+            "log_loss": 1.2120380117134657
+          },
+          "gap_gate": {
+            "accuracy": 0.60791015625,
+            "log_loss": 1.2023706935048732
+          },
+          "mutual_gate": {
+            "accuracy": 0.68359375,
+            "log_loss": 1.0268606520172778
+          },
+          "constant_mix": {
+            "accuracy": 0.68359375,
+            "log_loss": 1.0268606520172778
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.9409,
+      "seed": 30,
+      "gap_gate": [
+        0.0002208739024354145,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.73681640625,
+          "mutual_agreement": 0.93408203125,
+          "gap_gate_pair_weight": 0.9532008988562808,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.83349609375,
+            "log_loss": 0.5365055284309044
+          },
+          "learned_pair": {
+            "accuracy": 0.8662109375,
+            "log_loss": 0.2560641540639198
+          },
+          "gap_gate": {
+            "accuracy": 0.873046875,
+            "log_loss": 0.26513212245508233
+          },
+          "mutual_gate": {
+            "accuracy": 0.9052734375,
+            "log_loss": 0.2237721290266269
+          },
+          "constant_mix": {
+            "accuracy": 0.9052734375,
+            "log_loss": 0.2237721290266269
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.3818359375,
+          "mutual_agreement": 0.986328125,
+          "gap_gate_pair_weight": 0.9683633213296048,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.55615234375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.794921875,
+            "log_loss": 0.7693825441003062
+          },
+          "learned_pair": {
+            "accuracy": 0.693359375,
+            "log_loss": 0.9490013097665637
+          },
+          "gap_gate": {
+            "accuracy": 0.6962890625,
+            "log_loss": 0.9362736585755972
+          },
+          "mutual_gate": {
+            "accuracy": 0.77392578125,
+            "log_loss": 0.7553356271854083
+          },
+          "constant_mix": {
+            "accuracy": 0.77392578125,
+            "log_loss": 0.7553356271854083
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.35,
+      "seed": 31,
+      "gap_gate": [
+        9.304213017458096e-05,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.05224609375,
+          "mutual_agreement": 0.7255859375,
+          "gap_gate_pair_weight": 0.886278582776626,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.6142578125,
+            "log_loss": 1.1492940394953002
+          },
+          "learned_pair": {
+            "accuracy": 0.560546875,
+            "log_loss": 0.7877086407740848
+          },
+          "gap_gate": {
+            "accuracy": 0.5771484375,
+            "log_loss": 0.8001908081296266
+          },
+          "mutual_gate": {
+            "accuracy": 0.6044921875,
+            "log_loss": 0.7731809110294535
+          },
+          "constant_mix": {
+            "accuracy": 0.6044921875,
+            "log_loss": 0.7731809110294535
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.01953125,
+          "mutual_agreement": 0.9462890625,
+          "gap_gate_pair_weight": 0.9592035695873165,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.79052734375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.5927734375,
+            "log_loss": 1.3710394863121784
+          },
+          "learned_pair": {
+            "accuracy": 0.53857421875,
+            "log_loss": 1.2343404717154893
+          },
+          "gap_gate": {
+            "accuracy": 0.5478515625,
+            "log_loss": 1.237999192166666
+          },
+          "mutual_gate": {
+            "accuracy": 0.576171875,
+            "log_loss": 1.1700420583555016
+          },
+          "constant_mix": {
+            "accuracy": 0.576171875,
+            "log_loss": 1.1700420583555016
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.5,
+      "seed": 31,
+      "gap_gate": [
+        9.304213017458096e-05,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.15673828125,
+          "mutual_agreement": 0.74560546875,
+          "gap_gate_pair_weight": 0.8882954790760138,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.66015625,
+            "log_loss": 0.9931317850106887
+          },
+          "learned_pair": {
+            "accuracy": 0.61083984375,
+            "log_loss": 0.7071792301308023
+          },
+          "gap_gate": {
+            "accuracy": 0.623046875,
+            "log_loss": 0.7122429954719871
+          },
+          "mutual_gate": {
+            "accuracy": 0.662109375,
+            "log_loss": 0.6755880591696735
+          },
+          "constant_mix": {
+            "accuracy": 0.662109375,
+            "log_loss": 0.6755880591696735
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.06005859375,
+          "mutual_agreement": 0.95166015625,
+          "gap_gate_pair_weight": 0.9618238242134325,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.767578125
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.640625,
+            "log_loss": 1.2012494479721554
+          },
+          "learned_pair": {
+            "accuracy": 0.56005859375,
+            "log_loss": 1.1877014934679382
+          },
+          "gap_gate": {
+            "accuracy": 0.56787109375,
+            "log_loss": 1.1841193283050364
+          },
+          "mutual_gate": {
+            "accuracy": 0.61181640625,
+            "log_loss": 1.089473829032853
+          },
+          "constant_mix": {
+            "accuracy": 0.61181640625,
+            "log_loss": 1.089473829032853
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.75,
+      "seed": 31,
+      "gap_gate": [
+        9.304213017458096e-05,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.46435546875,
+          "mutual_agreement": 0.830078125,
+          "gap_gate_pair_weight": 0.9192538523032496,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.76318359375,
+            "log_loss": 0.6784871133323704
+          },
+          "learned_pair": {
+            "accuracy": 0.74560546875,
+            "log_loss": 0.476873822754749
+          },
+          "gap_gate": {
+            "accuracy": 0.75634765625,
+            "log_loss": 0.48131057261094784
+          },
+          "mutual_gate": {
+            "accuracy": 0.79443359375,
+            "log_loss": 0.4334076230902082
+          },
+          "constant_mix": {
+            "accuracy": 0.79443359375,
+            "log_loss": 0.4334076230902082
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.20947265625,
+          "mutual_agreement": 0.9638671875,
+          "gap_gate_pair_weight": 0.9593917750319108,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.67236328125
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.7333984375,
+            "log_loss": 0.856643787939863
+          },
+          "learned_pair": {
+            "accuracy": 0.62646484375,
+            "log_loss": 1.020247739682216
+          },
+          "gap_gate": {
+            "accuracy": 0.63525390625,
+            "log_loss": 1.008533984466738
+          },
+          "mutual_gate": {
+            "accuracy": 0.70361328125,
+            "log_loss": 0.8661483046020821
+          },
+          "constant_mix": {
+            "accuracy": 0.70361328125,
+            "log_loss": 0.8661483046020821
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.9409,
+      "seed": 31,
+      "gap_gate": [
+        9.304213017458096e-05,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.73388671875,
+          "mutual_agreement": 0.93017578125,
+          "gap_gate_pair_weight": 0.954515245614239,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.83544921875,
+            "log_loss": 0.47205479920798843
+          },
+          "learned_pair": {
+            "accuracy": 0.86669921875,
+            "log_loss": 0.26127736566317744
+          },
+          "gap_gate": {
+            "accuracy": 0.87841796875,
+            "log_loss": 0.2577560758008762
+          },
+          "mutual_gate": {
+            "accuracy": 0.89990234375,
+            "log_loss": 0.2303483458960153
+          },
+          "constant_mix": {
+            "accuracy": 0.89990234375,
+            "log_loss": 0.2303483458960153
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.38330078125,
+          "mutual_agreement": 0.9814453125,
+          "gap_gate_pair_weight": 0.9624781291715578,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.54736328125
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.80078125,
+            "log_loss": 0.6264549125739773
+          },
+          "learned_pair": {
+            "accuracy": 0.7080078125,
+            "log_loss": 0.8038773039518695
+          },
+          "gap_gate": {
+            "accuracy": 0.71923828125,
+            "log_loss": 0.7935900807113208
+          },
+          "mutual_gate": {
+            "accuracy": 0.78662109375,
+            "log_loss": 0.6392378797322581
+          },
+          "constant_mix": {
+            "accuracy": 0.78662109375,
+            "log_loss": 0.6392378797322581
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.35,
+      "seed": 32,
+      "gap_gate": [
+        0.0003343553689774126,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.05419921875,
+          "mutual_agreement": 0.724609375,
+          "gap_gate_pair_weight": 0.8753574420658197,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.646484375,
+            "log_loss": 1.1580775150613352
+          },
+          "learned_pair": {
+            "accuracy": 0.60400390625,
+            "log_loss": 0.7279240069799636
+          },
+          "gap_gate": {
+            "accuracy": 0.61376953125,
+            "log_loss": 0.7615345244397964
+          },
+          "mutual_gate": {
+            "accuracy": 0.6455078125,
+            "log_loss": 0.7101411714721825
+          },
+          "constant_mix": {
+            "accuracy": 0.6455078125,
+            "log_loss": 0.7101411714721825
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.01416015625,
+          "mutual_agreement": 0.95947265625,
+          "gap_gate_pair_weight": 0.9684332121352952,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.81982421875
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.61474609375,
+            "log_loss": 1.4940971493895638
+          },
+          "learned_pair": {
+            "accuracy": 0.53515625,
+            "log_loss": 1.3371761292506226
+          },
+          "gap_gate": {
+            "accuracy": 0.53515625,
+            "log_loss": 1.3588278434545285
+          },
+          "mutual_gate": {
+            "accuracy": 0.5771484375,
+            "log_loss": 1.2489428221152266
+          },
+          "constant_mix": {
+            "accuracy": 0.5771484375,
+            "log_loss": 1.2489428221152266
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.5,
+      "seed": 32,
+      "gap_gate": [
+        0.0003343553689774126,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.15869140625,
+          "mutual_agreement": 0.7470703125,
+          "gap_gate_pair_weight": 0.8853119674958236,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.69287109375,
+            "log_loss": 0.9856210444669851
+          },
+          "learned_pair": {
+            "accuracy": 0.64990234375,
+            "log_loss": 0.6539356594098993
+          },
+          "gap_gate": {
+            "accuracy": 0.66455078125,
+            "log_loss": 0.6640973161817834
+          },
+          "mutual_gate": {
+            "accuracy": 0.69384765625,
+            "log_loss": 0.6142068710887869
+          },
+          "constant_mix": {
+            "accuracy": 0.69384765625,
+            "log_loss": 0.6142068710887869
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.046875,
+          "mutual_agreement": 0.96142578125,
+          "gap_gate_pair_weight": 0.9668352632361632,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.7998046875
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.666015625,
+            "log_loss": 1.2961551003998673
+          },
+          "learned_pair": {
+            "accuracy": 0.548828125,
+            "log_loss": 1.2957047236768695
+          },
+          "gap_gate": {
+            "accuracy": 0.5546875,
+            "log_loss": 1.2991800126726256
+          },
+          "mutual_gate": {
+            "accuracy": 0.607421875,
+            "log_loss": 1.1594491804641587
+          },
+          "constant_mix": {
+            "accuracy": 0.607421875,
+            "log_loss": 1.1594491804641587
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.75,
+      "seed": 32,
+      "gap_gate": [
+        0.0003343553689774126,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.48681640625,
+          "mutual_agreement": 0.84375,
+          "gap_gate_pair_weight": 0.9173978016513331,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.7880859375,
+            "log_loss": 0.6391620765869515
+          },
+          "learned_pair": {
+            "accuracy": 0.77392578125,
+            "log_loss": 0.42404381922239287
+          },
+          "gap_gate": {
+            "accuracy": 0.78955078125,
+            "log_loss": 0.4225610856715828
+          },
+          "mutual_gate": {
+            "accuracy": 0.8232421875,
+            "log_loss": 0.3715257023280615
+          },
+          "constant_mix": {
+            "accuracy": 0.8232421875,
+            "log_loss": 0.3715257023280615
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.20556640625,
+          "mutual_agreement": 0.97314453125,
+          "gap_gate_pair_weight": 0.964970612474275,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.69287109375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.74169921875,
+            "log_loss": 0.8916447683378859
+          },
+          "learned_pair": {
+            "accuracy": 0.62158203125,
+            "log_loss": 1.1108880738399816
+          },
+          "gap_gate": {
+            "accuracy": 0.62744140625,
+            "log_loss": 1.1146779104258764
+          },
+          "mutual_gate": {
+            "accuracy": 0.70166015625,
+            "log_loss": 0.9051644298591178
+          },
+          "constant_mix": {
+            "accuracy": 0.70166015625,
+            "log_loss": 0.9051644298591178
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.9409,
+      "seed": 32,
+      "gap_gate": [
+        0.0003343553689774126,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.74853515625,
+          "mutual_agreement": 0.93212890625,
+          "gap_gate_pair_weight": 0.9593567205063209,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.85205078125,
+            "log_loss": 0.4264801504302318
+          },
+          "learned_pair": {
+            "accuracy": 0.87841796875,
+            "log_loss": 0.2197069369557372
+          },
+          "gap_gate": {
+            "accuracy": 0.88623046875,
+            "log_loss": 0.2142515198065823
+          },
+          "mutual_gate": {
+            "accuracy": 0.9169921875,
+            "log_loss": 0.1843737143200907
+          },
+          "constant_mix": {
+            "accuracy": 0.9169921875,
+            "log_loss": 0.1843737143200907
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.38623046875,
+          "mutual_agreement": 0.98681640625,
+          "gap_gate_pair_weight": 0.9682242327249924,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.55908203125
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.80224609375,
+            "log_loss": 0.6335188750293167
+          },
+          "learned_pair": {
+            "accuracy": 0.71044921875,
+            "log_loss": 0.8567429836238968
+          },
+          "gap_gate": {
+            "accuracy": 0.71484375,
+            "log_loss": 0.8495035615629654
+          },
+          "mutual_gate": {
+            "accuracy": 0.796875,
+            "log_loss": 0.6498064081533973
+          },
+          "constant_mix": {
+            "accuracy": 0.796875,
+            "log_loss": 0.6498064081533973
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.35,
+      "seed": 33,
+      "gap_gate": [
+        0.0003938775334972888,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.044921875,
+          "mutual_agreement": 0.732421875,
+          "gap_gate_pair_weight": 0.8807156533219995,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.609375,
+            "log_loss": 1.2662289693190822
+          },
+          "learned_pair": {
+            "accuracy": 0.57275390625,
+            "log_loss": 0.7734595502687345
+          },
+          "gap_gate": {
+            "accuracy": 0.59033203125,
+            "log_loss": 0.8023517136358105
+          },
+          "mutual_gate": {
+            "accuracy": 0.61962890625,
+            "log_loss": 0.7807191637139035
+          },
+          "constant_mix": {
+            "accuracy": 0.61962890625,
+            "log_loss": 0.7807191637139035
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.0126953125,
+          "mutual_agreement": 0.9501953125,
+          "gap_gate_pair_weight": 0.9628017243689158,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.8115234375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.5966796875,
+            "log_loss": 1.6239455867227353
+          },
+          "learned_pair": {
+            "accuracy": 0.52783203125,
+            "log_loss": 1.3246493513488065
+          },
+          "gap_gate": {
+            "accuracy": 0.53173828125,
+            "log_loss": 1.335457685104555
+          },
+          "mutual_gate": {
+            "accuracy": 0.57470703125,
+            "log_loss": 1.2802155011901606
+          },
+          "constant_mix": {
+            "accuracy": 0.57470703125,
+            "log_loss": 1.2802155011901606
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.5,
+      "seed": 33,
+      "gap_gate": [
+        0.0003938775334972888,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.1533203125,
+          "mutual_agreement": 0.75244140625,
+          "gap_gate_pair_weight": 0.888970535120734,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.671875,
+            "log_loss": 1.084745152053331
+          },
+          "learned_pair": {
+            "accuracy": 0.615234375,
+            "log_loss": 0.6978093895514513
+          },
+          "gap_gate": {
+            "accuracy": 0.638671875,
+            "log_loss": 0.71954270156602
+          },
+          "mutual_gate": {
+            "accuracy": 0.673828125,
+            "log_loss": 0.6799691565779227
+          },
+          "constant_mix": {
+            "accuracy": 0.673828125,
+            "log_loss": 0.6799691565779227
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.05517578125,
+          "mutual_agreement": 0.95166015625,
+          "gap_gate_pair_weight": 0.9615179916420118,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.78955078125
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.6455078125,
+            "log_loss": 1.4173414829156161
+          },
+          "learned_pair": {
+            "accuracy": 0.54541015625,
+            "log_loss": 1.2914945450610524
+          },
+          "gap_gate": {
+            "accuracy": 0.548828125,
+            "log_loss": 1.294547091808481
+          },
+          "mutual_gate": {
+            "accuracy": 0.60546875,
+            "log_loss": 1.1988203506722335
+          },
+          "constant_mix": {
+            "accuracy": 0.60546875,
+            "log_loss": 1.1988203506722335
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.75,
+      "seed": 33,
+      "gap_gate": [
+        0.0003938775334972888,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.45751953125,
+          "mutual_agreement": 0.84228515625,
+          "gap_gate_pair_weight": 0.9174589519071503,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.7783203125,
+            "log_loss": 0.7174811703952333
+          },
+          "learned_pair": {
+            "accuracy": 0.74560546875,
+            "log_loss": 0.46796022320892827
+          },
+          "gap_gate": {
+            "accuracy": 0.76318359375,
+            "log_loss": 0.46972941072055613
+          },
+          "mutual_gate": {
+            "accuracy": 0.80517578125,
+            "log_loss": 0.42419872527616936
+          },
+          "constant_mix": {
+            "accuracy": 0.80517578125,
+            "log_loss": 0.42419872527616936
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.1943359375,
+          "mutual_agreement": 0.96875,
+          "gap_gate_pair_weight": 0.9655867452138409,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.7001953125
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.74169921875,
+            "log_loss": 0.9873840973978637
+          },
+          "learned_pair": {
+            "accuracy": 0.609375,
+            "log_loss": 1.131104622709869
+          },
+          "gap_gate": {
+            "accuracy": 0.6181640625,
+            "log_loss": 1.119829993870547
+          },
+          "mutual_gate": {
+            "accuracy": 0.689453125,
+            "log_loss": 0.9580589185574786
+          },
+          "constant_mix": {
+            "accuracy": 0.689453125,
+            "log_loss": 0.9580589185574786
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.9409,
+      "seed": 33,
+      "gap_gate": [
+        0.0003938775334972888,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.72802734375,
+          "mutual_agreement": 0.939453125,
+          "gap_gate_pair_weight": 0.9542660684294901,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.84228515625,
+            "log_loss": 0.47082126090439824
+          },
+          "learned_pair": {
+            "accuracy": 0.86376953125,
+            "log_loss": 0.2592714890448014
+          },
+          "gap_gate": {
+            "accuracy": 0.8798828125,
+            "log_loss": 0.24786206488998616
+          },
+          "mutual_gate": {
+            "accuracy": 0.90673828125,
+            "log_loss": 0.22043057027714125
+          },
+          "constant_mix": {
+            "accuracy": 0.90673828125,
+            "log_loss": 0.22043057027714125
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.3935546875,
+          "mutual_agreement": 0.9892578125,
+          "gap_gate_pair_weight": 0.9651689450498679,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.5478515625
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.78955078125,
+            "log_loss": 0.7041169299729487
+          },
+          "learned_pair": {
+            "accuracy": 0.70751953125,
+            "log_loss": 0.8600341585629963
+          },
+          "gap_gate": {
+            "accuracy": 0.7138671875,
+            "log_loss": 0.8400120887914134
+          },
+          "mutual_gate": {
+            "accuracy": 0.78515625,
+            "log_loss": 0.6839038484163069
+          },
+          "constant_mix": {
+            "accuracy": 0.78515625,
+            "log_loss": 0.6839038484163069
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.35,
+      "seed": 34,
+      "gap_gate": [
+        0.0003481082385405898,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.04931640625,
+          "mutual_agreement": 0.73291015625,
+          "gap_gate_pair_weight": 0.891347700617132,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.62255859375,
+            "log_loss": 1.1140288350938223
+          },
+          "learned_pair": {
+            "accuracy": 0.5673828125,
+            "log_loss": 0.7797510359272617
+          },
+          "gap_gate": {
+            "accuracy": 0.56982421875,
+            "log_loss": 0.8058237964674078
+          },
+          "mutual_gate": {
+            "accuracy": 0.615234375,
+            "log_loss": 0.7499945823398475
+          },
+          "constant_mix": {
+            "accuracy": 0.615234375,
+            "log_loss": 0.7499945823398475
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.015625,
+          "mutual_agreement": 0.95654296875,
+          "gap_gate_pair_weight": 0.9645135792465567,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.8076171875
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.59765625,
+            "log_loss": 1.5249956241401676
+          },
+          "learned_pair": {
+            "accuracy": 0.50048828125,
+            "log_loss": 1.4157207032511638
+          },
+          "gap_gate": {
+            "accuracy": 0.50927734375,
+            "log_loss": 1.416654760954703
+          },
+          "mutual_gate": {
+            "accuracy": 0.55615234375,
+            "log_loss": 1.3232984571110933
+          },
+          "constant_mix": {
+            "accuracy": 0.55615234375,
+            "log_loss": 1.3232984571110933
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.5,
+      "seed": 34,
+      "gap_gate": [
+        0.0003481082385405898,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.14599609375,
+          "mutual_agreement": 0.7568359375,
+          "gap_gate_pair_weight": 0.8951588137442741,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.671875,
+            "log_loss": 0.9432032326422204
+          },
+          "learned_pair": {
+            "accuracy": 0.61767578125,
+            "log_loss": 0.7002545736097956
+          },
+          "gap_gate": {
+            "accuracy": 0.6162109375,
+            "log_loss": 0.7247377097156651
+          },
+          "mutual_gate": {
+            "accuracy": 0.67041015625,
+            "log_loss": 0.6493297410224508
+          },
+          "constant_mix": {
+            "accuracy": 0.67041015625,
+            "log_loss": 0.6493297410224508
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.05615234375,
+          "mutual_agreement": 0.9560546875,
+          "gap_gate_pair_weight": 0.9636738487609477,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.78271484375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.6396484375,
+            "log_loss": 1.3393377614005322
+          },
+          "learned_pair": {
+            "accuracy": 0.5263671875,
+            "log_loss": 1.3600610098190573
+          },
+          "gap_gate": {
+            "accuracy": 0.5322265625,
+            "log_loss": 1.361540808595798
+          },
+          "mutual_gate": {
+            "accuracy": 0.5927734375,
+            "log_loss": 1.2284904687215559
+          },
+          "constant_mix": {
+            "accuracy": 0.5927734375,
+            "log_loss": 1.2284904687215559
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.75,
+      "seed": 34,
+      "gap_gate": [
+        0.0003481082385405898,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.4609375,
+          "mutual_agreement": 0.83544921875,
+          "gap_gate_pair_weight": 0.9196725628046352,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.78564453125,
+            "log_loss": 0.5953034862870354
+          },
+          "learned_pair": {
+            "accuracy": 0.751953125,
+            "log_loss": 0.4800028225901547
+          },
+          "gap_gate": {
+            "accuracy": 0.75927734375,
+            "log_loss": 0.48517549502862534
+          },
+          "mutual_gate": {
+            "accuracy": 0.80224609375,
+            "log_loss": 0.4124185444106927
+          },
+          "constant_mix": {
+            "accuracy": 0.80224609375,
+            "log_loss": 0.4124185444106927
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.19482421875,
+          "mutual_agreement": 0.97021484375,
+          "gap_gate_pair_weight": 0.9674988779979685,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.69140625
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.7275390625,
+            "log_loss": 0.929037755640946
+          },
+          "learned_pair": {
+            "accuracy": 0.59423828125,
+            "log_loss": 1.197397765548923
+          },
+          "gap_gate": {
+            "accuracy": 0.6015625,
+            "log_loss": 1.1897133497312309
+          },
+          "mutual_gate": {
+            "accuracy": 0.6845703125,
+            "log_loss": 0.9882680484917612
+          },
+          "constant_mix": {
+            "accuracy": 0.6845703125,
+            "log_loss": 0.9882680484917612
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.9409,
+      "seed": 34,
+      "gap_gate": [
+        0.0003481082385405898,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.728515625,
+          "mutual_agreement": 0.93017578125,
+          "gap_gate_pair_weight": 0.9505136617681273,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.86279296875,
+            "log_loss": 0.3977341852172289
+          },
+          "learned_pair": {
+            "accuracy": 0.8759765625,
+            "log_loss": 0.24919578335703207
+          },
+          "gap_gate": {
+            "accuracy": 0.8798828125,
+            "log_loss": 0.2536821183864295
+          },
+          "mutual_gate": {
+            "accuracy": 0.91015625,
+            "log_loss": 0.20686042690281348
+          },
+          "constant_mix": {
+            "accuracy": 0.91015625,
+            "log_loss": 0.20686042690281348
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.3876953125,
+          "mutual_agreement": 0.98486328125,
+          "gap_gate_pair_weight": 0.9607387992093095,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.54833984375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.7900390625,
+            "log_loss": 0.6683232742157663
+          },
+          "learned_pair": {
+            "accuracy": 0.6904296875,
+            "log_loss": 0.9306713634838453
+          },
+          "gap_gate": {
+            "accuracy": 0.70166015625,
+            "log_loss": 0.9088713613345034
+          },
+          "mutual_gate": {
+            "accuracy": 0.77685546875,
+            "log_loss": 0.7228276941989062
+          },
+          "constant_mix": {
+            "accuracy": 0.77685546875,
+            "log_loss": 0.7228276941989062
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.35,
+      "seed": 35,
+      "gap_gate": [
+        6.341005791909993e-05,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.05322265625,
+          "mutual_agreement": 0.74951171875,
+          "gap_gate_pair_weight": 0.8851276571277253,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.60302734375,
+            "log_loss": 1.3660562563654248
+          },
+          "learned_pair": {
+            "accuracy": 0.56201171875,
+            "log_loss": 0.7810412763100204
+          },
+          "gap_gate": {
+            "accuracy": 0.55517578125,
+            "log_loss": 0.8360510237329755
+          },
+          "mutual_gate": {
+            "accuracy": 0.6064453125,
+            "log_loss": 0.7958668397840591
+          },
+          "constant_mix": {
+            "accuracy": 0.6064453125,
+            "log_loss": 0.7958668397840591
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.01611328125,
+          "mutual_agreement": 0.9580078125,
+          "gap_gate_pair_weight": 0.9634262075260835,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.80419921875
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.57275390625,
+            "log_loss": 1.792364202837366
+          },
+          "learned_pair": {
+            "accuracy": 0.51123046875,
+            "log_loss": 1.3695473646828575
+          },
+          "gap_gate": {
+            "accuracy": 0.5107421875,
+            "log_loss": 1.4056792044164177
+          },
+          "mutual_gate": {
+            "accuracy": 0.546875,
+            "log_loss": 1.349970131768184
+          },
+          "constant_mix": {
+            "accuracy": 0.546875,
+            "log_loss": 1.349970131768184
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.5,
+      "seed": 35,
+      "gap_gate": [
+        6.341005791909993e-05,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.1591796875,
+          "mutual_agreement": 0.7724609375,
+          "gap_gate_pair_weight": 0.8878621400896094,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.65869140625,
+            "log_loss": 1.1631536685827384
+          },
+          "learned_pair": {
+            "accuracy": 0.6123046875,
+            "log_loss": 0.7058369806328535
+          },
+          "gap_gate": {
+            "accuracy": 0.61279296875,
+            "log_loss": 0.7636697906600516
+          },
+          "mutual_gate": {
+            "accuracy": 0.662109375,
+            "log_loss": 0.6934808019413943
+          },
+          "constant_mix": {
+            "accuracy": 0.662109375,
+            "log_loss": 0.6934808019413943
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.05615234375,
+          "mutual_agreement": 0.96240234375,
+          "gap_gate_pair_weight": 0.9644597871750022,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.78076171875
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.60986328125,
+            "log_loss": 1.5656389650936604
+          },
+          "learned_pair": {
+            "accuracy": 0.5341796875,
+            "log_loss": 1.3223134866258652
+          },
+          "gap_gate": {
+            "accuracy": 0.53271484375,
+            "log_loss": 1.3420329545167395
+          },
+          "mutual_gate": {
+            "accuracy": 0.57958984375,
+            "log_loss": 1.252533348681081
+          },
+          "constant_mix": {
+            "accuracy": 0.57958984375,
+            "log_loss": 1.252533348681081
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.75,
+      "seed": 35,
+      "gap_gate": [
+        6.341005791909993e-05,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.470703125,
+          "mutual_agreement": 0.84765625,
+          "gap_gate_pair_weight": 0.9206180212717925,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.76806640625,
+            "log_loss": 0.74787285678219
+          },
+          "learned_pair": {
+            "accuracy": 0.75048828125,
+            "log_loss": 0.4670312914597895
+          },
+          "gap_gate": {
+            "accuracy": 0.75390625,
+            "log_loss": 0.47661679261642004
+          },
+          "mutual_gate": {
+            "accuracy": 0.79931640625,
+            "log_loss": 0.42438121545988305
+          },
+          "constant_mix": {
+            "accuracy": 0.79931640625,
+            "log_loss": 0.42438121545988305
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.2080078125,
+          "mutual_agreement": 0.97607421875,
+          "gap_gate_pair_weight": 0.9656796423448952,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.6796875
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.70361328125,
+            "log_loss": 1.0692572017574418
+          },
+          "learned_pair": {
+            "accuracy": 0.60595703125,
+            "log_loss": 1.1420623380879948
+          },
+          "gap_gate": {
+            "accuracy": 0.6083984375,
+            "log_loss": 1.1457563886477793
+          },
+          "mutual_gate": {
+            "accuracy": 0.67822265625,
+            "log_loss": 0.9740845924916604
+          },
+          "constant_mix": {
+            "accuracy": 0.67822265625,
+            "log_loss": 0.9740845924916604
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.9409,
+      "seed": 35,
+      "gap_gate": [
+        6.341005791909993e-05,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.744140625,
+          "mutual_agreement": 0.9404296875,
+          "gap_gate_pair_weight": 0.9539767051633987,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.83837890625,
+            "log_loss": 0.4823852228308064
+          },
+          "learned_pair": {
+            "accuracy": 0.8720703125,
+            "log_loss": 0.232124689872877
+          },
+          "gap_gate": {
+            "accuracy": 0.87890625,
+            "log_loss": 0.2348528898395298
+          },
+          "mutual_gate": {
+            "accuracy": 0.9140625,
+            "log_loss": 0.20035005924611404
+          },
+          "constant_mix": {
+            "accuracy": 0.9140625,
+            "log_loss": 0.20035005924611404
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.4013671875,
+          "mutual_agreement": 0.99169921875,
+          "gap_gate_pair_weight": 0.9656577882235808,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.53857421875
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.77587890625,
+            "log_loss": 0.7340257324633801
+          },
+          "learned_pair": {
+            "accuracy": 0.7021484375,
+            "log_loss": 0.8666072368604845
+          },
+          "gap_gate": {
+            "accuracy": 0.70849609375,
+            "log_loss": 0.8524165926491546
+          },
+          "mutual_gate": {
+            "accuracy": 0.78125,
+            "log_loss": 0.68094457698723
+          },
+          "constant_mix": {
+            "accuracy": 0.78125,
+            "log_loss": 0.68094457698723
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.35,
+      "seed": 36,
+      "gap_gate": [
+        0.0002038010279648006,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.06201171875,
+          "mutual_agreement": 0.7626953125,
+          "gap_gate_pair_weight": 0.8785078807620721,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.623046875,
+            "log_loss": 1.256141176866292
+          },
+          "learned_pair": {
+            "accuracy": 0.5673828125,
+            "log_loss": 0.770280098248664
+          },
+          "gap_gate": {
+            "accuracy": 0.57177734375,
+            "log_loss": 0.8048557544376226
+          },
+          "mutual_gate": {
+            "accuracy": 0.603515625,
+            "log_loss": 0.7627229747392033
+          },
+          "constant_mix": {
+            "accuracy": 0.603515625,
+            "log_loss": 0.7627229747392033
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.0185546875,
+          "mutual_agreement": 0.96044921875,
+          "gap_gate_pair_weight": 0.9638467304056633,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.81787109375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.59130859375,
+            "log_loss": 1.573603404015668
+          },
+          "learned_pair": {
+            "accuracy": 0.521484375,
+            "log_loss": 1.3554154572511385
+          },
+          "gap_gate": {
+            "accuracy": 0.53076171875,
+            "log_loss": 1.3539687668346707
+          },
+          "mutual_gate": {
+            "accuracy": 0.55419921875,
+            "log_loss": 1.2883384754429754
+          },
+          "constant_mix": {
+            "accuracy": 0.55419921875,
+            "log_loss": 1.2883384754429754
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.5,
+      "seed": 36,
+      "gap_gate": [
+        0.0002038010279648006,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.171875,
+          "mutual_agreement": 0.7822265625,
+          "gap_gate_pair_weight": 0.8902624158045285,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.669921875,
+            "log_loss": 1.0768403293843385
+          },
+          "learned_pair": {
+            "accuracy": 0.62255859375,
+            "log_loss": 0.6829725616629401
+          },
+          "gap_gate": {
+            "accuracy": 0.63037109375,
+            "log_loss": 0.716521846918439
+          },
+          "mutual_gate": {
+            "accuracy": 0.666015625,
+            "log_loss": 0.658570553342679
+          },
+          "constant_mix": {
+            "accuracy": 0.666015625,
+            "log_loss": 0.658570553342679
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.05419921875,
+          "mutual_agreement": 0.96484375,
+          "gap_gate_pair_weight": 0.9660171994194684,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.794921875
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.6396484375,
+            "log_loss": 1.3690624493488446
+          },
+          "learned_pair": {
+            "accuracy": 0.5380859375,
+            "log_loss": 1.3171647786934277
+          },
+          "gap_gate": {
+            "accuracy": 0.548828125,
+            "log_loss": 1.3115214835263993
+          },
+          "mutual_gate": {
+            "accuracy": 0.58984375,
+            "log_loss": 1.199150854516836
+          },
+          "constant_mix": {
+            "accuracy": 0.58984375,
+            "log_loss": 1.199150854516836
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.75,
+      "seed": 36,
+      "gap_gate": [
+        0.0002038010279648006,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.47900390625,
+          "mutual_agreement": 0.86474609375,
+          "gap_gate_pair_weight": 0.9194830568735028,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.76904296875,
+            "log_loss": 0.7167293550497094
+          },
+          "learned_pair": {
+            "accuracy": 0.7666015625,
+            "log_loss": 0.44576484892020873
+          },
+          "gap_gate": {
+            "accuracy": 0.77197265625,
+            "log_loss": 0.4609160759032349
+          },
+          "mutual_gate": {
+            "accuracy": 0.80224609375,
+            "log_loss": 0.4040387257858019
+          },
+          "constant_mix": {
+            "accuracy": 0.80224609375,
+            "log_loss": 0.4040387257858019
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.2099609375,
+          "mutual_agreement": 0.9755859375,
+          "gap_gate_pair_weight": 0.9650402138749996,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.68994140625
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.7373046875,
+            "log_loss": 0.9500104664143627
+          },
+          "learned_pair": {
+            "accuracy": 0.61279296875,
+            "log_loss": 1.142877002396687
+          },
+          "gap_gate": {
+            "accuracy": 0.62109375,
+            "log_loss": 1.1364823459598683
+          },
+          "mutual_gate": {
+            "accuracy": 0.6884765625,
+            "log_loss": 0.954199208743549
+          },
+          "constant_mix": {
+            "accuracy": 0.6884765625,
+            "log_loss": 0.954199208743549
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.9409,
+      "seed": 36,
+      "gap_gate": [
+        0.0002038010279648006,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.74072265625,
+          "mutual_agreement": 0.94189453125,
+          "gap_gate_pair_weight": 0.9518980837358413,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.83203125,
+            "log_loss": 0.48880119972630304
+          },
+          "learned_pair": {
+            "accuracy": 0.8720703125,
+            "log_loss": 0.23953071265852055
+          },
+          "gap_gate": {
+            "accuracy": 0.87744140625,
+            "log_loss": 0.24040425656962325
+          },
+          "mutual_gate": {
+            "accuracy": 0.904296875,
+            "log_loss": 0.2085842250586597
+          },
+          "constant_mix": {
+            "accuracy": 0.904296875,
+            "log_loss": 0.2085842250586597
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.40283203125,
+          "mutual_agreement": 0.98681640625,
+          "gap_gate_pair_weight": 0.9702348700203629,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.54296875
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.7958984375,
+            "log_loss": 0.6933300466698998
+          },
+          "learned_pair": {
+            "accuracy": 0.7099609375,
+            "log_loss": 0.8670023353153922
+          },
+          "gap_gate": {
+            "accuracy": 0.7158203125,
+            "log_loss": 0.8598837749845355
+          },
+          "mutual_gate": {
+            "accuracy": 0.79052734375,
+            "log_loss": 0.677902732794746
+          },
+          "constant_mix": {
+            "accuracy": 0.79052734375,
+            "log_loss": 0.677902732794746
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.35,
+      "seed": 37,
+      "gap_gate": [
+        0.00031958339968696237,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.0595703125,
+          "mutual_agreement": 0.72265625,
+          "gap_gate_pair_weight": 0.8777068598413962,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.60107421875,
+            "log_loss": 1.1962267998256975
+          },
+          "learned_pair": {
+            "accuracy": 0.56640625,
+            "log_loss": 0.7871933854719365
+          },
+          "gap_gate": {
+            "accuracy": 0.572265625,
+            "log_loss": 0.8081395252919104
+          },
+          "mutual_gate": {
+            "accuracy": 0.60791015625,
+            "log_loss": 0.7784221131414182
+          },
+          "constant_mix": {
+            "accuracy": 0.60791015625,
+            "log_loss": 0.7784221131414182
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.01904296875,
+          "mutual_agreement": 0.9521484375,
+          "gap_gate_pair_weight": 0.9635990806701216,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.787109375
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.57421875,
+            "log_loss": 1.5372419843254739
+          },
+          "learned_pair": {
+            "accuracy": 0.51513671875,
+            "log_loss": 1.357512695323856
+          },
+          "gap_gate": {
+            "accuracy": 0.5166015625,
+            "log_loss": 1.362451306732851
+          },
+          "mutual_gate": {
+            "accuracy": 0.5556640625,
+            "log_loss": 1.2927627118067238
+          },
+          "constant_mix": {
+            "accuracy": 0.5556640625,
+            "log_loss": 1.2927627118067238
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.5,
+      "seed": 37,
+      "gap_gate": [
+        0.00031958339968696237,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.16162109375,
+          "mutual_agreement": 0.73583984375,
+          "gap_gate_pair_weight": 0.8860187064214529,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.64794921875,
+            "log_loss": 1.0336431134441326
+          },
+          "learned_pair": {
+            "accuracy": 0.611328125,
+            "log_loss": 0.7114271535095962
+          },
+          "gap_gate": {
+            "accuracy": 0.62841796875,
+            "log_loss": 0.7186241017707172
+          },
+          "mutual_gate": {
+            "accuracy": 0.662109375,
+            "log_loss": 0.6809560556110243
+          },
+          "constant_mix": {
+            "accuracy": 0.662109375,
+            "log_loss": 0.6809560556110243
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.05908203125,
+          "mutual_agreement": 0.95263671875,
+          "gap_gate_pair_weight": 0.961647234863733,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.76806640625
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.61474609375,
+            "log_loss": 1.3551573740903726
+          },
+          "learned_pair": {
+            "accuracy": 0.53857421875,
+            "log_loss": 1.308133170326882
+          },
+          "gap_gate": {
+            "accuracy": 0.54052734375,
+            "log_loss": 1.3049805314049259
+          },
+          "mutual_gate": {
+            "accuracy": 0.59423828125,
+            "log_loss": 1.2053199437770943
+          },
+          "constant_mix": {
+            "accuracy": 0.59423828125,
+            "log_loss": 1.2053199437770943
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.75,
+      "seed": 37,
+      "gap_gate": [
+        0.00031958339968696237,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.48193359375,
+          "mutual_agreement": 0.84619140625,
+          "gap_gate_pair_weight": 0.91761943453497,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.7509765625,
+            "log_loss": 0.7006896650029206
+          },
+          "learned_pair": {
+            "accuracy": 0.7548828125,
+            "log_loss": 0.45887205160134525
+          },
+          "gap_gate": {
+            "accuracy": 0.76513671875,
+            "log_loss": 0.4524211148689375
+          },
+          "mutual_gate": {
+            "accuracy": 0.794921875,
+            "log_loss": 0.421121707573721
+          },
+          "constant_mix": {
+            "accuracy": 0.794921875,
+            "log_loss": 0.421121707573721
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.21875,
+          "mutual_agreement": 0.97119140625,
+          "gap_gate_pair_weight": 0.9669461535157211,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.6650390625
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.71240234375,
+            "log_loss": 0.9717239801733434
+          },
+          "learned_pair": {
+            "accuracy": 0.6162109375,
+            "log_loss": 1.1046718276258485
+          },
+          "gap_gate": {
+            "accuracy": 0.6181640625,
+            "log_loss": 1.1025529357873602
+          },
+          "mutual_gate": {
+            "accuracy": 0.7001953125,
+            "log_loss": 0.9490444969634098
+          },
+          "constant_mix": {
+            "accuracy": 0.7001953125,
+            "log_loss": 0.9490444969634098
+          }
+        }
+      }
+    },
+    {
+      "train_correlation": 0.9409,
+      "eval_correlation": 0.9409,
+      "seed": 37,
+      "gap_gate": [
+        0.00031958339968696237,
+        0.1
+      ],
+      "mutual_gate": [
+        0.75,
+        0.75
+      ],
+      "constant_pair_weight": 0.75,
+      "control": {
+        "selection": {
+          "planted_pair_recovery": 0.72216796875,
+          "mutual_agreement": 0.931640625,
+          "gap_gate_pair_weight": 0.9472186981960533,
+          "mutual_gate_pair_weight": 0.75
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.82763671875,
+            "log_loss": 0.48914608763626277
+          },
+          "learned_pair": {
+            "accuracy": 0.86767578125,
+            "log_loss": 0.25777170993736037
+          },
+          "gap_gate": {
+            "accuracy": 0.8740234375,
+            "log_loss": 0.25411732605090365
+          },
+          "mutual_gate": {
+            "accuracy": 0.8994140625,
+            "log_loss": 0.22885285059374505
+          },
+          "constant_mix": {
+            "accuracy": 0.8994140625,
+            "log_loss": 0.22885285059374505
+          }
+        }
+      },
+      "decoy": {
+        "selection": {
+          "planted_pair_recovery": 0.40185546875,
+          "mutual_agreement": 0.9853515625,
+          "gap_gate_pair_weight": 0.9665483929560992,
+          "mutual_gate_pair_weight": 0.75,
+          "decoy_pair_selected": 0.52783203125
+        },
+        "metrics": {
+          "uniform": {
+            "accuracy": 0.76953125,
+            "log_loss": 0.7210958679140391
+          },
+          "learned_pair": {
+            "accuracy": 0.70458984375,
+            "log_loss": 0.8714554734099929
+          },
+          "gap_gate": {
+            "accuracy": 0.70751953125,
+            "log_loss": 0.8581627150399
+          },
+          "mutual_gate": {
+            "accuracy": 0.78173828125,
+            "log_loss": 0.7017088963907925
+          },
+          "constant_mix": {
+            "accuracy": 0.78173828125,
+            "log_loss": 0.7017088963907925
+          }
+        }
+      }
+    }
+  ]
+}

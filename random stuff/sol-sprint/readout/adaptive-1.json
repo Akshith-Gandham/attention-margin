@@ -1,0 +1,508 @@
+{
+  "seeds": [
+    70,
+    71,
+    72,
+    73
+  ],
+  "train": 4096,
+  "eval": 2048,
+  "rows": [
+    {
+      "correlation": 0.75,
+      "seed": 70,
+      "metrics": {
+        "random": {
+          "intact": {
+            "accuracy": 0.53857421875,
+            "log_loss": 0.8998444361986089
+          },
+          "break_partner_key": {
+            "accuracy": 0.54541015625,
+            "log_loss": 0.8830955776552618
+          },
+          "move_cue": {
+            "accuracy": 0.54296875,
+            "log_loss": 0.8985185573406298
+          }
+        },
+        "identity": {
+          "intact": {
+            "accuracy": 0.884765625,
+            "log_loss": 0.5938226174255683
+          },
+          "break_partner_key": {
+            "accuracy": 0.54150390625,
+            "log_loss": 4.3152711205129695
+          },
+          "move_cue": {
+            "accuracy": 0.50439453125,
+            "log_loss": 5.948621046222226
+          }
+        },
+        "whitened": {
+          "intact": {
+            "accuracy": 0.88427734375,
+            "log_loss": 0.5859835777925742
+          },
+          "break_partner_key": {
+            "accuracy": 0.54150390625,
+            "log_loss": 4.228354214306842
+          },
+          "move_cue": {
+            "accuracy": 0.501953125,
+            "log_loss": 5.821489889608829
+          }
+        },
+        "known_keys": {
+          "intact": {
+            "accuracy": 0.880859375,
+            "log_loss": 0.6305098083327018
+          },
+          "break_partner_key": {
+            "accuracy": 0.5439453125,
+            "log_loss": 4.005334753864412
+          },
+          "move_cue": {
+            "accuracy": 0.50244140625,
+            "log_loss": 5.370145666242785
+          }
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 71,
+      "metrics": {
+        "random": {
+          "intact": {
+            "accuracy": 0.8603515625,
+            "log_loss": 0.438019093911752
+          },
+          "break_partner_key": {
+            "accuracy": 0.53173828125,
+            "log_loss": 1.9096454486491332
+          },
+          "move_cue": {
+            "accuracy": 0.5087890625,
+            "log_loss": 2.8402446354807456
+          }
+        },
+        "identity": {
+          "intact": {
+            "accuracy": 0.8779296875,
+            "log_loss": 0.6446110883705513
+          },
+          "break_partner_key": {
+            "accuracy": 0.52392578125,
+            "log_loss": 4.149089225061535
+          },
+          "move_cue": {
+            "accuracy": 0.5205078125,
+            "log_loss": 5.659291347906164
+          }
+        },
+        "whitened": {
+          "intact": {
+            "accuracy": 0.87890625,
+            "log_loss": 0.703441636326267
+          },
+          "break_partner_key": {
+            "accuracy": 0.52880859375,
+            "log_loss": 4.362241772828812
+          },
+          "move_cue": {
+            "accuracy": 0.52197265625,
+            "log_loss": 5.8896800641180285
+          }
+        },
+        "known_keys": {
+          "intact": {
+            "accuracy": 0.8720703125,
+            "log_loss": 0.7001792740019551
+          },
+          "break_partner_key": {
+            "accuracy": 0.5234375,
+            "log_loss": 4.283099497650819
+          },
+          "move_cue": {
+            "accuracy": 0.5263671875,
+            "log_loss": 5.618406081707306
+          }
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 72,
+      "metrics": {
+        "random": {
+          "intact": {
+            "accuracy": 0.57861328125,
+            "log_loss": 0.8981138278035248
+          },
+          "break_partner_key": {
+            "accuracy": 0.54931640625,
+            "log_loss": 0.9672701941356965
+          },
+          "move_cue": {
+            "accuracy": 0.548828125,
+            "log_loss": 0.9535615433772785
+          }
+        },
+        "identity": {
+          "intact": {
+            "accuracy": 0.88623046875,
+            "log_loss": 0.6705196006228409
+          },
+          "break_partner_key": {
+            "accuracy": 0.53466796875,
+            "log_loss": 3.9907127201207078
+          },
+          "move_cue": {
+            "accuracy": 0.4970703125,
+            "log_loss": 5.584274895035839
+          }
+        },
+        "whitened": {
+          "intact": {
+            "accuracy": 0.88525390625,
+            "log_loss": 0.7055565890582508
+          },
+          "break_partner_key": {
+            "accuracy": 0.53271484375,
+            "log_loss": 4.1616898435698815
+          },
+          "move_cue": {
+            "accuracy": 0.5029296875,
+            "log_loss": 5.799875461398421
+          }
+        },
+        "known_keys": {
+          "intact": {
+            "accuracy": 0.865234375,
+            "log_loss": 0.9191616672650333
+          },
+          "break_partner_key": {
+            "accuracy": 0.54150390625,
+            "log_loss": 4.601797958365556
+          },
+          "move_cue": {
+            "accuracy": 0.51025390625,
+            "log_loss": 6.274643652530566
+          }
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 73,
+      "metrics": {
+        "random": {
+          "intact": {
+            "accuracy": 0.8828125,
+            "log_loss": 0.4045878235038908
+          },
+          "break_partner_key": {
+            "accuracy": 0.5224609375,
+            "log_loss": 2.2290256719306365
+          },
+          "move_cue": {
+            "accuracy": 0.48681640625,
+            "log_loss": 3.7603221208834423
+          }
+        },
+        "identity": {
+          "intact": {
+            "accuracy": 0.88623046875,
+            "log_loss": 0.7123252362344216
+          },
+          "break_partner_key": {
+            "accuracy": 0.54541015625,
+            "log_loss": 4.412769582906051
+          },
+          "move_cue": {
+            "accuracy": 0.50146484375,
+            "log_loss": 6.072963764690709
+          }
+        },
+        "whitened": {
+          "intact": {
+            "accuracy": 0.88623046875,
+            "log_loss": 0.7420144092922853
+          },
+          "break_partner_key": {
+            "accuracy": 0.54736328125,
+            "log_loss": 4.5877473659071955
+          },
+          "move_cue": {
+            "accuracy": 0.50048828125,
+            "log_loss": 6.289100210288571
+          }
+        },
+        "known_keys": {
+          "intact": {
+            "accuracy": 0.8681640625,
+            "log_loss": 0.7869433584775775
+          },
+          "break_partner_key": {
+            "accuracy": 0.53515625,
+            "log_loss": 4.601283117815542
+          },
+          "move_cue": {
+            "accuracy": 0.50341796875,
+            "log_loss": 6.0780165652054485
+          }
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 70,
+      "metrics": {
+        "random": {
+          "intact": {
+            "accuracy": 0.53662109375,
+            "log_loss": 0.9243027417506982
+          },
+          "break_partner_key": {
+            "accuracy": 0.52587890625,
+            "log_loss": 0.942152476993944
+          },
+          "move_cue": {
+            "accuracy": 0.52392578125,
+            "log_loss": 0.9412780614707645
+          }
+        },
+        "identity": {
+          "intact": {
+            "accuracy": 0.9306640625,
+            "log_loss": 0.3516787174443876
+          },
+          "break_partner_key": {
+            "accuracy": 0.53662109375,
+            "log_loss": 4.684109764898973
+          },
+          "move_cue": {
+            "accuracy": 0.50390625,
+            "log_loss": 6.7340658260469795
+          }
+        },
+        "whitened": {
+          "intact": {
+            "accuracy": 0.92822265625,
+            "log_loss": 0.3462565325871119
+          },
+          "break_partner_key": {
+            "accuracy": 0.53955078125,
+            "log_loss": 4.800202991264845
+          },
+          "move_cue": {
+            "accuracy": 0.50341796875,
+            "log_loss": 6.863163524054815
+          }
+        },
+        "known_keys": {
+          "intact": {
+            "accuracy": 0.921875,
+            "log_loss": 0.39018545628973034
+          },
+          "break_partner_key": {
+            "accuracy": 0.546875,
+            "log_loss": 4.988248937916785
+          },
+          "move_cue": {
+            "accuracy": 0.50830078125,
+            "log_loss": 6.822111734693969
+          }
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 71,
+      "metrics": {
+        "random": {
+          "intact": {
+            "accuracy": 0.93896484375,
+            "log_loss": 0.2945084638586086
+          },
+          "break_partner_key": {
+            "accuracy": 0.5263671875,
+            "log_loss": 4.240227346436435
+          },
+          "move_cue": {
+            "accuracy": 0.5146484375,
+            "log_loss": 6.653065866393927
+          }
+        },
+        "identity": {
+          "intact": {
+            "accuracy": 0.9287109375,
+            "log_loss": 0.3415998485752706
+          },
+          "break_partner_key": {
+            "accuracy": 0.52734375,
+            "log_loss": 4.990051301005597
+          },
+          "move_cue": {
+            "accuracy": 0.525390625,
+            "log_loss": 6.722348808048456
+          }
+        },
+        "whitened": {
+          "intact": {
+            "accuracy": 0.92724609375,
+            "log_loss": 0.35143089518693343
+          },
+          "break_partner_key": {
+            "accuracy": 0.52197265625,
+            "log_loss": 4.991189638856081
+          },
+          "move_cue": {
+            "accuracy": 0.5234375,
+            "log_loss": 6.748658592707802
+          }
+        },
+        "known_keys": {
+          "intact": {
+            "accuracy": 0.9189453125,
+            "log_loss": 0.434299079078545
+          },
+          "break_partner_key": {
+            "accuracy": 0.5400390625,
+            "log_loss": 5.046842497973363
+          },
+          "move_cue": {
+            "accuracy": 0.5283203125,
+            "log_loss": 6.429247474933421
+          }
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 72,
+      "metrics": {
+        "random": {
+          "intact": {
+            "accuracy": 0.9345703125,
+            "log_loss": 0.28878495478639143
+          },
+          "break_partner_key": {
+            "accuracy": 0.53662109375,
+            "log_loss": 3.6835748388826968
+          },
+          "move_cue": {
+            "accuracy": 0.5,
+            "log_loss": 6.361317211293044
+          }
+        },
+        "identity": {
+          "intact": {
+            "accuracy": 0.91796875,
+            "log_loss": 0.437566495685413
+          },
+          "break_partner_key": {
+            "accuracy": 0.5234375,
+            "log_loss": 4.85398948074802
+          },
+          "move_cue": {
+            "accuracy": 0.5029296875,
+            "log_loss": 6.648919928791776
+          }
+        },
+        "whitened": {
+          "intact": {
+            "accuracy": 0.91796875,
+            "log_loss": 0.44804682990410627
+          },
+          "break_partner_key": {
+            "accuracy": 0.52978515625,
+            "log_loss": 4.846141307909994
+          },
+          "move_cue": {
+            "accuracy": 0.501953125,
+            "log_loss": 6.642149041587991
+          }
+        },
+        "known_keys": {
+          "intact": {
+            "accuracy": 0.9130859375,
+            "log_loss": 0.4738013029925493
+          },
+          "break_partner_key": {
+            "accuracy": 0.53125,
+            "log_loss": 4.779441942503707
+          },
+          "move_cue": {
+            "accuracy": 0.5,
+            "log_loss": 6.555162010470845
+          }
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 73,
+      "metrics": {
+        "random": {
+          "intact": {
+            "accuracy": 0.93017578125,
+            "log_loss": 0.3442483113650595
+          },
+          "break_partner_key": {
+            "accuracy": 0.5263671875,
+            "log_loss": 4.333498299848061
+          },
+          "move_cue": {
+            "accuracy": 0.49853515625,
+            "log_loss": 7.2050672332453525
+          }
+        },
+        "identity": {
+          "intact": {
+            "accuracy": 0.921875,
+            "log_loss": 0.42143310877702056
+          },
+          "break_partner_key": {
+            "accuracy": 0.54345703125,
+            "log_loss": 4.687270215613337
+          },
+          "move_cue": {
+            "accuracy": 0.50048828125,
+            "log_loss": 7.044055390930054
+          }
+        },
+        "whitened": {
+          "intact": {
+            "accuracy": 0.92333984375,
+            "log_loss": 0.41843606124117744
+          },
+          "break_partner_key": {
+            "accuracy": 0.54638671875,
+            "log_loss": 4.657543824244636
+          },
+          "move_cue": {
+            "accuracy": 0.4970703125,
+            "log_loss": 6.958738601004023
+          }
+        },
+        "known_keys": {
+          "intact": {
+            "accuracy": 0.91650390625,
+            "log_loss": 0.4326051834209811
+          },
+          "break_partner_key": {
+            "accuracy": 0.53466796875,
+            "log_loss": 4.902761583831781
+          },
+          "move_cue": {
+            "accuracy": 0.50927734375,
+            "log_loss": 6.974350322323257
+          }
+        }
+      }
+    }
+  ]
+}

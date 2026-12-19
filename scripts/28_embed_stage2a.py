@@ -1,3 +1,4 @@
+import argparse
 import io
 import json
 import time
@@ -9,7 +10,11 @@ import pandas as pd
 import torch
 from transformers import AutoModel, AutoTokenizer
 
-torch.set_num_threads(8)
+ap = argparse.ArgumentParser()
+ap.add_argument("--encoder", choices=("E0", "E1", "E2"))
+ap.add_argument("--threads", type=int, default=8)
+args = ap.parse_args()
+torch.set_num_threads(args.threads)
 ROOT = Path("cache/stage2a")
 OUT = ROOT / "emb"
 OUT.mkdir(exist_ok=True)
@@ -70,6 +75,8 @@ data = load_texts()
 info = {}
 t0 = time.time()
 for enc_name, repo, static in (("E1", "sentence-transformers__all-MiniLM-L6-v2", False), ("E2", "ProsusAI__finbert", False), ("E0", "sentence-transformers__all-MiniLM-L6-v2", True)):
+    if args.encoder is not None and enc_name != args.encoder:
+        continue
     path = ROOT / repo
     tok = AutoTokenizer.from_pretrained(path)
     model = AutoModel.from_pretrained(path).eval()
@@ -79,4 +86,5 @@ for enc_name, repo, static in (("E1", "sentence-transformers__all-MiniLM-L6-v2",
             np.savez(OUT / f"{enc_name}_{ds}_{sp}.npz", X=X, M=M, y=y)
             info[f"{enc_name}_{ds}_{sp}"] = {"n": len(y), "pos": int((y > 0).sum()), "mean_len": float(M.sum(1).mean())}
             print(enc_name, ds, sp, len(y), round(time.time() - t0), flush=True)
-json.dump(info, open(OUT / "info.json", "w"), indent=1)
+info_name = f"info-{args.encoder}.json" if args.encoder else "info.json"
+(OUT / info_name).write_text(json.dumps(info, indent=1))

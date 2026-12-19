@@ -6,15 +6,19 @@
 
 ### Stage 4a · Does depth help with distractors?
 
+The 24 development and 24 diagnostic jobs have completed. The diagnostic shows coherent 64-token blocks raise loss across all arms and cells, with often larger penalties for SA2 and broadcast. The once-only held-out array is 22/24 complete, with two shards running; its score job is dependency-pending. This one-seed development readout is not the registered comparison. [Live snapshot and diagnostic values](SOL_SPRINT_STATUS.md)
+
 Stage 4-0 cleared its continuation criterion. Within-sentence nearest-neighbor affinity distinguished native tokens from distractors in all six contextual settings on development data. The top-32 gate met the clean-performance target in two settings, short of the required four. [Development result](../results/stage4_knn_dev.json)
 
-1. Build the residual, rank-32 SA2 model and the parameter-matched broadcast control alongside mean pooling (M1) and one-layer attention (M2).
-2. Use the registered equal tuning budget on development data. Score once on MiniLM/SST-2, FinBERT/SST-2, and FinBERT/Twitter Financial News at zero label noise, both with and without 64 distractors. The other three settings were exposed during earlier exploration.
-3. Report P-4a1–P-4a3 and the broadcast comparison. Stop pursuing depth rescue if P-4a1 misses. A successful depth result and a matched broadcast comparison are required before carrying the claim into finance. [Stage 4 protocol](../HYPOTHESES.md#amendment-21-2026-12-17-night-stage-4-specified-step-4-0-training-free-knn-check-fixed-before-it-is-run)
+1. Let the final two held-out shards complete; do not launch another held-out pass.
+2. Apply P-4a1–P-4a3 with the registered interval and threshold rules, then report the broadcast comparison.
+3. Stop pursuing depth rescue if P-4a1 misses. A successful depth result and a matched broadcast comparison are required before carrying the claim into finance. [Stage 4 protocol](../HYPOTHESES.md#amendment-21-2026-12-17-night-stage-4-specified-step-4-0-training-free-knn-check-fixed-before-it-is-run)
 
 ### Stage 2A · Close out text selectability
 
-The attention results are scored. P-S1–S3 are pending in the repository record. Use Amendments 18 and 18a for the batch grid, ridge score direction, and LP settings. Check for an existing run before launching another. Compare real tokens against isotropic Gaussian, covariance-matched Gaussian, and permuted-label controls. The scorer provides the contrasts, which still need to be evaluated against the registered thresholds. Record the full score and verdicts in a results addendum. [Protocol and amendments](../HYPOTHESES.md#amendment-18-2026-12-16-stage-2a-frozen-text-embeddings-written-before-any-download-or-code) · [Selectability runner](../scripts/33_stage2a_select.py) · [Scorer](../scripts/35_score_stage2a.py)
+Sol array 4586434 has 3/9 tasks complete and 6 running; its score job waits on the array. Check [live status](SOL_SPRINT_STATUS.md) before estimating or submitting more work.
+
+The attention results are scored. P-S1–P-S3 await the in-progress run. Use Amendments 18 and 18a for the batch grid, ridge score direction, and LP settings. Compare real tokens against isotropic Gaussian, covariance-matched Gaussian, and permuted-label controls. The scorer provides the contrasts, which still need evaluation against the registered thresholds. Record the full score and verdicts in a results addendum. [Protocol and amendments](../HYPOTHESES.md#amendment-18-2026-12-16-stage-2a-frozen-text-embeddings-written-before-any-download-or-code) · [Selectability runner](../scripts/33_stage2a_select.py) · [Scorer](../scripts/35_score_stage2a.py)
 
 The separate December 15 local Stage 2A protocol remains in the log. The reported six-cell study uses the December 16 protocol. [Local protocol](../HYPOTHESES.md#amendment-17-local-protocol-2026-12-15-stage-2a-frozen-embedding-tasks-selectability-test-with-permutation-null)
 

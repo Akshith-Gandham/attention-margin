@@ -32,7 +32,6 @@ ap.add_argument("--workers", type=int, default=12)
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--out", required=True)
 ap.add_argument("--loss_out", default="")
-args = ap.parse_args()
 ARMS = ["M1", "M2", "M3", "M4"]
 LRS, WDS, CAPS = (1e-3, 3e-3, 1e-2), (0.0, 1e-3), (5, 15, 40)
 BS = 256
@@ -40,8 +39,8 @@ T0 = 32
 _C = {}
 
 
-def load(enc, ds, sp):
-    base = Path(args.emb) / f"{enc}_{ds}_{sp}"
+def load(enc, ds, sp, emb=None):
+    base = Path(emb if emb is not None else args.emb) / f"{enc}_{ds}_{sp}"
     return [np.load(f"{base}_{n}.npy", mmap_mode="r") for n in ("X", "M", "y", "pool")]
 
 
@@ -53,8 +52,8 @@ def flip(y, q, seed):
 
 
 class Split:
-    def __init__(self, enc, ds, sp, k, mu, sd, seed):
-        self.X, self.M, y, self.pool = load(enc, ds, sp)
+    def __init__(self, enc, ds, sp, k, mu, sd, seed, emb=None):
+        self.X, self.M, y, self.pool = load(enc, ds, sp, emb)
         self.y = np.asarray(y, dtype=np.float32)
         self.k = k
         self.mu = torch.from_numpy(mu)
@@ -105,21 +104,24 @@ def logloss_vec(z, y):
 
 def predict(net, sp, with_mass=False):
     net.eval()
+    device = next(net.parameters()).device
     out, mass = [], []
     with torch.no_grad():
         for i in range(0, len(sp.y), 512):
             idx = np.arange(i, min(i + 512, len(sp.y)))
             X, M, _ = sp.batch(idx)
-            out.append(net(X, M).numpy().astype(np.float64))
+            X, M = X.to(device), M.to(device)
+            out.append(net(X, M).cpu().numpy().astype(np.float64))
             if with_mass:
-                mass.append(net.weights(X, M).max(1).values.numpy())
+                mass.append(net.weights(X, M).max(1).values.cpu().numpy())
     z = np.concatenate(out)
     return (z, np.concatenate(mass)) if with_mass else z
 
 
-def fit(arm, lr, wd, tr, ytr, seed, epochs=None, va=None, patience=5, cap=40):
+def fit(arm, lr, wd, tr, ytr, seed, epochs=None, va=None, patience=5, cap=40,
+        model=Net, device="cpu"):
     torch.manual_seed(seed)
-    net = Net(arm, tr.X.shape[2])
+    net = model(arm, tr.X.shape[2]).to(device)
     opt = torch.optim.Adam(net.parameters(), lr=lr, weight_decay=wd)
     yt = torch.from_numpy(ytr)
     g = torch.Generator().manual_seed(seed)
@@ -129,7 +131,7 @@ def fit(arm, lr, wd, tr, ytr, seed, epochs=None, va=None, patience=5, cap=40):
         perm = torch.randperm(len(yt), generator=g)
         for i in range(0, len(perm), BS):
             X, M, b = tr.batch(perm[i:i + BS].numpy())
-            loss = nn.functional.softplus(-yt[b] * net(X, M)).mean()
+            loss = nn.functional.softplus(-yt[b].to(device) * net(X.to(device), M.to(device))).mean()
             opt.zero_grad()
             loss.backward()
             opt.step()
@@ -146,12 +148,12 @@ def fit(arm, lr, wd, tr, ytr, seed, epochs=None, va=None, patience=5, cap=40):
 _MOM = {}
 
 
-def moments(enc, ds):
-    if (enc, ds) not in _MOM:
-        pool = load(enc, ds, "train")[3]
+def moments(enc, ds, emb=None):
+    if (enc, ds, emb) not in _MOM:
+        pool = load(enc, ds, "train", emb)[3]
         t = np.asarray(pool[::max(1, len(pool) // 200000)]).astype(np.float32)
-        _MOM[(enc, ds)] = (t.mean(0), t.std(0) + 1e-6)
-    return _MOM[(enc, ds)]
+        _MOM[(enc, ds, emb)] = (t.mean(0), t.std(0) + 1e-6)
+    return _MOM[(enc, ds, emb)]
 
 
 _CELL = {}
@@ -206,6 +208,9 @@ def job_test(j):
 def init_worker():
     torch.set_num_threads(1)
 
+
+if __name__ in {"__main__", "__mp_main__"}:
+    args = ap.parse_args()
 
 if __name__ == "__main__":
     t0 = time.time()

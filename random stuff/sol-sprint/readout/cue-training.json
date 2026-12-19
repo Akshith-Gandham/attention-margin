@@ -1,0 +1,3607 @@
+{
+  "config": {
+    "training_examples": 4096,
+    "evaluation_examples": 2048,
+    "epochs": 25,
+    "seeds": [
+      40,
+      41,
+      42,
+      43
+    ],
+    "cue_levels": [
+      0.0,
+      0.5,
+      1.5,
+      3.0
+    ],
+    "training_seed_offset": 5000,
+    "evaluation_seed_offset": 12000
+  },
+  "rows": [
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 0.0,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.517578125,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.01953125,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.72314453125,
+          "log_loss": 0.5575264396930525
+        },
+        "learned_pair": {
+          "accuracy": 0.7666015625,
+          "log_loss": 0.49035719303531566
+        },
+        "original": {
+          "accuracy": 0.6318359375,
+          "log_loss": 1.1798495054244995
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.53759765625,
+          "log_loss": 0.8688417673110962
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 0.0,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.28466796875,
+      "decoy_pair_selected": 0.576171875,
+      "cue_pair_recovery": 0.02197265625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.705078125,
+          "log_loss": 0.5851727474791775
+        },
+        "learned_pair": {
+          "accuracy": 0.64892578125,
+          "log_loss": 0.821502600991931
+        },
+        "original": {
+          "accuracy": 0.61328125,
+          "log_loss": 1.380936622619629
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.5322265625,
+          "log_loss": 0.8683550357818604
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 0.5,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.5302734375,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.06005859375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.72314453125,
+          "log_loss": 0.5536914095615726
+        },
+        "learned_pair": {
+          "accuracy": 0.77783203125,
+          "log_loss": 0.46802870677586494
+        },
+        "original": {
+          "accuracy": 0.705078125,
+          "log_loss": 0.9656175374984741
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.5830078125,
+          "log_loss": 0.7842824459075928
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 0.5,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.2978515625,
+      "decoy_pair_selected": 0.56591796875,
+      "cue_pair_recovery": 0.0615234375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7060546875,
+          "log_loss": 0.5813461420857915
+        },
+        "learned_pair": {
+          "accuracy": 0.65380859375,
+          "log_loss": 0.8067773356518029
+        },
+        "original": {
+          "accuracy": 0.681640625,
+          "log_loss": 1.1394120454788208
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.580078125,
+          "log_loss": 0.7856212854385376
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 1.5,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.6318359375,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.27197265625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.74072265625,
+          "log_loss": 0.5247373347927737
+        },
+        "learned_pair": {
+          "accuracy": 0.8251953125,
+          "log_loss": 0.3789052616712889
+        },
+        "original": {
+          "accuracy": 0.83837890625,
+          "log_loss": 0.5292050242424011
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.7109375,
+          "log_loss": 0.5557284951210022
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 1.5,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.39697265625,
+      "decoy_pair_selected": 0.4970703125,
+      "cue_pair_recovery": 0.2783203125,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.72607421875,
+          "log_loss": 0.5522194727666081
+        },
+        "learned_pair": {
+          "accuracy": 0.7099609375,
+          "log_loss": 0.6969152474798292
+        },
+        "original": {
+          "accuracy": 0.81982421875,
+          "log_loss": 0.6484436988830566
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.716796875,
+          "log_loss": 0.5412741303443909
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 3.0,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.85986328125,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.77734375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7939453125,
+          "log_loss": 0.44741604351641145
+        },
+        "learned_pair": {
+          "accuracy": 0.931640625,
+          "log_loss": 0.18335123651521534
+        },
+        "original": {
+          "accuracy": 0.96044921875,
+          "log_loss": 0.14274248480796814
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.931640625,
+          "log_loss": 0.2210686355829239
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 3.0,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.65771484375,
+      "decoy_pair_selected": 0.29443359375,
+      "cue_pair_recovery": 0.77978515625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7724609375,
+          "log_loss": 0.4737065108731827
+        },
+        "learned_pair": {
+          "accuracy": 0.8349609375,
+          "log_loss": 0.43258915570737017
+        },
+        "original": {
+          "accuracy": 0.95947265625,
+          "log_loss": 0.15076597034931183
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.93310546875,
+          "log_loss": 0.2183399200439453
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 0.0,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.376953125,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.01953125,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.6943359375,
+          "log_loss": 0.6151921672121576
+        },
+        "learned_pair": {
+          "accuracy": 0.724609375,
+          "log_loss": 0.5449809231434987
+        },
+        "original": {
+          "accuracy": 0.6171875,
+          "log_loss": 1.0097606182098389
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.53759765625,
+          "log_loss": 0.8688417673110962
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 0.0,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.23974609375,
+      "decoy_pair_selected": 0.49609375,
+      "cue_pair_recovery": 0.02197265625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.67724609375,
+          "log_loss": 0.6231763727398875
+        },
+        "learned_pair": {
+          "accuracy": 0.64208984375,
+          "log_loss": 0.6660824369758543
+        },
+        "original": {
+          "accuracy": 0.626953125,
+          "log_loss": 1.0625572204589844
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.5322265625,
+          "log_loss": 0.8683550357818604
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 0.5,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.3955078125,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.06005859375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.69580078125,
+          "log_loss": 0.6089793346135706
+        },
+        "learned_pair": {
+          "accuracy": 0.7333984375,
+          "log_loss": 0.5377289865589339
+        },
+        "original": {
+          "accuracy": 0.6630859375,
+          "log_loss": 0.8743810653686523
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.5830078125,
+          "log_loss": 0.7842824459075928
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 0.5,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.2529296875,
+      "decoy_pair_selected": 0.4921875,
+      "cue_pair_recovery": 0.0615234375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.67919921875,
+          "log_loss": 0.616730456943572
+        },
+        "learned_pair": {
+          "accuracy": 0.64306640625,
+          "log_loss": 0.6666435663737804
+        },
+        "original": {
+          "accuracy": 0.66162109375,
+          "log_loss": 0.9287442564964294
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.580078125,
+          "log_loss": 0.7856212854385376
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 1.5,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.51953125,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.27197265625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.73095703125,
+          "log_loss": 0.5642408213134931
+        },
+        "learned_pair": {
+          "accuracy": 0.78369140625,
+          "log_loss": 0.47216505071333037
+        },
+        "original": {
+          "accuracy": 0.79150390625,
+          "log_loss": 0.5317955613136292
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.7109375,
+          "log_loss": 0.5557284951210022
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 1.5,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.37255859375,
+      "decoy_pair_selected": 0.416015625,
+      "cue_pair_recovery": 0.2783203125,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.71142578125,
+          "log_loss": 0.5719292778084724
+        },
+        "learned_pair": {
+          "accuracy": 0.70458984375,
+          "log_loss": 0.59066273013249
+        },
+        "original": {
+          "accuracy": 0.7919921875,
+          "log_loss": 0.5820775032043457
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.716796875,
+          "log_loss": 0.5412741303443909
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 3.0,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.80712890625,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.77734375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.8017578125,
+          "log_loss": 0.45029621844590717
+        },
+        "learned_pair": {
+          "accuracy": 0.912109375,
+          "log_loss": 0.2926714964985395
+        },
+        "original": {
+          "accuracy": 0.94384765625,
+          "log_loss": 0.1492883563041687
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.931640625,
+          "log_loss": 0.2210686355829239
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 3.0,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.69140625,
+      "decoy_pair_selected": 0.22412109375,
+      "cue_pair_recovery": 0.77978515625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.78564453125,
+          "log_loss": 0.4578054521512984
+        },
+        "learned_pair": {
+          "accuracy": 0.8603515625,
+          "log_loss": 0.37419644560346477
+        },
+        "original": {
+          "accuracy": 0.94189453125,
+          "log_loss": 0.15768226981163025
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.93310546875,
+          "log_loss": 0.2183399200439453
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 0.0,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.49755859375,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.01953125,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7158203125,
+          "log_loss": 0.5629487041683745
+        },
+        "learned_pair": {
+          "accuracy": 0.76513671875,
+          "log_loss": 0.4940187242022366
+        },
+        "original": {
+          "accuracy": 0.65234375,
+          "log_loss": 1.2410248517990112
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.52783203125,
+          "log_loss": 0.8605408072471619
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 0.0,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.26318359375,
+      "decoy_pair_selected": 0.5869140625,
+      "cue_pair_recovery": 0.02099609375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.70068359375,
+          "log_loss": 0.5935200043000899
+        },
+        "learned_pair": {
+          "accuracy": 0.64306640625,
+          "log_loss": 0.8282724432892568
+        },
+        "original": {
+          "accuracy": 0.6396484375,
+          "log_loss": 1.3973021507263184
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.52490234375,
+          "log_loss": 0.865568995475769
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 0.5,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.50439453125,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.0615234375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7216796875,
+          "log_loss": 0.5581611176796908
+        },
+        "learned_pair": {
+          "accuracy": 0.76953125,
+          "log_loss": 0.48532173602733625
+        },
+        "original": {
+          "accuracy": 0.69921875,
+          "log_loss": 1.0481458902359009
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.57080078125,
+          "log_loss": 0.7808977365493774
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 0.5,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.2705078125,
+      "decoy_pair_selected": 0.58203125,
+      "cue_pair_recovery": 0.05810546875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7001953125,
+          "log_loss": 0.5884830420376307
+        },
+        "learned_pair": {
+          "accuracy": 0.6474609375,
+          "log_loss": 0.8186547497111405
+        },
+        "original": {
+          "accuracy": 0.6953125,
+          "log_loss": 1.1788650751113892
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.57177734375,
+          "log_loss": 0.7839940190315247
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 1.5,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.61474609375,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.25634765625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7412109375,
+          "log_loss": 0.5242990617366331
+        },
+        "learned_pair": {
+          "accuracy": 0.81982421875,
+          "log_loss": 0.39573701351974666
+        },
+        "original": {
+          "accuracy": 0.8173828125,
+          "log_loss": 0.5985262393951416
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.71728515625,
+          "log_loss": 0.5459963083267212
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 1.5,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.3564453125,
+      "decoy_pair_selected": 0.529296875,
+      "cue_pair_recovery": 0.26318359375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.72314453125,
+          "log_loss": 0.5537441939657264
+        },
+        "learned_pair": {
+          "accuracy": 0.68896484375,
+          "log_loss": 0.7319639877694645
+        },
+        "original": {
+          "accuracy": 0.8095703125,
+          "log_loss": 0.67985999584198
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.71484375,
+          "log_loss": 0.5446252822875977
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 3.0,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.83056640625,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.75439453125,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.796875,
+          "log_loss": 0.43909398581731984
+        },
+        "learned_pair": {
+          "accuracy": 0.92041015625,
+          "log_loss": 0.20982439219134258
+        },
+        "original": {
+          "accuracy": 0.9658203125,
+          "log_loss": 0.10405334830284119
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.93115234375,
+          "log_loss": 0.22411775588989258
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 3.0,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.595703125,
+      "decoy_pair_selected": 0.3515625,
+      "cue_pair_recovery": 0.76318359375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7744140625,
+          "log_loss": 0.4661520520147033
+        },
+        "learned_pair": {
+          "accuracy": 0.8056640625,
+          "log_loss": 0.49202197738034414
+        },
+        "original": {
+          "accuracy": 0.96630859375,
+          "log_loss": 0.12184427678585052
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.93310546875,
+          "log_loss": 0.22286126017570496
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 0.0,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.34375,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.01953125,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.69677734375,
+          "log_loss": 0.6134268089319457
+        },
+        "learned_pair": {
+          "accuracy": 0.68212890625,
+          "log_loss": 0.5815844763843563
+        },
+        "original": {
+          "accuracy": 0.6328125,
+          "log_loss": 1.0538864135742188
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.52783203125,
+          "log_loss": 0.8605408072471619
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 0.0,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.22607421875,
+      "decoy_pair_selected": 0.4951171875,
+      "cue_pair_recovery": 0.02099609375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.68359375,
+          "log_loss": 0.6346658005474083
+        },
+        "learned_pair": {
+          "accuracy": 0.626953125,
+          "log_loss": 0.6808151447540496
+        },
+        "original": {
+          "accuracy": 0.62890625,
+          "log_loss": 1.0787105560302734
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.52490234375,
+          "log_loss": 0.865568995475769
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 0.5,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.36865234375,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.0615234375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.701171875,
+          "log_loss": 0.6067002169923925
+        },
+        "learned_pair": {
+          "accuracy": 0.693359375,
+          "log_loss": 0.5720662903775517
+        },
+        "original": {
+          "accuracy": 0.677734375,
+          "log_loss": 0.9026460647583008
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.57080078125,
+          "log_loss": 0.7808977365493774
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 0.5,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.24072265625,
+      "decoy_pair_selected": 0.486328125,
+      "cue_pair_recovery": 0.05810546875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.68701171875,
+          "log_loss": 0.6278629831624077
+        },
+        "learned_pair": {
+          "accuracy": 0.63818359375,
+          "log_loss": 0.6690787326211354
+        },
+        "original": {
+          "accuracy": 0.67578125,
+          "log_loss": 0.9263440370559692
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.57177734375,
+          "log_loss": 0.7839940190315247
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 1.5,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.50048828125,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.25634765625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7275390625,
+          "log_loss": 0.5566224774685236
+        },
+        "learned_pair": {
+          "accuracy": 0.76318359375,
+          "log_loss": 0.49037463719469393
+        },
+        "original": {
+          "accuracy": 0.80810546875,
+          "log_loss": 0.5518625378608704
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.71728515625,
+          "log_loss": 0.5459963083267212
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 1.5,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.35888671875,
+      "decoy_pair_selected": 0.42822265625,
+      "cue_pair_recovery": 0.26318359375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.72314453125,
+          "log_loss": 0.5775429256940053
+        },
+        "learned_pair": {
+          "accuracy": 0.70068359375,
+          "log_loss": 0.5889752837285696
+        },
+        "original": {
+          "accuracy": 0.80029296875,
+          "log_loss": 0.562877893447876
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.71484375,
+          "log_loss": 0.5446252822875977
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 3.0,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.81298828125,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.75439453125,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.80078125,
+          "log_loss": 0.4337554631285693
+        },
+        "learned_pair": {
+          "accuracy": 0.9091796875,
+          "log_loss": 0.2918056752229607
+        },
+        "original": {
+          "accuracy": 0.9560546875,
+          "log_loss": 0.1202240139245987
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.93115234375,
+          "log_loss": 0.22411775588989258
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 3.0,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.6748046875,
+      "decoy_pair_selected": 0.23876953125,
+      "cue_pair_recovery": 0.76318359375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.796875,
+          "log_loss": 0.4548313062941649
+        },
+        "learned_pair": {
+          "accuracy": 0.84375,
+          "log_loss": 0.3818337502635877
+        },
+        "original": {
+          "accuracy": 0.95166015625,
+          "log_loss": 0.13070529699325562
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.93310546875,
+          "log_loss": 0.22286126017570496
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 0.0,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.4658203125,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.015625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7041015625,
+          "log_loss": 0.57018191198719
+        },
+        "learned_pair": {
+          "accuracy": 0.73876953125,
+          "log_loss": 0.53438464666184
+        },
+        "original": {
+          "accuracy": 0.6396484375,
+          "log_loss": 1.0706830024719238
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.5390625,
+          "log_loss": 0.8610101938247681
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 0.0,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.271484375,
+      "decoy_pair_selected": 0.56103515625,
+      "cue_pair_recovery": 0.01513671875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.6962890625,
+          "log_loss": 0.5952778153119096
+        },
+        "learned_pair": {
+          "accuracy": 0.6474609375,
+          "log_loss": 0.8086610891852353
+        },
+        "original": {
+          "accuracy": 0.634765625,
+          "log_loss": 1.206207036972046
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.533203125,
+          "log_loss": 0.8573865294456482
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 0.5,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.48095703125,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.05419921875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.70654296875,
+          "log_loss": 0.5646802512389435
+        },
+        "learned_pair": {
+          "accuracy": 0.748046875,
+          "log_loss": 0.518029856060026
+        },
+        "original": {
+          "accuracy": 0.68017578125,
+          "log_loss": 0.9213358163833618
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.5751953125,
+          "log_loss": 0.7869059443473816
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 0.5,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.28076171875,
+      "decoy_pair_selected": 0.55419921875,
+      "cue_pair_recovery": 0.0537109375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.70166015625,
+          "log_loss": 0.5902371841837525
+        },
+        "learned_pair": {
+          "accuracy": 0.64892578125,
+          "log_loss": 0.8036676466233235
+        },
+        "original": {
+          "accuracy": 0.67529296875,
+          "log_loss": 1.0537060499191284
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.5712890625,
+          "log_loss": 0.7796576023101807
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 1.5,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.60498046875,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.2451171875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.732421875,
+          "log_loss": 0.522602595289958
+        },
+        "learned_pair": {
+          "accuracy": 0.8125,
+          "log_loss": 0.4080838707346729
+        },
+        "original": {
+          "accuracy": 0.8154296875,
+          "log_loss": 0.5542101860046387
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.72314453125,
+          "log_loss": 0.5517585277557373
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 1.5,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.3876953125,
+      "decoy_pair_selected": 0.4853515625,
+      "cue_pair_recovery": 0.2509765625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.72314453125,
+          "log_loss": 0.5489575617204956
+        },
+        "learned_pair": {
+          "accuracy": 0.70361328125,
+          "log_loss": 0.6958358667847251
+        },
+        "original": {
+          "accuracy": 0.7958984375,
+          "log_loss": 0.6601452231407166
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.72119140625,
+          "log_loss": 0.5464860200881958
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 3.0,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.853515625,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.77490234375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.8076171875,
+          "log_loss": 0.41494299147927494
+        },
+        "learned_pair": {
+          "accuracy": 0.92919921875,
+          "log_loss": 0.1933073033326546
+        },
+        "original": {
+          "accuracy": 0.95703125,
+          "log_loss": 0.1339162290096283
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.93408203125,
+          "log_loss": 0.2202431708574295
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 3.0,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.68408203125,
+      "decoy_pair_selected": 0.26123046875,
+      "cue_pair_recovery": 0.77490234375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7919921875,
+          "log_loss": 0.44161852816767133
+        },
+        "learned_pair": {
+          "accuracy": 0.8447265625,
+          "log_loss": 0.38979590549326254
+        },
+        "original": {
+          "accuracy": 0.9521484375,
+          "log_loss": 0.18472695350646973
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.93408203125,
+          "log_loss": 0.22213035821914673
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 0.0,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.296875,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.015625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.68310546875,
+          "log_loss": 0.6277870179831504
+        },
+        "learned_pair": {
+          "accuracy": 0.66259765625,
+          "log_loss": 0.6162907559695803
+        },
+        "original": {
+          "accuracy": 0.6474609375,
+          "log_loss": 0.9281715154647827
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.5390625,
+          "log_loss": 0.8610101938247681
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 0.0,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.21044921875,
+      "decoy_pair_selected": 0.435546875,
+      "cue_pair_recovery": 0.01513671875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.66796875,
+          "log_loss": 0.6392087552201184
+        },
+        "learned_pair": {
+          "accuracy": 0.61572265625,
+          "log_loss": 0.6884128462384628
+        },
+        "original": {
+          "accuracy": 0.63427734375,
+          "log_loss": 0.9850966930389404
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.533203125,
+          "log_loss": 0.8573865294456482
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 0.5,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.306640625,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.05419921875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.6787109375,
+          "log_loss": 0.6211434996665723
+        },
+        "learned_pair": {
+          "accuracy": 0.67041015625,
+          "log_loss": 0.6040910745497048
+        },
+        "original": {
+          "accuracy": 0.69140625,
+          "log_loss": 0.8152717351913452
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.5751953125,
+          "log_loss": 0.7869059443473816
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 0.5,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.22021484375,
+      "decoy_pair_selected": 0.4296875,
+      "cue_pair_recovery": 0.0537109375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.67431640625,
+          "log_loss": 0.632662002747707
+        },
+        "learned_pair": {
+          "accuracy": 0.62158203125,
+          "log_loss": 0.6819267769958459
+        },
+        "original": {
+          "accuracy": 0.67919921875,
+          "log_loss": 0.8707804679870605
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.5712890625,
+          "log_loss": 0.7796576023101807
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 1.5,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.45654296875,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.2451171875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7080078125,
+          "log_loss": 0.5717794642558788
+        },
+        "learned_pair": {
+          "accuracy": 0.734375,
+          "log_loss": 0.5235161125330952
+        },
+        "original": {
+          "accuracy": 0.79638671875,
+          "log_loss": 0.5360696315765381
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.72314453125,
+          "log_loss": 0.5517585277557373
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 1.5,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.34814453125,
+      "decoy_pair_selected": 0.3720703125,
+      "cue_pair_recovery": 0.2509765625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.701171875,
+          "log_loss": 0.5834906969706023
+        },
+        "learned_pair": {
+          "accuracy": 0.68505859375,
+          "log_loss": 0.6016615889500275
+        },
+        "original": {
+          "accuracy": 0.79345703125,
+          "log_loss": 0.5796108245849609
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.72119140625,
+          "log_loss": 0.5464860200881958
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 3.0,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.775390625,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.77490234375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7978515625,
+          "log_loss": 0.4400255905228794
+        },
+        "learned_pair": {
+          "accuracy": 0.8876953125,
+          "log_loss": 0.31613259418455786
+        },
+        "original": {
+          "accuracy": 0.939453125,
+          "log_loss": 0.16091161966323853
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.93408203125,
+          "log_loss": 0.2202431708574295
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 3.0,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.66796875,
+      "decoy_pair_selected": 0.2099609375,
+      "cue_pair_recovery": 0.77490234375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7822265625,
+          "log_loss": 0.4511687164342344
+        },
+        "learned_pair": {
+          "accuracy": 0.83251953125,
+          "log_loss": 0.39958189325126325
+        },
+        "original": {
+          "accuracy": 0.93359375,
+          "log_loss": 0.17702816426753998
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.93408203125,
+          "log_loss": 0.22213035821914673
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 0.0,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.4423828125,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.0224609375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.69580078125,
+          "log_loss": 0.5974415580457453
+        },
+        "learned_pair": {
+          "accuracy": 0.74609375,
+          "log_loss": 0.5469776492586749
+        },
+        "original": {
+          "accuracy": 0.62841796875,
+          "log_loss": 1.106658935546875
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.53759765625,
+          "log_loss": 0.8616812229156494
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 0.0,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.26953125,
+      "decoy_pair_selected": 0.5361328125,
+      "cue_pair_recovery": 0.02197265625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.669921875,
+          "log_loss": 0.6213508796895627
+        },
+        "learned_pair": {
+          "accuracy": 0.650390625,
+          "log_loss": 0.8151541291398017
+        },
+        "original": {
+          "accuracy": 0.61865234375,
+          "log_loss": 1.2551686763763428
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.54443359375,
+          "log_loss": 0.8492646217346191
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 0.5,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.46044921875,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.06396484375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.6982421875,
+          "log_loss": 0.5898990460811835
+        },
+        "learned_pair": {
+          "accuracy": 0.74658203125,
+          "log_loss": 0.5360519909797972
+        },
+        "original": {
+          "accuracy": 0.68017578125,
+          "log_loss": 0.9462662935256958
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.576171875,
+          "log_loss": 0.7846923470497131
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 0.5,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.2919921875,
+      "decoy_pair_selected": 0.5234375,
+      "cue_pair_recovery": 0.0654296875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.67626953125,
+          "log_loss": 0.6134279082141374
+        },
+        "learned_pair": {
+          "accuracy": 0.66015625,
+          "log_loss": 0.7930518563429918
+        },
+        "original": {
+          "accuracy": 0.6640625,
+          "log_loss": 1.093503713607788
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.58203125,
+          "log_loss": 0.7748126983642578
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 1.5,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.58740234375,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.27880859375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.732421875,
+          "log_loss": 0.5384598546781647
+        },
+        "learned_pair": {
+          "accuracy": 0.8134765625,
+          "log_loss": 0.41835172258673103
+        },
+        "original": {
+          "accuracy": 0.8037109375,
+          "log_loss": 0.5441173315048218
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.72705078125,
+          "log_loss": 0.5429229736328125
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 1.5,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.40185546875,
+      "decoy_pair_selected": 0.4521484375,
+      "cue_pair_recovery": 0.28515625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7138671875,
+          "log_loss": 0.5609972777067479
+        },
+        "learned_pair": {
+          "accuracy": 0.70947265625,
+          "log_loss": 0.696116595815426
+        },
+        "original": {
+          "accuracy": 0.79541015625,
+          "log_loss": 0.671221137046814
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.734375,
+          "log_loss": 0.5339846014976501
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 3.0,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.87548828125,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.7822265625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.814453125,
+          "log_loss": 0.4128999629855712
+        },
+        "learned_pair": {
+          "accuracy": 0.94580078125,
+          "log_loss": 0.16886876802704975
+        },
+        "original": {
+          "accuracy": 0.9619140625,
+          "log_loss": 0.11206887662410736
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.93798828125,
+          "log_loss": 0.21792300045490265
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 3.0,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.71728515625,
+      "decoy_pair_selected": 0.232421875,
+      "cue_pair_recovery": 0.7890625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.79443359375,
+          "log_loss": 0.4335453379366616
+        },
+        "learned_pair": {
+          "accuracy": 0.8603515625,
+          "log_loss": 0.37785764089784857
+        },
+        "original": {
+          "accuracy": 0.95166015625,
+          "log_loss": 0.16749553382396698
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.94140625,
+          "log_loss": 0.21566399931907654
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 0.0,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.24462890625,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.0224609375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.6630859375,
+          "log_loss": 0.6447163666052754
+        },
+        "learned_pair": {
+          "accuracy": 0.65234375,
+          "log_loss": 0.641005857645527
+        },
+        "original": {
+          "accuracy": 0.61376953125,
+          "log_loss": 1.0870137214660645
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.53759765625,
+          "log_loss": 0.8616812229156494
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 0.0,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.189453125,
+      "decoy_pair_selected": 0.357421875,
+      "cue_pair_recovery": 0.02197265625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.6630859375,
+          "log_loss": 0.6514084069963993
+        },
+        "learned_pair": {
+          "accuracy": 0.61962890625,
+          "log_loss": 0.6991924259583737
+        },
+        "original": {
+          "accuracy": 0.60302734375,
+          "log_loss": 1.1245874166488647
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.54443359375,
+          "log_loss": 0.8492646217346191
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 0.5,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.2685546875,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.06396484375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.67236328125,
+          "log_loss": 0.6355122927005131
+        },
+        "learned_pair": {
+          "accuracy": 0.65869140625,
+          "log_loss": 0.627864891401807
+        },
+        "original": {
+          "accuracy": 0.65087890625,
+          "log_loss": 0.9671626687049866
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.576171875,
+          "log_loss": 0.7846923470497131
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 0.5,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.2138671875,
+      "decoy_pair_selected": 0.3466796875,
+      "cue_pair_recovery": 0.0654296875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.6708984375,
+          "log_loss": 0.6422511594476552
+        },
+        "learned_pair": {
+          "accuracy": 0.62841796875,
+          "log_loss": 0.6872664336119007
+        },
+        "original": {
+          "accuracy": 0.63671875,
+          "log_loss": 1.0040631294250488
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.58203125,
+          "log_loss": 0.7748126983642578
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 1.5,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.419921875,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.27880859375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7021484375,
+          "log_loss": 0.5761610821650621
+        },
+        "learned_pair": {
+          "accuracy": 0.7490234375,
+          "log_loss": 0.5220612188820124
+        },
+        "original": {
+          "accuracy": 0.7666015625,
+          "log_loss": 0.6527635455131531
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.72705078125,
+          "log_loss": 0.5429229736328125
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 1.5,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.34814453125,
+      "decoy_pair_selected": 0.2958984375,
+      "cue_pair_recovery": 0.28515625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.70458984375,
+          "log_loss": 0.5824523809729871
+        },
+        "learned_pair": {
+          "accuracy": 0.703125,
+          "log_loss": 0.5908664597670282
+        },
+        "original": {
+          "accuracy": 0.75390625,
+          "log_loss": 0.6786798238754272
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.734375,
+          "log_loss": 0.5339846014976501
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 3.0,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.7978515625,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.7822265625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.80126953125,
+          "log_loss": 0.4251089809575803
+        },
+        "learned_pair": {
+          "accuracy": 0.90673828125,
+          "log_loss": 0.28335922645850775
+        },
+        "original": {
+          "accuracy": 0.9345703125,
+          "log_loss": 0.1928883194923401
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.93798828125,
+          "log_loss": 0.21792300045490265
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 3.0,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.7373046875,
+      "decoy_pair_selected": 0.13330078125,
+      "cue_pair_recovery": 0.7890625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.80078125,
+          "log_loss": 0.43040079306829127
+        },
+        "learned_pair": {
+          "accuracy": 0.8759765625,
+          "log_loss": 0.3288718986678139
+        },
+        "original": {
+          "accuracy": 0.93212890625,
+          "log_loss": 0.19651347398757935
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.94140625,
+          "log_loss": 0.21566399931907654
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 0.0,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.7685546875,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.0361328125,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7685546875,
+          "log_loss": 0.4846931370457195
+        },
+        "learned_pair": {
+          "accuracy": 0.88671875,
+          "log_loss": 0.27230018963278463
+        },
+        "original": {
+          "accuracy": 0.6865234375,
+          "log_loss": 1.1393014192581177
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.53857421875,
+          "log_loss": 0.8704526424407959
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 0.0,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.46630859375,
+      "decoy_pair_selected": 0.4736328125,
+      "cue_pair_recovery": 0.03857421875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.73876953125,
+          "log_loss": 0.5271258395445528
+        },
+        "learned_pair": {
+          "accuracy": 0.7216796875,
+          "log_loss": 0.773848279509725
+        },
+        "original": {
+          "accuracy": 0.66357421875,
+          "log_loss": 1.4559197425842285
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.53173828125,
+          "log_loss": 0.870335578918457
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 0.5,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.77783203125,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.0849609375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.76708984375,
+          "log_loss": 0.48193831035030527
+        },
+        "learned_pair": {
+          "accuracy": 0.88671875,
+          "log_loss": 0.2705710346004664
+        },
+        "original": {
+          "accuracy": 0.75390625,
+          "log_loss": 0.8934749364852905
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.57958984375,
+          "log_loss": 0.7942575216293335
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 0.5,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.4736328125,
+      "decoy_pair_selected": 0.466796875,
+      "cue_pair_recovery": 0.08837890625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.74169921875,
+          "log_loss": 0.5243006880561494
+        },
+        "learned_pair": {
+          "accuracy": 0.72412109375,
+          "log_loss": 0.7664307342913292
+        },
+        "original": {
+          "accuracy": 0.72509765625,
+          "log_loss": 1.174391269683838
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.57275390625,
+          "log_loss": 0.7961044907569885
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 1.5,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.82080078125,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.3310546875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.77392578125,
+          "log_loss": 0.46378538704924466
+        },
+        "learned_pair": {
+          "accuracy": 0.90771484375,
+          "log_loss": 0.21901131333524332
+        },
+        "original": {
+          "accuracy": 0.87939453125,
+          "log_loss": 0.4226262867450714
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.72705078125,
+          "log_loss": 0.5478933453559875
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 1.5,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.53759765625,
+      "decoy_pair_selected": 0.40966796875,
+      "cue_pair_recovery": 0.33544921875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.75390625,
+          "log_loss": 0.5055577229218182
+        },
+        "learned_pair": {
+          "accuracy": 0.76416015625,
+          "log_loss": 0.6693690541532311
+        },
+        "original": {
+          "accuracy": 0.86279296875,
+          "log_loss": 0.6022725701332092
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.72509765625,
+          "log_loss": 0.5449433326721191
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 3.0,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.921875,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.8125,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.80322265625,
+          "log_loss": 0.4163422230526816
+        },
+        "learned_pair": {
+          "accuracy": 0.95849609375,
+          "log_loss": 0.11082966192238537
+        },
+        "original": {
+          "accuracy": 0.978515625,
+          "log_loss": 0.07910747826099396
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.93896484375,
+          "log_loss": 0.22109076380729675
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 3.0,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.7021484375,
+      "decoy_pair_selected": 0.27587890625,
+      "cue_pair_recovery": 0.8134765625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7841796875,
+          "log_loss": 0.45635771684705706
+        },
+        "learned_pair": {
+          "accuracy": 0.85107421875,
+          "log_loss": 0.4331958939075551
+        },
+        "original": {
+          "accuracy": 0.96875,
+          "log_loss": 0.1296287477016449
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.94140625,
+          "log_loss": 0.21437697112560272
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 0.0,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.63623046875,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.0361328125,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.73193359375,
+          "log_loss": 0.5442581890285993
+        },
+        "learned_pair": {
+          "accuracy": 0.82275390625,
+          "log_loss": 0.3841610797084405
+        },
+        "original": {
+          "accuracy": 0.68212890625,
+          "log_loss": 0.9792165160179138
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.53857421875,
+          "log_loss": 0.8704526424407959
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 0.0,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.43115234375,
+      "decoy_pair_selected": 0.4365234375,
+      "cue_pair_recovery": 0.03857421875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7216796875,
+          "log_loss": 0.5692191714126607
+        },
+        "learned_pair": {
+          "accuracy": 0.7109375,
+          "log_loss": 0.5725704690613505
+        },
+        "original": {
+          "accuracy": 0.6611328125,
+          "log_loss": 1.0786552429199219
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.53173828125,
+          "log_loss": 0.870335578918457
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 0.5,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.65673828125,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.0849609375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.734375,
+          "log_loss": 0.5397244473236698
+        },
+        "learned_pair": {
+          "accuracy": 0.83203125,
+          "log_loss": 0.3733828763385356
+        },
+        "original": {
+          "accuracy": 0.734375,
+          "log_loss": 0.8014546632766724
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.57958984375,
+          "log_loss": 0.7942575216293335
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 0.5,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.4462890625,
+      "decoy_pair_selected": 0.427734375,
+      "cue_pair_recovery": 0.08837890625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7275390625,
+          "log_loss": 0.5643142170638928
+        },
+        "learned_pair": {
+          "accuracy": 0.71533203125,
+          "log_loss": 0.5651073119249975
+        },
+        "original": {
+          "accuracy": 0.71875,
+          "log_loss": 0.8872674703598022
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.57275390625,
+          "log_loss": 0.7961044907569885
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 1.5,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.724609375,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.3310546875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7529296875,
+          "log_loss": 0.5142769390518669
+        },
+        "learned_pair": {
+          "accuracy": 0.86376953125,
+          "log_loss": 0.3328185738928562
+        },
+        "original": {
+          "accuracy": 0.84912109375,
+          "log_loss": 0.4420608878135681
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.72705078125,
+          "log_loss": 0.5478933453559875
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 1.5,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.517578125,
+      "decoy_pair_selected": 0.376953125,
+      "cue_pair_recovery": 0.33544921875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7373046875,
+          "log_loss": 0.5378502628065585
+        },
+        "learned_pair": {
+          "accuracy": 0.75537109375,
+          "log_loss": 0.5085818980258359
+        },
+        "original": {
+          "accuracy": 0.83984375,
+          "log_loss": 0.496105819940567
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.72509765625,
+          "log_loss": 0.5449433326721191
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 3.0,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.86669921875,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.8125,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.79052734375,
+          "log_loss": 0.45048211665843996
+        },
+        "learned_pair": {
+          "accuracy": 0.93017578125,
+          "log_loss": 0.23368000003391717
+        },
+        "original": {
+          "accuracy": 0.96435546875,
+          "log_loss": 0.0992608517408371
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.93896484375,
+          "log_loss": 0.22109076380729675
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 3.0,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.703125,
+      "decoy_pair_selected": 0.24267578125,
+      "cue_pair_recovery": 0.8134765625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7705078125,
+          "log_loss": 0.4728971790994376
+        },
+        "learned_pair": {
+          "accuracy": 0.85693359375,
+          "log_loss": 0.3551634452956273
+        },
+        "original": {
+          "accuracy": 0.95947265625,
+          "log_loss": 0.10747262835502625
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.94140625,
+          "log_loss": 0.21437697112560272
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 0.0,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.7373046875,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.02734375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.76708984375,
+          "log_loss": 0.48015208014024935
+        },
+        "learned_pair": {
+          "accuracy": 0.86328125,
+          "log_loss": 0.307038735728139
+        },
+        "original": {
+          "accuracy": 0.68017578125,
+          "log_loss": 1.2146110534667969
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.52734375,
+          "log_loss": 0.8663016557693481
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 0.0,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.4453125,
+      "decoy_pair_selected": 0.482421875,
+      "cue_pair_recovery": 0.0283203125,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.748046875,
+          "log_loss": 0.5283950618271854
+        },
+        "learned_pair": {
+          "accuracy": 0.7216796875,
+          "log_loss": 0.7269328410242805
+        },
+        "original": {
+          "accuracy": 0.6611328125,
+          "log_loss": 1.4384406805038452
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.5234375,
+          "log_loss": 0.8724033236503601
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 0.5,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.7421875,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.0791015625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7705078125,
+          "log_loss": 0.4765324850468814
+        },
+        "learned_pair": {
+          "accuracy": 0.86962890625,
+          "log_loss": 0.2935913003967082
+        },
+        "original": {
+          "accuracy": 0.7373046875,
+          "log_loss": 0.9753966331481934
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.56884765625,
+          "log_loss": 0.7993143796920776
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 0.5,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.455078125,
+      "decoy_pair_selected": 0.474609375,
+      "cue_pair_recovery": 0.0771484375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.748046875,
+          "log_loss": 0.5247160782950474
+        },
+        "learned_pair": {
+          "accuracy": 0.7265625,
+          "log_loss": 0.7126510991539561
+        },
+        "original": {
+          "accuracy": 0.72607421875,
+          "log_loss": 1.1753644943237305
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.56689453125,
+          "log_loss": 0.8031353950500488
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 1.5,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.7900390625,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.30224609375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.78515625,
+          "log_loss": 0.45367440652956026
+        },
+        "learned_pair": {
+          "accuracy": 0.89208984375,
+          "log_loss": 0.24944779204291712
+        },
+        "original": {
+          "accuracy": 0.86865234375,
+          "log_loss": 0.4800015091896057
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.71923828125,
+          "log_loss": 0.5585179924964905
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 1.5,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.50927734375,
+      "decoy_pair_selected": 0.43017578125,
+      "cue_pair_recovery": 0.3076171875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.759765625,
+          "log_loss": 0.5013153903775235
+        },
+        "learned_pair": {
+          "accuracy": 0.751953125,
+          "log_loss": 0.6461112718151966
+        },
+        "original": {
+          "accuracy": 0.85205078125,
+          "log_loss": 0.6119050979614258
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.72021484375,
+          "log_loss": 0.5538877248764038
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 3.0,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.904296875,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.78515625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.82177734375,
+          "log_loss": 0.39821160880244966
+        },
+        "learned_pair": {
+          "accuracy": 0.94921875,
+          "log_loss": 0.1393811250700946
+        },
+        "original": {
+          "accuracy": 0.97509765625,
+          "log_loss": 0.09374260157346725
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.94091796875,
+          "log_loss": 0.21800920367240906
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 3.0,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.6845703125,
+      "decoy_pair_selected": 0.28759765625,
+      "cue_pair_recovery": 0.794921875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.79736328125,
+          "log_loss": 0.444339101497939
+        },
+        "learned_pair": {
+          "accuracy": 0.8408203125,
+          "log_loss": 0.4205344562897583
+        },
+        "original": {
+          "accuracy": 0.97412109375,
+          "log_loss": 0.1158103197813034
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.94189453125,
+          "log_loss": 0.21731585264205933
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 0.0,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.63818359375,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.02734375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.76123046875,
+          "log_loss": 0.5124549396628408
+        },
+        "learned_pair": {
+          "accuracy": 0.82275390625,
+          "log_loss": 0.3903899203521911
+        },
+        "original": {
+          "accuracy": 0.6904296875,
+          "log_loss": 0.9308952689170837
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.52734375,
+          "log_loss": 0.8663016557693481
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 0.0,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.40478515625,
+      "decoy_pair_selected": 0.47021484375,
+      "cue_pair_recovery": 0.0283203125,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.73681640625,
+          "log_loss": 0.5511886063204119
+        },
+        "learned_pair": {
+          "accuracy": 0.70703125,
+          "log_loss": 0.575127243328048
+        },
+        "original": {
+          "accuracy": 0.681640625,
+          "log_loss": 1.0199764966964722
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.5234375,
+          "log_loss": 0.8724033236503601
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 0.5,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.6435546875,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.0791015625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7607421875,
+          "log_loss": 0.5078024659509508
+        },
+        "learned_pair": {
+          "accuracy": 0.82177734375,
+          "log_loss": 0.39194074433303216
+        },
+        "original": {
+          "accuracy": 0.73828125,
+          "log_loss": 0.7609433531761169
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.56884765625,
+          "log_loss": 0.7993143796920776
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 0.5,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.4091796875,
+      "decoy_pair_selected": 0.46875,
+      "cue_pair_recovery": 0.0771484375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.740234375,
+          "log_loss": 0.54642173451354
+        },
+        "learned_pair": {
+          "accuracy": 0.71044921875,
+          "log_loss": 0.5723675678092626
+        },
+        "original": {
+          "accuracy": 0.73583984375,
+          "log_loss": 0.8388230800628662
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.56689453125,
+          "log_loss": 0.8031353950500488
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 1.5,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.72265625,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.30224609375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7841796875,
+          "log_loss": 0.4771513410131192
+        },
+        "learned_pair": {
+          "accuracy": 0.85888671875,
+          "log_loss": 0.33786700616209375
+        },
+        "original": {
+          "accuracy": 0.849609375,
+          "log_loss": 0.4158782660961151
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.71923828125,
+          "log_loss": 0.5585179924964905
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 1.5,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.49169921875,
+      "decoy_pair_selected": 0.41552734375,
+      "cue_pair_recovery": 0.3076171875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7666015625,
+          "log_loss": 0.5149149193284654
+        },
+        "learned_pair": {
+          "accuracy": 0.75244140625,
+          "log_loss": 0.5122818500832172
+        },
+        "original": {
+          "accuracy": 0.84765625,
+          "log_loss": 0.4661337435245514
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.72021484375,
+          "log_loss": 0.5538877248764038
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 3.0,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.88330078125,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.78515625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.822265625,
+          "log_loss": 0.4034969542154486
+        },
+        "learned_pair": {
+          "accuracy": 0.93701171875,
+          "log_loss": 0.22688440411685445
+        },
+        "original": {
+          "accuracy": 0.96826171875,
+          "log_loss": 0.0831831693649292
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.94091796875,
+          "log_loss": 0.21800920367240906
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 3.0,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.69482421875,
+      "decoy_pair_selected": 0.26171875,
+      "cue_pair_recovery": 0.794921875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.796875,
+          "log_loss": 0.43906249217635374
+        },
+        "learned_pair": {
+          "accuracy": 0.8515625,
+          "log_loss": 0.3677627029221
+        },
+        "original": {
+          "accuracy": 0.9677734375,
+          "log_loss": 0.09660030901432037
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.94189453125,
+          "log_loss": 0.21731585264205933
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 0.0,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.73291015625,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.02783203125,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7626953125,
+          "log_loss": 0.49767627751819865
+        },
+        "learned_pair": {
+          "accuracy": 0.8642578125,
+          "log_loss": 0.31910406414399184
+        },
+        "original": {
+          "accuracy": 0.6767578125,
+          "log_loss": 1.0922819375991821
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.53955078125,
+          "log_loss": 0.860688328742981
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 0.0,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.443359375,
+      "decoy_pair_selected": 0.48681640625,
+      "cue_pair_recovery": 0.02685546875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.74658203125,
+          "log_loss": 0.526696538152341
+        },
+        "learned_pair": {
+          "accuracy": 0.7265625,
+          "log_loss": 0.7660895676605542
+        },
+        "original": {
+          "accuracy": 0.66748046875,
+          "log_loss": 1.333733320236206
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.5341796875,
+          "log_loss": 0.8605937957763672
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 0.5,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.73779296875,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.08056640625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.76416015625,
+          "log_loss": 0.49459140439907645
+        },
+        "learned_pair": {
+          "accuracy": 0.8642578125,
+          "log_loss": 0.31424679772913244
+        },
+        "original": {
+          "accuracy": 0.73291015625,
+          "log_loss": 0.8826313018798828
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.5712890625,
+          "log_loss": 0.796074628829956
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 0.5,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.44970703125,
+      "decoy_pair_selected": 0.47900390625,
+      "cue_pair_recovery": 0.0791015625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.75,
+          "log_loss": 0.5241507020991263
+        },
+        "learned_pair": {
+          "accuracy": 0.7294921875,
+          "log_loss": 0.7618486992248669
+        },
+        "original": {
+          "accuracy": 0.71875,
+          "log_loss": 1.116666555404663
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.56396484375,
+          "log_loss": 0.7907913327217102
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 1.5,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.79443359375,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.3037109375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.77587890625,
+          "log_loss": 0.4709596672669195
+        },
+        "learned_pair": {
+          "accuracy": 0.89306640625,
+          "log_loss": 0.2596028548815234
+        },
+        "original": {
+          "accuracy": 0.8642578125,
+          "log_loss": 0.45756781101226807
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.716796875,
+          "log_loss": 0.5666383504867554
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 1.5,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.52001953125,
+      "decoy_pair_selected": 0.4248046875,
+      "cue_pair_recovery": 0.31005859375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7587890625,
+          "log_loss": 0.5013766677361405
+        },
+        "learned_pair": {
+          "accuracy": 0.76318359375,
+          "log_loss": 0.673631383068068
+        },
+        "original": {
+          "accuracy": 0.83837890625,
+          "log_loss": 0.6404944658279419
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.7177734375,
+          "log_loss": 0.5557600259780884
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 3.0,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.91943359375,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.7978515625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.8115234375,
+          "log_loss": 0.40867058724395433
+        },
+        "learned_pair": {
+          "accuracy": 0.95947265625,
+          "log_loss": 0.11320878305985488
+        },
+        "original": {
+          "accuracy": 0.97314453125,
+          "log_loss": 0.08258229494094849
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.9423828125,
+          "log_loss": 0.2212153971195221
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 3.0,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.71435546875,
+      "decoy_pair_selected": 0.26220703125,
+      "cue_pair_recovery": 0.80029296875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.79296875,
+          "log_loss": 0.43909715623170975
+        },
+        "learned_pair": {
+          "accuracy": 0.8515625,
+          "log_loss": 0.42925364540114364
+        },
+        "original": {
+          "accuracy": 0.962890625,
+          "log_loss": 0.13632413744926453
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.9375,
+          "log_loss": 0.22588984668254852
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 0.0,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.6005859375,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.02783203125,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.724609375,
+          "log_loss": 0.558755565395226
+        },
+        "learned_pair": {
+          "accuracy": 0.79833984375,
+          "log_loss": 0.4300578261650805
+        },
+        "original": {
+          "accuracy": 0.6748046875,
+          "log_loss": 0.9323411583900452
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.53955078125,
+          "log_loss": 0.860688328742981
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 0.0,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.39404296875,
+      "decoy_pair_selected": 0.45166015625,
+      "cue_pair_recovery": 0.02685546875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.71728515625,
+          "log_loss": 0.5780320876917441
+        },
+        "learned_pair": {
+          "accuracy": 0.705078125,
+          "log_loss": 0.5899093809069713
+        },
+        "original": {
+          "accuracy": 0.6630859375,
+          "log_loss": 1.033444881439209
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.5341796875,
+          "log_loss": 0.8605937957763672
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 0.5,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.61767578125,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.08056640625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.72509765625,
+          "log_loss": 0.5531762543201375
+        },
+        "learned_pair": {
+          "accuracy": 0.80078125,
+          "log_loss": 0.42320778581004403
+        },
+        "original": {
+          "accuracy": 0.72509765625,
+          "log_loss": 0.7749630212783813
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.5712890625,
+          "log_loss": 0.796074628829956
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 0.5,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.4072265625,
+      "decoy_pair_selected": 0.44287109375,
+      "cue_pair_recovery": 0.0791015625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7216796875,
+          "log_loss": 0.5728118157122454
+        },
+        "learned_pair": {
+          "accuracy": 0.70947265625,
+          "log_loss": 0.583596902398205
+        },
+        "original": {
+          "accuracy": 0.71337890625,
+          "log_loss": 0.8727833032608032
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.56396484375,
+          "log_loss": 0.7907913327217102
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 1.5,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.68603515625,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.3037109375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.74951171875,
+          "log_loss": 0.517374111883474
+        },
+        "learned_pair": {
+          "accuracy": 0.8369140625,
+          "log_loss": 0.37510914355994324
+        },
+        "original": {
+          "accuracy": 0.837890625,
+          "log_loss": 0.44572561979293823
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.716796875,
+          "log_loss": 0.5666383504867554
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 1.5,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.48681640625,
+      "decoy_pair_selected": 0.3876953125,
+      "cue_pair_recovery": 0.31005859375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.73779296875,
+          "log_loss": 0.537395635750767
+        },
+        "learned_pair": {
+          "accuracy": 0.74169921875,
+          "log_loss": 0.5278242031942539
+        },
+        "original": {
+          "accuracy": 0.82763671875,
+          "log_loss": 0.5201306939125061
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.7177734375,
+          "log_loss": 0.5557600259780884
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 3.0,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.87353515625,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.7978515625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.79931640625,
+          "log_loss": 0.4300087086748652
+        },
+        "learned_pair": {
+          "accuracy": 0.92822265625,
+          "log_loss": 0.22836639396143807
+        },
+        "original": {
+          "accuracy": 0.96240234375,
+          "log_loss": 0.10405771434307098
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.9423828125,
+          "log_loss": 0.2212153971195221
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 3.0,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.7138671875,
+      "decoy_pair_selected": 0.2333984375,
+      "cue_pair_recovery": 0.80029296875,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.78662109375,
+          "log_loss": 0.4494038951780908
+        },
+        "learned_pair": {
+          "accuracy": 0.85595703125,
+          "log_loss": 0.34788423115850375
+        },
+        "original": {
+          "accuracy": 0.95458984375,
+          "log_loss": 0.1365310549736023
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.9375,
+          "log_loss": 0.22588984668254852
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 0.0,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.740234375,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.03515625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7490234375,
+          "log_loss": 0.5188522784252524
+        },
+        "learned_pair": {
+          "accuracy": 0.8681640625,
+          "log_loss": 0.30663836227826136
+        },
+        "original": {
+          "accuracy": 0.6865234375,
+          "log_loss": 1.053371548652649
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.533203125,
+          "log_loss": 0.8679822683334351
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 0.0,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.4580078125,
+      "decoy_pair_selected": 0.46484375,
+      "cue_pair_recovery": 0.037109375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.74365234375,
+          "log_loss": 0.5442119055728252
+        },
+        "learned_pair": {
+          "accuracy": 0.7255859375,
+          "log_loss": 0.7101500163237426
+        },
+        "original": {
+          "accuracy": 0.6640625,
+          "log_loss": 1.3113858699798584
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.54296875,
+          "log_loss": 0.8538556098937988
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 0.5,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.7470703125,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.08984375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7490234375,
+          "log_loss": 0.5157681956769342
+        },
+        "learned_pair": {
+          "accuracy": 0.87255859375,
+          "log_loss": 0.29836807827449346
+        },
+        "original": {
+          "accuracy": 0.74951171875,
+          "log_loss": 0.847686767578125
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.57421875,
+          "log_loss": 0.7983061075210571
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 0.5,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.474609375,
+      "decoy_pair_selected": 0.453125,
+      "cue_pair_recovery": 0.0927734375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.74365234375,
+          "log_loss": 0.5408578139710579
+        },
+        "learned_pair": {
+          "accuracy": 0.7314453125,
+          "log_loss": 0.6950742552207436
+        },
+        "original": {
+          "accuracy": 0.72119140625,
+          "log_loss": 1.0766003131866455
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.583984375,
+          "log_loss": 0.7842217683792114
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 1.5,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.798828125,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.32568359375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7646484375,
+          "log_loss": 0.4905230366193688
+        },
+        "learned_pair": {
+          "accuracy": 0.8984375,
+          "log_loss": 0.24545472396510157
+        },
+        "original": {
+          "accuracy": 0.8662109375,
+          "log_loss": 0.4177575707435608
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.71240234375,
+          "log_loss": 0.5638834834098816
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 1.5,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.533203125,
+      "decoy_pair_selected": 0.4052734375,
+      "cue_pair_recovery": 0.3251953125,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.755859375,
+          "log_loss": 0.5149755432301
+        },
+        "learned_pair": {
+          "accuracy": 0.76123046875,
+          "log_loss": 0.626086910302308
+        },
+        "original": {
+          "accuracy": 0.84033203125,
+          "log_loss": 0.5924614667892456
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.7236328125,
+          "log_loss": 0.5446799993515015
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 3.0,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "pair_recovery": 0.92724609375,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.814453125,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.8037109375,
+          "log_loss": 0.4234814425505763
+        },
+        "learned_pair": {
+          "accuracy": 0.96630859375,
+          "log_loss": 0.10298251666966644
+        },
+        "original": {
+          "accuracy": 0.9814453125,
+          "log_loss": 0.06300494819879532
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.9375,
+          "log_loss": 0.21867318451404572
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 3.0,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "pair_recovery": 0.70654296875,
+      "decoy_pair_selected": 0.26611328125,
+      "cue_pair_recovery": 0.81494140625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.791015625,
+          "log_loss": 0.44661036443998825
+        },
+        "learned_pair": {
+          "accuracy": 0.85205078125,
+          "log_loss": 0.40001722177774435
+        },
+        "original": {
+          "accuracy": 0.96533203125,
+          "log_loss": 0.14237767457962036
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.9423828125,
+          "log_loss": 0.2165221869945526
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 0.0,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.64794921875,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.03515625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.73291015625,
+          "log_loss": 0.5582396002379468
+        },
+        "learned_pair": {
+          "accuracy": 0.81884765625,
+          "log_loss": 0.39896639081306867
+        },
+        "original": {
+          "accuracy": 0.677734375,
+          "log_loss": 0.8798842430114746
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.533203125,
+          "log_loss": 0.8679822683334351
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 0.0,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.4267578125,
+      "decoy_pair_selected": 0.44482421875,
+      "cue_pair_recovery": 0.037109375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7197265625,
+          "log_loss": 0.5800424739537409
+        },
+        "learned_pair": {
+          "accuracy": 0.7099609375,
+          "log_loss": 0.5768106499158002
+        },
+        "original": {
+          "accuracy": 0.66796875,
+          "log_loss": 0.9684386253356934
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.54296875,
+          "log_loss": 0.8538556098937988
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 0.5,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.66064453125,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.08984375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7353515625,
+          "log_loss": 0.552504883014225
+        },
+        "learned_pair": {
+          "accuracy": 0.8271484375,
+          "log_loss": 0.3887220492903493
+        },
+        "original": {
+          "accuracy": 0.72802734375,
+          "log_loss": 0.7251483201980591
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.57421875,
+          "log_loss": 0.7983061075210571
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 0.5,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.4384765625,
+      "decoy_pair_selected": 0.439453125,
+      "cue_pair_recovery": 0.0927734375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.72119140625,
+          "log_loss": 0.5738825988427828
+        },
+        "learned_pair": {
+          "accuracy": 0.7158203125,
+          "log_loss": 0.5710054664409427
+        },
+        "original": {
+          "accuracy": 0.72314453125,
+          "log_loss": 0.8104110360145569
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.583984375,
+          "log_loss": 0.7842217683792114
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 1.5,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.751953125,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.32568359375,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.759765625,
+          "log_loss": 0.5126276350703457
+        },
+        "learned_pair": {
+          "accuracy": 0.876953125,
+          "log_loss": 0.3201898215593405
+        },
+        "original": {
+          "accuracy": 0.849609375,
+          "log_loss": 0.3951369524002075
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.71240234375,
+          "log_loss": 0.5638834834098816
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 1.5,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.529296875,
+      "decoy_pair_selected": 0.37939453125,
+      "cue_pair_recovery": 0.3251953125,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.74853515625,
+          "log_loss": 0.5333270729758843
+        },
+        "learned_pair": {
+          "accuracy": 0.763671875,
+          "log_loss": 0.49811156502403403
+        },
+        "original": {
+          "accuracy": 0.84326171875,
+          "log_loss": 0.4621487855911255
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.7236328125,
+          "log_loss": 0.5446799993515015
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 3.0,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "pair_recovery": 0.91259765625,
+      "decoy_pair_selected": null,
+      "cue_pair_recovery": 0.814453125,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.8115234375,
+          "log_loss": 0.4181708631078429
+        },
+        "learned_pair": {
+          "accuracy": 0.95556640625,
+          "log_loss": 0.19428470072471343
+        },
+        "original": {
+          "accuracy": 0.970703125,
+          "log_loss": 0.08136004954576492
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.9375,
+          "log_loss": 0.21867318451404572
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 3.0,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "pair_recovery": 0.7607421875,
+      "decoy_pair_selected": 0.20166015625,
+      "cue_pair_recovery": 0.81494140625,
+      "metrics": {
+        "uniform": {
+          "accuracy": 0.7998046875,
+          "log_loss": 0.43792083184195646
+        },
+        "learned_pair": {
+          "accuracy": 0.88330078125,
+          "log_loss": 0.3032065059652967
+        },
+        "original": {
+          "accuracy": 0.96484375,
+          "log_loss": 0.10639412701129913
+        },
+        "known_cue_coordinate": {
+          "accuracy": 0.9423828125,
+          "log_loss": 0.2165221869945526
+        }
+      }
+    }
+  ]
+}

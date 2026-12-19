@@ -1,0 +1,4247 @@
+{
+  "config": {
+    "train": 4096,
+    "eval": 2048,
+    "epochs": 25,
+    "seeds": [
+      40,
+      41,
+      42,
+      43
+    ],
+    "training_tokens": 24,
+    "evaluation_tokens": [
+      24,
+      48
+    ],
+    "training_seed_offset": 5000,
+    "evaluation_seed_offset": 12000,
+    "extension_seed_offset": 16000
+  },
+  "rows": [
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5703125,
+          "log_loss": 0.6864064457059937
+        },
+        "broadcast": {
+          "accuracy": 0.646484375,
+          "log_loss": 0.8042228041227037
+        },
+        "contextual": {
+          "accuracy": 0.6318359375,
+          "log_loss": 1.1798494851578942
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.54345703125,
+          "log_loss": 0.6924328589059907
+        },
+        "broadcast": {
+          "accuracy": 0.59130859375,
+          "log_loss": 0.7180536025841305
+        },
+        "contextual": {
+          "accuracy": 0.6025390625,
+          "log_loss": 1.1088614428888153
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.56787109375,
+          "log_loss": 0.6830303190425075
+        },
+        "broadcast": {
+          "accuracy": 0.64013671875,
+          "log_loss": 0.8079108538729707
+        },
+        "contextual": {
+          "accuracy": 0.61328125,
+          "log_loss": 1.3809366330921986
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5517578125,
+          "log_loss": 0.6903422180492422
+        },
+        "broadcast": {
+          "accuracy": 0.5927734375,
+          "log_loss": 0.7162203787967292
+        },
+        "contextual": {
+          "accuracy": 0.59521484375,
+          "log_loss": 1.2219411433411613
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.76513671875,
+          "log_loss": 0.5438656830432747
+        },
+        "broadcast": {
+          "accuracy": 0.69140625,
+          "log_loss": 0.6783396741432314
+        },
+        "contextual": {
+          "accuracy": 0.83837890625,
+          "log_loss": 0.5292050079432424
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.7080078125,
+          "log_loss": 0.5947885132622805
+        },
+        "broadcast": {
+          "accuracy": 0.64599609375,
+          "log_loss": 0.6575199010627735
+        },
+        "contextual": {
+          "accuracy": 0.7861328125,
+          "log_loss": 0.6078905299116848
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.771484375,
+          "log_loss": 0.5403687009198583
+        },
+        "broadcast": {
+          "accuracy": 0.69091796875,
+          "log_loss": 0.6846340656976759
+        },
+        "contextual": {
+          "accuracy": 0.81982421875,
+          "log_loss": 0.6484436622585175
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.7177734375,
+          "log_loss": 0.5928235900234389
+        },
+        "broadcast": {
+          "accuracy": 0.63525390625,
+          "log_loss": 0.6578922522091619
+        },
+        "contextual": {
+          "accuracy": 0.78076171875,
+          "log_loss": 0.6722090413003172
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.943359375,
+          "log_loss": 0.35646930071584737
+        },
+        "broadcast": {
+          "accuracy": 0.826171875,
+          "log_loss": 0.39635965259511596
+        },
+        "contextual": {
+          "accuracy": 0.96044921875,
+          "log_loss": 0.1427424940100278
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.923828125,
+          "log_loss": 0.4142842534280162
+        },
+        "broadcast": {
+          "accuracy": 0.7412109375,
+          "log_loss": 0.5070102119904942
+        },
+        "contextual": {
+          "accuracy": 0.9443359375,
+          "log_loss": 0.16713094102033946
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.94580078125,
+          "log_loss": 0.35415745300738904
+        },
+        "broadcast": {
+          "accuracy": 0.82373046875,
+          "log_loss": 0.39932636663315174
+        },
+        "contextual": {
+          "accuracy": 0.95947265625,
+          "log_loss": 0.15076597745743395
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.92578125,
+          "log_loss": 0.412934162268319
+        },
+        "broadcast": {
+          "accuracy": 0.7392578125,
+          "log_loss": 0.5076496737777533
+        },
+        "contextual": {
+          "accuracy": 0.93798828125,
+          "log_loss": 0.18890952424375748
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5673828125,
+          "log_loss": 0.68699198353223
+        },
+        "broadcast": {
+          "accuracy": 0.63916015625,
+          "log_loss": 0.8029071078516357
+        },
+        "contextual": {
+          "accuracy": 0.6171875,
+          "log_loss": 1.0097606055859703
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5439453125,
+          "log_loss": 0.6935114721571285
+        },
+        "broadcast": {
+          "accuracy": 0.5888671875,
+          "log_loss": 0.7153131751763091
+        },
+        "contextual": {
+          "accuracy": 0.58251953125,
+          "log_loss": 0.9441923765038526
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.56640625,
+          "log_loss": 0.6834040085300728
+        },
+        "broadcast": {
+          "accuracy": 0.62890625,
+          "log_loss": 0.8020662970783532
+        },
+        "contextual": {
+          "accuracy": 0.626953125,
+          "log_loss": 1.06255712254475
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.54638671875,
+          "log_loss": 0.6911648206794114
+        },
+        "broadcast": {
+          "accuracy": 0.58642578125,
+          "log_loss": 0.714056402466325
+        },
+        "contextual": {
+          "accuracy": 0.58056640625,
+          "log_loss": 0.965592747480422
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.76611328125,
+          "log_loss": 0.5430018668510674
+        },
+        "broadcast": {
+          "accuracy": 0.697265625,
+          "log_loss": 0.6740365364461638
+        },
+        "contextual": {
+          "accuracy": 0.79150390625,
+          "log_loss": 0.5317955807393422
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.70654296875,
+          "log_loss": 0.5945648820746794
+        },
+        "broadcast": {
+          "accuracy": 0.63671875,
+          "log_loss": 0.653666737797432
+        },
+        "contextual": {
+          "accuracy": 0.7353515625,
+          "log_loss": 0.6136034572487301
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.767578125,
+          "log_loss": 0.5393691376289682
+        },
+        "broadcast": {
+          "accuracy": 0.69287109375,
+          "log_loss": 0.6778776066740096
+        },
+        "contextual": {
+          "accuracy": 0.7919921875,
+          "log_loss": 0.5820775029813374
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.7099609375,
+          "log_loss": 0.5923911359875219
+        },
+        "broadcast": {
+          "accuracy": 0.63525390625,
+          "log_loss": 0.6548451434207233
+        },
+        "contextual": {
+          "accuracy": 0.73095703125,
+          "log_loss": 0.6324850419175811
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.943359375,
+          "log_loss": 0.3545704693697075
+        },
+        "broadcast": {
+          "accuracy": 0.82568359375,
+          "log_loss": 0.38728878331088906
+        },
+        "contextual": {
+          "accuracy": 0.94384765625,
+          "log_loss": 0.14928835077909383
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.921875,
+          "log_loss": 0.41240453507165054
+        },
+        "broadcast": {
+          "accuracy": 0.744140625,
+          "log_loss": 0.5009890511893973
+        },
+        "contextual": {
+          "accuracy": 0.91552734375,
+          "log_loss": 0.20925957212160148
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.947265625,
+          "log_loss": 0.35203976192809056
+        },
+        "broadcast": {
+          "accuracy": 0.83056640625,
+          "log_loss": 0.3886554190316758
+        },
+        "contextual": {
+          "accuracy": 0.94189453125,
+          "log_loss": 0.15768227706502036
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 40,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.923828125,
+          "log_loss": 0.4108673466912797
+        },
+        "broadcast": {
+          "accuracy": 0.7412109375,
+          "log_loss": 0.5039760673409932
+        },
+        "contextual": {
+          "accuracy": 0.9140625,
+          "log_loss": 0.21245985480346924
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.572265625,
+          "log_loss": 0.6817774415360182
+        },
+        "broadcast": {
+          "accuracy": 0.6142578125,
+          "log_loss": 0.8729156288845092
+        },
+        "contextual": {
+          "accuracy": 0.65234375,
+          "log_loss": 1.2410248410249354
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.55859375,
+          "log_loss": 0.6907247563354444
+        },
+        "broadcast": {
+          "accuracy": 0.60302734375,
+          "log_loss": 0.7394568901722164
+        },
+        "contextual": {
+          "accuracy": 0.6005859375,
+          "log_loss": 1.1404103047785132
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.578125,
+          "log_loss": 0.6793982616624897
+        },
+        "broadcast": {
+          "accuracy": 0.60400390625,
+          "log_loss": 0.9165149828514749
+        },
+        "contextual": {
+          "accuracy": 0.6396484375,
+          "log_loss": 1.3973021743787002
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.55029296875,
+          "log_loss": 0.6904485812939105
+        },
+        "broadcast": {
+          "accuracy": 0.59716796875,
+          "log_loss": 0.7459765321479801
+        },
+        "contextual": {
+          "accuracy": 0.58837890625,
+          "log_loss": 1.2396426955007158
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.767578125,
+          "log_loss": 0.5512012397063561
+        },
+        "broadcast": {
+          "accuracy": 0.69189453125,
+          "log_loss": 0.7059605139272147
+        },
+        "contextual": {
+          "accuracy": 0.8173828125,
+          "log_loss": 0.59852626403248
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.7109375,
+          "log_loss": 0.600938722705645
+        },
+        "broadcast": {
+          "accuracy": 0.64990234375,
+          "log_loss": 0.6715437268702847
+        },
+        "contextual": {
+          "accuracy": 0.759765625,
+          "log_loss": 0.6719340442688033
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.77587890625,
+          "log_loss": 0.5489136200632856
+        },
+        "broadcast": {
+          "accuracy": 0.67041015625,
+          "log_loss": 0.7532903650662855
+        },
+        "contextual": {
+          "accuracy": 0.8095703125,
+          "log_loss": 0.6798599390807059
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.71240234375,
+          "log_loss": 0.600636346298124
+        },
+        "broadcast": {
+          "accuracy": 0.638671875,
+          "log_loss": 0.6764098658544799
+        },
+        "contextual": {
+          "accuracy": 0.7568359375,
+          "log_loss": 0.7240040286666029
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.953125,
+          "log_loss": 0.3756276996001552
+        },
+        "broadcast": {
+          "accuracy": 0.8359375,
+          "log_loss": 0.3924994714755322
+        },
+        "contextual": {
+          "accuracy": 0.9658203125,
+          "log_loss": 0.10405334833866113
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.923828125,
+          "log_loss": 0.4316868376527269
+        },
+        "broadcast": {
+          "accuracy": 0.7548828125,
+          "log_loss": 0.5001956007260269
+        },
+        "contextual": {
+          "accuracy": 0.94140625,
+          "log_loss": 0.18294304202224704
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.95263671875,
+          "log_loss": 0.374284916796466
+        },
+        "broadcast": {
+          "accuracy": 0.81396484375,
+          "log_loss": 0.4319104176191904
+        },
+        "contextual": {
+          "accuracy": 0.96630859375,
+          "log_loss": 0.12184427466914721
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.92578125,
+          "log_loss": 0.4312890836684071
+        },
+        "broadcast": {
+          "accuracy": 0.74853515625,
+          "log_loss": 0.5046156447317762
+        },
+        "contextual": {
+          "accuracy": 0.93603515625,
+          "log_loss": 0.20200334098125255
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.57763671875,
+          "log_loss": 0.6831652862794249
+        },
+        "broadcast": {
+          "accuracy": 0.6171875,
+          "log_loss": 0.8298918229810741
+        },
+        "contextual": {
+          "accuracy": 0.6328125,
+          "log_loss": 1.0538864326630635
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.55029296875,
+          "log_loss": 0.6924942874256927
+        },
+        "broadcast": {
+          "accuracy": 0.5966796875,
+          "log_loss": 0.7264309076061908
+        },
+        "contextual": {
+          "accuracy": 0.58642578125,
+          "log_loss": 1.0017477818484388
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.572265625,
+          "log_loss": 0.6809643014041746
+        },
+        "broadcast": {
+          "accuracy": 0.609375,
+          "log_loss": 0.8479321882112079
+        },
+        "contextual": {
+          "accuracy": 0.62890625,
+          "log_loss": 1.0787105509964423
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5478515625,
+          "log_loss": 0.6924595437816393
+        },
+        "broadcast": {
+          "accuracy": 0.59228515625,
+          "log_loss": 0.7276424389490115
+        },
+        "contextual": {
+          "accuracy": 0.57470703125,
+          "log_loss": 1.0423466906023222
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.765625,
+          "log_loss": 0.5506691811987949
+        },
+        "broadcast": {
+          "accuracy": 0.68798828125,
+          "log_loss": 0.6720118301809812
+        },
+        "contextual": {
+          "accuracy": 0.80810546875,
+          "log_loss": 0.5518624964497623
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.70361328125,
+          "log_loss": 0.6008094066669485
+        },
+        "broadcast": {
+          "accuracy": 0.6494140625,
+          "log_loss": 0.6597952631706263
+        },
+        "contextual": {
+          "accuracy": 0.732421875,
+          "log_loss": 0.6377814205785572
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.77197265625,
+          "log_loss": 0.5487987521655096
+        },
+        "broadcast": {
+          "accuracy": 0.67822265625,
+          "log_loss": 0.6917306524259572
+        },
+        "contextual": {
+          "accuracy": 0.80029296875,
+          "log_loss": 0.5628779271047346
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.70361328125,
+          "log_loss": 0.6007780582617388
+        },
+        "broadcast": {
+          "accuracy": 0.6416015625,
+          "log_loss": 0.6607213681852746
+        },
+        "contextual": {
+          "accuracy": 0.724609375,
+          "log_loss": 0.6601652944775753
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.947265625,
+          "log_loss": 0.37452301155367496
+        },
+        "broadcast": {
+          "accuracy": 0.8388671875,
+          "log_loss": 0.37130232976920396
+        },
+        "contextual": {
+          "accuracy": 0.9560546875,
+          "log_loss": 0.12022401886525823
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.91455078125,
+          "log_loss": 0.42987409116119574
+        },
+        "broadcast": {
+          "accuracy": 0.75439453125,
+          "log_loss": 0.4945411600982378
+        },
+        "contextual": {
+          "accuracy": 0.9189453125,
+          "log_loss": 0.1982741290615993
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.9501953125,
+          "log_loss": 0.3733297646565202
+        },
+        "broadcast": {
+          "accuracy": 0.83544921875,
+          "log_loss": 0.3889827842628589
+        },
+        "contextual": {
+          "accuracy": 0.95166015625,
+          "log_loss": 0.13070530333864974
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 41,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.91943359375,
+          "log_loss": 0.4296231940083352
+        },
+        "broadcast": {
+          "accuracy": 0.7490234375,
+          "log_loss": 0.49534687405975186
+        },
+        "contextual": {
+          "accuracy": 0.91162109375,
+          "log_loss": 0.2112581813872697
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.544921875,
+          "log_loss": 0.6949448250577819
+        },
+        "broadcast": {
+          "accuracy": 0.63623046875,
+          "log_loss": 0.8306420090870261
+        },
+        "contextual": {
+          "accuracy": 0.6396484375,
+          "log_loss": 1.0706830972349834
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.52490234375,
+          "log_loss": 0.6953148666242848
+        },
+        "broadcast": {
+          "accuracy": 0.572265625,
+          "log_loss": 0.7480168296196092
+        },
+        "contextual": {
+          "accuracy": 0.59814453125,
+          "log_loss": 1.0113862499574364
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.54052734375,
+          "log_loss": 0.6935468448235043
+        },
+        "broadcast": {
+          "accuracy": 0.63134765625,
+          "log_loss": 0.8535494532310788
+        },
+        "contextual": {
+          "accuracy": 0.634765625,
+          "log_loss": 1.2062069369805388
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.533203125,
+          "log_loss": 0.6945728213673608
+        },
+        "broadcast": {
+          "accuracy": 0.57568359375,
+          "log_loss": 0.7471681868471205
+        },
+        "contextual": {
+          "accuracy": 0.59619140625,
+          "log_loss": 1.0832279214405651
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.638671875,
+          "log_loss": 0.639241137652041
+        },
+        "broadcast": {
+          "accuracy": 0.69970703125,
+          "log_loss": 0.6835250472947964
+        },
+        "contextual": {
+          "accuracy": 0.8154296875,
+          "log_loss": 0.554210191828209
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.60205078125,
+          "log_loss": 0.6612363126541614
+        },
+        "broadcast": {
+          "accuracy": 0.6181640625,
+          "log_loss": 0.6913659473896082
+        },
+        "contextual": {
+          "accuracy": 0.74267578125,
+          "log_loss": 0.6622552063773302
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.64208984375,
+          "log_loss": 0.6387493662264315
+        },
+        "broadcast": {
+          "accuracy": 0.708984375,
+          "log_loss": 0.7032030709279509
+        },
+        "contextual": {
+          "accuracy": 0.7958984375,
+          "log_loss": 0.6601452373548035
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.6083984375,
+          "log_loss": 0.6607554497372414
+        },
+        "broadcast": {
+          "accuracy": 0.62109375,
+          "log_loss": 0.692292110692755
+        },
+        "contextual": {
+          "accuracy": 0.72998046875,
+          "log_loss": 0.724144505000172
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.69140625,
+          "log_loss": 0.5704367740617677
+        },
+        "broadcast": {
+          "accuracy": 0.8271484375,
+          "log_loss": 0.3855833458583944
+        },
+        "contextual": {
+          "accuracy": 0.95703125,
+          "log_loss": 0.13391621914871926
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.689453125,
+          "log_loss": 0.6009129539018829
+        },
+        "broadcast": {
+          "accuracy": 0.72216796875,
+          "log_loss": 0.5353743287186312
+        },
+        "contextual": {
+          "accuracy": 0.92431640625,
+          "log_loss": 0.20738524652737744
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.68994140625,
+          "log_loss": 0.5711579774490355
+        },
+        "broadcast": {
+          "accuracy": 0.83740234375,
+          "log_loss": 0.39712724731519544
+        },
+        "contextual": {
+          "accuracy": 0.9521484375,
+          "log_loss": 0.18472695971252098
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.69189453125,
+          "log_loss": 0.6008958693039251
+        },
+        "broadcast": {
+          "accuracy": 0.72021484375,
+          "log_loss": 0.5375686246681459
+        },
+        "contextual": {
+          "accuracy": 0.92041015625,
+          "log_loss": 0.2386840649839238
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.53759765625,
+          "log_loss": 0.6956338398520671
+        },
+        "broadcast": {
+          "accuracy": 0.626953125,
+          "log_loss": 0.786543983851609
+        },
+        "contextual": {
+          "accuracy": 0.6474609375,
+          "log_loss": 0.9281715485487696
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.53662109375,
+          "log_loss": 0.6939715740089369
+        },
+        "broadcast": {
+          "accuracy": 0.578125,
+          "log_loss": 0.7227468962360252
+        },
+        "contextual": {
+          "accuracy": 0.5888671875,
+          "log_loss": 0.9167863171514725
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.54296875,
+          "log_loss": 0.693781384870698
+        },
+        "broadcast": {
+          "accuracy": 0.62255859375,
+          "log_loss": 0.8195602371608657
+        },
+        "contextual": {
+          "accuracy": 0.63427734375,
+          "log_loss": 0.9850967013472652
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.54052734375,
+          "log_loss": 0.6928866655214396
+        },
+        "broadcast": {
+          "accuracy": 0.57470703125,
+          "log_loss": 0.722835540501398
+        },
+        "contextual": {
+          "accuracy": 0.58349609375,
+          "log_loss": 0.9396924387205007
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.6357421875,
+          "log_loss": 0.6396747922397898
+        },
+        "broadcast": {
+          "accuracy": 0.68603515625,
+          "log_loss": 0.6604990534832664
+        },
+        "contextual": {
+          "accuracy": 0.79638671875,
+          "log_loss": 0.53606966416046
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.6025390625,
+          "log_loss": 0.6599886564019872
+        },
+        "broadcast": {
+          "accuracy": 0.61669921875,
+          "log_loss": 0.6710286799580982
+        },
+        "contextual": {
+          "accuracy": 0.720703125,
+          "log_loss": 0.6374029243529176
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.64306640625,
+          "log_loss": 0.638628518681543
+        },
+        "broadcast": {
+          "accuracy": 0.6923828125,
+          "log_loss": 0.6897668737162049
+        },
+        "contextual": {
+          "accuracy": 0.79345703125,
+          "log_loss": 0.5796108026368059
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.61376953125,
+          "log_loss": 0.6591163340609738
+        },
+        "broadcast": {
+          "accuracy": 0.6171875,
+          "log_loss": 0.6715370526324713
+        },
+        "contextual": {
+          "accuracy": 0.71142578125,
+          "log_loss": 0.6593175016569768
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.6865234375,
+          "log_loss": 0.5727459803206134
+        },
+        "broadcast": {
+          "accuracy": 0.83349609375,
+          "log_loss": 0.3855499187444158
+        },
+        "contextual": {
+          "accuracy": 0.939453125,
+          "log_loss": 0.16091162544126564
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.68896484375,
+          "log_loss": 0.6023293946073771
+        },
+        "broadcast": {
+          "accuracy": 0.7197265625,
+          "log_loss": 0.5339528282443244
+        },
+        "contextual": {
+          "accuracy": 0.8974609375,
+          "log_loss": 0.24459785507169324
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.6826171875,
+          "log_loss": 0.5727929843528738
+        },
+        "broadcast": {
+          "accuracy": 0.81591796875,
+          "log_loss": 0.4071763483272214
+        },
+        "contextual": {
+          "accuracy": 0.93359375,
+          "log_loss": 0.17702817447809815
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 42,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.69873046875,
+          "log_loss": 0.6018355114920255
+        },
+        "broadcast": {
+          "accuracy": 0.716796875,
+          "log_loss": 0.5357408788552801
+        },
+        "contextual": {
+          "accuracy": 0.896484375,
+          "log_loss": 0.2546791195650757
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.56640625,
+          "log_loss": 0.6855469808680605
+        },
+        "broadcast": {
+          "accuracy": 0.64599609375,
+          "log_loss": 0.8141710813137444
+        },
+        "contextual": {
+          "accuracy": 0.62841796875,
+          "log_loss": 1.1066589252991275
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5556640625,
+          "log_loss": 0.6865069309692335
+        },
+        "broadcast": {
+          "accuracy": 0.603515625,
+          "log_loss": 0.7227534754888945
+        },
+        "contextual": {
+          "accuracy": 0.60400390625,
+          "log_loss": 1.0311732152045165
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.57470703125,
+          "log_loss": 0.6811727732168755
+        },
+        "broadcast": {
+          "accuracy": 0.6328125,
+          "log_loss": 0.8337368561356444
+        },
+        "contextual": {
+          "accuracy": 0.61865234375,
+          "log_loss": 1.2551687506972347
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.56396484375,
+          "log_loss": 0.6839718658946996
+        },
+        "broadcast": {
+          "accuracy": 0.6005859375,
+          "log_loss": 0.729350888997769
+        },
+        "contextual": {
+          "accuracy": 0.5947265625,
+          "log_loss": 1.1234086143064301
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.77001953125,
+          "log_loss": 0.5478139039508778
+        },
+        "broadcast": {
+          "accuracy": 0.69775390625,
+          "log_loss": 0.6942347173760615
+        },
+        "contextual": {
+          "accuracy": 0.8037109375,
+          "log_loss": 0.5441173287470269
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.7197265625,
+          "log_loss": 0.593863305829539
+        },
+        "broadcast": {
+          "accuracy": 0.63427734375,
+          "log_loss": 0.6712802448682673
+        },
+        "contextual": {
+          "accuracy": 0.7626953125,
+          "log_loss": 0.6388172462512853
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.775390625,
+          "log_loss": 0.5446372973717573
+        },
+        "broadcast": {
+          "accuracy": 0.685546875,
+          "log_loss": 0.7162512490434522
+        },
+        "contextual": {
+          "accuracy": 0.79541015625,
+          "log_loss": 0.6712211212903838
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.7236328125,
+          "log_loss": 0.5916819404120355
+        },
+        "broadcast": {
+          "accuracy": 0.63232421875,
+          "log_loss": 0.677033493667135
+        },
+        "contextual": {
+          "accuracy": 0.75146484375,
+          "log_loss": 0.7214655998861618
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.95263671875,
+          "log_loss": 0.36887908019076554
+        },
+        "broadcast": {
+          "accuracy": 0.82763671875,
+          "log_loss": 0.4027202334904808
+        },
+        "contextual": {
+          "accuracy": 0.9619140625,
+          "log_loss": 0.11206887273885643
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.9287109375,
+          "log_loss": 0.4216247632892491
+        },
+        "broadcast": {
+          "accuracy": 0.72265625,
+          "log_loss": 0.5307661940857102
+        },
+        "contextual": {
+          "accuracy": 0.93994140625,
+          "log_loss": 0.17417397695884426
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.9560546875,
+          "log_loss": 0.3675680016698212
+        },
+        "broadcast": {
+          "accuracy": 0.81640625,
+          "log_loss": 0.4185138871112873
+        },
+        "contextual": {
+          "accuracy": 0.95166015625,
+          "log_loss": 0.16749553852421617
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.92919921875,
+          "log_loss": 0.4205449348533361
+        },
+        "broadcast": {
+          "accuracy": 0.71435546875,
+          "log_loss": 0.5359151991899256
+        },
+        "contextual": {
+          "accuracy": 0.9365234375,
+          "log_loss": 0.21506749849110898
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.56884765625,
+          "log_loss": 0.6856534163148331
+        },
+        "broadcast": {
+          "accuracy": 0.6318359375,
+          "log_loss": 0.8664354173004539
+        },
+        "contextual": {
+          "accuracy": 0.61376953125,
+          "log_loss": 1.0870138000618732
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.56298828125,
+          "log_loss": 0.6863950250537547
+        },
+        "broadcast": {
+          "accuracy": 0.59423828125,
+          "log_loss": 0.7393737060789871
+        },
+        "contextual": {
+          "accuracy": 0.57373046875,
+          "log_loss": 1.031288757740115
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.580078125,
+          "log_loss": 0.6816009357729538
+        },
+        "broadcast": {
+          "accuracy": 0.609375,
+          "log_loss": 0.8782484248004719
+        },
+        "contextual": {
+          "accuracy": 0.60302734375,
+          "log_loss": 1.124587514163304
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5703125,
+          "log_loss": 0.6839946490764928
+        },
+        "broadcast": {
+          "accuracy": 0.59521484375,
+          "log_loss": 0.7437972462653918
+        },
+        "contextual": {
+          "accuracy": 0.58056640625,
+          "log_loss": 1.0216547972003271
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.77392578125,
+          "log_loss": 0.548700177766979
+        },
+        "broadcast": {
+          "accuracy": 0.6767578125,
+          "log_loss": 0.7403341057875463
+        },
+        "contextual": {
+          "accuracy": 0.7666015625,
+          "log_loss": 0.6527635278774953
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.72705078125,
+          "log_loss": 0.5942336667236268
+        },
+        "broadcast": {
+          "accuracy": 0.6357421875,
+          "log_loss": 0.6885933681794085
+        },
+        "contextual": {
+          "accuracy": 0.712890625,
+          "log_loss": 0.7169660403425925
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.7802734375,
+          "log_loss": 0.5458188810389482
+        },
+        "broadcast": {
+          "accuracy": 0.67138671875,
+          "log_loss": 0.7515557622126264
+        },
+        "contextual": {
+          "accuracy": 0.75390625,
+          "log_loss": 0.6786798366279512
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.728515625,
+          "log_loss": 0.5921822187344021
+        },
+        "broadcast": {
+          "accuracy": 0.63232421875,
+          "log_loss": 0.6927058288377244
+        },
+        "contextual": {
+          "accuracy": 0.7099609375,
+          "log_loss": 0.7101309670368479
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.95068359375,
+          "log_loss": 0.3706878531322913
+        },
+        "broadcast": {
+          "accuracy": 0.81787109375,
+          "log_loss": 0.43713887133294943
+        },
+        "contextual": {
+          "accuracy": 0.9345703125,
+          "log_loss": 0.19288831682734178
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.9287109375,
+          "log_loss": 0.4228478829516983
+        },
+        "broadcast": {
+          "accuracy": 0.7216796875,
+          "log_loss": 0.5494316936597169
+        },
+        "contextual": {
+          "accuracy": 0.90234375,
+          "log_loss": 0.2377230596891464
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.95166015625,
+          "log_loss": 0.3696392575913782
+        },
+        "broadcast": {
+          "accuracy": 0.806640625,
+          "log_loss": 0.44913225710479393
+        },
+        "contextual": {
+          "accuracy": 0.93212890625,
+          "log_loss": 0.19651345871052867
+        }
+      }
+    },
+    {
+      "correlation": 0.75,
+      "seed": 43,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.9296875,
+          "log_loss": 0.42194023056377905
+        },
+        "broadcast": {
+          "accuracy": 0.716796875,
+          "log_loss": 0.5536953487218679
+        },
+        "contextual": {
+          "accuracy": 0.9033203125,
+          "log_loss": 0.23698470454072712
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.57373046875,
+          "log_loss": 0.6848441940698193
+        },
+        "broadcast": {
+          "accuracy": 0.64794921875,
+          "log_loss": 0.7855607475170735
+        },
+        "contextual": {
+          "accuracy": 0.6865234375,
+          "log_loss": 1.1393014281281935
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5498046875,
+          "log_loss": 0.6909277382685453
+        },
+        "broadcast": {
+          "accuracy": 0.6025390625,
+          "log_loss": 0.7101422175818808
+        },
+        "contextual": {
+          "accuracy": 0.6435546875,
+          "log_loss": 0.9960128317400196
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5712890625,
+          "log_loss": 0.6824297546735664
+        },
+        "broadcast": {
+          "accuracy": 0.65234375,
+          "log_loss": 0.7877133149302085
+        },
+        "contextual": {
+          "accuracy": 0.66357421875,
+          "log_loss": 1.4559197841210165
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5498046875,
+          "log_loss": 0.6894168703292336
+        },
+        "broadcast": {
+          "accuracy": 0.59912109375,
+          "log_loss": 0.7062356230567235
+        },
+        "contextual": {
+          "accuracy": 0.63818359375,
+          "log_loss": 1.1894807210034257
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.759765625,
+          "log_loss": 0.5482271570371572
+        },
+        "broadcast": {
+          "accuracy": 0.7021484375,
+          "log_loss": 0.659327755146549
+        },
+        "contextual": {
+          "accuracy": 0.87939453125,
+          "log_loss": 0.42262627067688496
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.7041015625,
+          "log_loss": 0.5977945185039417
+        },
+        "broadcast": {
+          "accuracy": 0.64306640625,
+          "log_loss": 0.6510595293112887
+        },
+        "contextual": {
+          "accuracy": 0.83837890625,
+          "log_loss": 0.4604211694831283
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.77099609375,
+          "log_loss": 0.5453105628718112
+        },
+        "broadcast": {
+          "accuracy": 0.7080078125,
+          "log_loss": 0.6620016681000409
+        },
+        "contextual": {
+          "accuracy": 0.86279296875,
+          "log_loss": 0.6022725712935508
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.7109375,
+          "log_loss": 0.5962283015063042
+        },
+        "broadcast": {
+          "accuracy": 0.64599609375,
+          "log_loss": 0.6493327564678153
+        },
+        "contextual": {
+          "accuracy": 0.82568359375,
+          "log_loss": 0.5919119928527954
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.93896484375,
+          "log_loss": 0.36609678925242695
+        },
+        "broadcast": {
+          "accuracy": 0.82763671875,
+          "log_loss": 0.3905029081302604
+        },
+        "contextual": {
+          "accuracy": 0.978515625,
+          "log_loss": 0.07910747528840223
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.91845703125,
+          "log_loss": 0.42448185686771844
+        },
+        "broadcast": {
+          "accuracy": 0.7421875,
+          "log_loss": 0.5067092487367818
+        },
+        "contextual": {
+          "accuracy": 0.9619140625,
+          "log_loss": 0.1119088546884199
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.94091796875,
+          "log_loss": 0.3637814904267876
+        },
+        "broadcast": {
+          "accuracy": 0.82568359375,
+          "log_loss": 0.3882358464698486
+        },
+        "contextual": {
+          "accuracy": 0.96875,
+          "log_loss": 0.1296287472122867
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.9208984375,
+          "log_loss": 0.42323779776128784
+        },
+        "broadcast": {
+          "accuracy": 0.74560546875,
+          "log_loss": 0.5058643813638468
+        },
+        "contextual": {
+          "accuracy": 0.953125,
+          "log_loss": 0.15756683728841653
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5712890625,
+          "log_loss": 0.6850210078503143
+        },
+        "broadcast": {
+          "accuracy": 0.6435546875,
+          "log_loss": 0.7921246839878403
+        },
+        "contextual": {
+          "accuracy": 0.68212890625,
+          "log_loss": 0.9792164999757546
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.54736328125,
+          "log_loss": 0.6917007937610726
+        },
+        "broadcast": {
+          "accuracy": 0.591796875,
+          "log_loss": 0.7106531503165554
+        },
+        "contextual": {
+          "accuracy": 0.625,
+          "log_loss": 0.9317363557626619
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.56884765625,
+          "log_loss": 0.6825494472584043
+        },
+        "broadcast": {
+          "accuracy": 0.6376953125,
+          "log_loss": 0.790852269509003
+        },
+        "contextual": {
+          "accuracy": 0.6611328125,
+          "log_loss": 1.0786552390222954
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5537109375,
+          "log_loss": 0.6900141701603407
+        },
+        "broadcast": {
+          "accuracy": 0.5947265625,
+          "log_loss": 0.7085684926631362
+        },
+        "contextual": {
+          "accuracy": 0.615234375,
+          "log_loss": 0.9681021965842511
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.76220703125,
+          "log_loss": 0.5465911737288374
+        },
+        "broadcast": {
+          "accuracy": 0.71044921875,
+          "log_loss": 0.6639983292440388
+        },
+        "contextual": {
+          "accuracy": 0.84912109375,
+          "log_loss": 0.44206089973591217
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.7041015625,
+          "log_loss": 0.5970360556225379
+        },
+        "broadcast": {
+          "accuracy": 0.64306640625,
+          "log_loss": 0.648912489182575
+        },
+        "contextual": {
+          "accuracy": 0.78173828125,
+          "log_loss": 0.5355048315970815
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.77392578125,
+          "log_loss": 0.5436657335231794
+        },
+        "broadcast": {
+          "accuracy": 0.7060546875,
+          "log_loss": 0.6635503804194172
+        },
+        "contextual": {
+          "accuracy": 0.83984375,
+          "log_loss": 0.49610584693440074
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.7119140625,
+          "log_loss": 0.5953282319816995
+        },
+        "broadcast": {
+          "accuracy": 0.63818359375,
+          "log_loss": 0.6490417188013868
+        },
+        "contextual": {
+          "accuracy": 0.78173828125,
+          "log_loss": 0.5501971092900042
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.943359375,
+          "log_loss": 0.36323325836843723
+        },
+        "broadcast": {
+          "accuracy": 0.8251953125,
+          "log_loss": 0.3866065555686917
+        },
+        "contextual": {
+          "accuracy": 0.96435546875,
+          "log_loss": 0.09926085449831701
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.91943359375,
+          "log_loss": 0.42162768376170634
+        },
+        "broadcast": {
+          "accuracy": 0.73974609375,
+          "log_loss": 0.5009276061883398
+        },
+        "contextual": {
+          "accuracy": 0.9326171875,
+          "log_loss": 0.1634325156621914
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.94677734375,
+          "log_loss": 0.3608252616754899
+        },
+        "broadcast": {
+          "accuracy": 0.83203125,
+          "log_loss": 0.38309242370122615
+        },
+        "contextual": {
+          "accuracy": 0.95947265625,
+          "log_loss": 0.10747262266882114
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 40,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.9189453125,
+          "log_loss": 0.4202733260465611
+        },
+        "broadcast": {
+          "accuracy": 0.74267578125,
+          "log_loss": 0.5019802841369407
+        },
+        "contextual": {
+          "accuracy": 0.93359375,
+          "log_loss": 0.1709728971816543
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.58056640625,
+          "log_loss": 0.682728742553997
+        },
+        "broadcast": {
+          "accuracy": 0.63427734375,
+          "log_loss": 0.8391599633098197
+        },
+        "contextual": {
+          "accuracy": 0.68017578125,
+          "log_loss": 1.2146110123447433
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.54931640625,
+          "log_loss": 0.6914331939546183
+        },
+        "broadcast": {
+          "accuracy": 0.61376953125,
+          "log_loss": 0.7261871874010704
+        },
+        "contextual": {
+          "accuracy": 0.6376953125,
+          "log_loss": 1.106232879160507
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.58056640625,
+          "log_loss": 0.6804394658004723
+        },
+        "broadcast": {
+          "accuracy": 0.62353515625,
+          "log_loss": 0.8870126679847223
+        },
+        "contextual": {
+          "accuracy": 0.6611328125,
+          "log_loss": 1.438440694988625
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.55029296875,
+          "log_loss": 0.6912657275515928
+        },
+        "broadcast": {
+          "accuracy": 0.5986328125,
+          "log_loss": 0.7327721922634205
+        },
+        "contextual": {
+          "accuracy": 0.62939453125,
+          "log_loss": 1.2259859234078192
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.76123046875,
+          "log_loss": 0.5589034118534877
+        },
+        "broadcast": {
+          "accuracy": 0.689453125,
+          "log_loss": 0.6871031777791855
+        },
+        "contextual": {
+          "accuracy": 0.86865234375,
+          "log_loss": 0.48000151153883
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.70947265625,
+          "log_loss": 0.6071209468244513
+        },
+        "broadcast": {
+          "accuracy": 0.642578125,
+          "log_loss": 0.6657067355350967
+        },
+        "contextual": {
+          "accuracy": 0.81787109375,
+          "log_loss": 0.5744182411925227
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.76904296875,
+          "log_loss": 0.5564851521665232
+        },
+        "broadcast": {
+          "accuracy": 0.67626953125,
+          "log_loss": 0.7399100817957983
+        },
+        "contextual": {
+          "accuracy": 0.85205078125,
+          "log_loss": 0.6119051055215396
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.71240234375,
+          "log_loss": 0.606782364474415
+        },
+        "broadcast": {
+          "accuracy": 0.640625,
+          "log_loss": 0.6711718926200569
+        },
+        "contextual": {
+          "accuracy": 0.81005859375,
+          "log_loss": 0.6406632283559215
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.939453125,
+          "log_loss": 0.38766499790662573
+        },
+        "broadcast": {
+          "accuracy": 0.83447265625,
+          "log_loss": 0.3967123948315937
+        },
+        "contextual": {
+          "accuracy": 0.97509765625,
+          "log_loss": 0.09374260335564466
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.912109375,
+          "log_loss": 0.4443466314193256
+        },
+        "broadcast": {
+          "accuracy": 0.74560546875,
+          "log_loss": 0.5126562176053043
+        },
+        "contextual": {
+          "accuracy": 0.9501953125,
+          "log_loss": 0.163209547601082
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.93994140625,
+          "log_loss": 0.38617566391149116
+        },
+        "broadcast": {
+          "accuracy": 0.80908203125,
+          "log_loss": 0.43854326424378365
+        },
+        "contextual": {
+          "accuracy": 0.97412109375,
+          "log_loss": 0.11581031173144449
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.9111328125,
+          "log_loss": 0.44394633818762425
+        },
+        "broadcast": {
+          "accuracy": 0.74169921875,
+          "log_loss": 0.5165804953245738
+        },
+        "contextual": {
+          "accuracy": 0.9482421875,
+          "log_loss": 0.17029369128566513
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.57861328125,
+          "log_loss": 0.683951869842266
+        },
+        "broadcast": {
+          "accuracy": 0.62890625,
+          "log_loss": 0.8142705211328759
+        },
+        "contextual": {
+          "accuracy": 0.6904296875,
+          "log_loss": 0.9308953039296674
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.55029296875,
+          "log_loss": 0.6931518415150189
+        },
+        "broadcast": {
+          "accuracy": 0.6005859375,
+          "log_loss": 0.7216930343127935
+        },
+        "contextual": {
+          "accuracy": 0.62939453125,
+          "log_loss": 0.8981618459308037
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.57275390625,
+          "log_loss": 0.6818719899647651
+        },
+        "broadcast": {
+          "accuracy": 0.61474609375,
+          "log_loss": 0.8372848959984642
+        },
+        "contextual": {
+          "accuracy": 0.681640625,
+          "log_loss": 1.0199764661899098
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5478515625,
+          "log_loss": 0.6931969089393385
+        },
+        "broadcast": {
+          "accuracy": 0.6005859375,
+          "log_loss": 0.7233101961786526
+        },
+        "contextual": {
+          "accuracy": 0.61669921875,
+          "log_loss": 0.9632857764936346
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.7626953125,
+          "log_loss": 0.5586602511042383
+        },
+        "broadcast": {
+          "accuracy": 0.70068359375,
+          "log_loss": 0.6671354282493971
+        },
+        "contextual": {
+          "accuracy": 0.849609375,
+          "log_loss": 0.4158782617368135
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.7021484375,
+          "log_loss": 0.6072847611664299
+        },
+        "broadcast": {
+          "accuracy": 0.64990234375,
+          "log_loss": 0.6603353412086337
+        },
+        "contextual": {
+          "accuracy": 0.787109375,
+          "log_loss": 0.5087427021541973
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.765625,
+          "log_loss": 0.5566346813729286
+        },
+        "broadcast": {
+          "accuracy": 0.68310546875,
+          "log_loss": 0.6954702552477607
+        },
+        "contextual": {
+          "accuracy": 0.84765625,
+          "log_loss": 0.46613373393448715
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.70166015625,
+          "log_loss": 0.6072019863284435
+        },
+        "broadcast": {
+          "accuracy": 0.640625,
+          "log_loss": 0.6619133024860056
+        },
+        "contextual": {
+          "accuracy": 0.77978515625,
+          "log_loss": 0.5399190238612949
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.9365234375,
+          "log_loss": 0.386814443042721
+        },
+        "broadcast": {
+          "accuracy": 0.83837890625,
+          "log_loss": 0.38603492032738057
+        },
+        "contextual": {
+          "accuracy": 0.96826171875,
+          "log_loss": 0.08318316846349402
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.90380859375,
+          "log_loss": 0.4429490882663817
+        },
+        "broadcast": {
+          "accuracy": 0.744140625,
+          "log_loss": 0.5081988525497789
+        },
+        "contextual": {
+          "accuracy": 0.931640625,
+          "log_loss": 0.1614001191288052
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.935546875,
+          "log_loss": 0.3854571061406977
+        },
+        "broadcast": {
+          "accuracy": 0.83056640625,
+          "log_loss": 0.41170619961819976
+        },
+        "contextual": {
+          "accuracy": 0.9677734375,
+          "log_loss": 0.0966003020636634
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 41,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.9072265625,
+          "log_loss": 0.4427132403438634
+        },
+        "broadcast": {
+          "accuracy": 0.7353515625,
+          "log_loss": 0.5094698790867118
+        },
+        "contextual": {
+          "accuracy": 0.9365234375,
+          "log_loss": 0.16397656005236033
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5322265625,
+          "log_loss": 0.6979395138942824
+        },
+        "broadcast": {
+          "accuracy": 0.65087890625,
+          "log_loss": 0.7995977469476184
+        },
+        "contextual": {
+          "accuracy": 0.6767578125,
+          "log_loss": 1.0922819463215951
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5302734375,
+          "log_loss": 0.6967163062690314
+        },
+        "broadcast": {
+          "accuracy": 0.578125,
+          "log_loss": 0.739741883568793
+        },
+        "contextual": {
+          "accuracy": 0.63330078125,
+          "log_loss": 1.0154372063487953
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.54296875,
+          "log_loss": 0.6974293994909786
+        },
+        "broadcast": {
+          "accuracy": 0.6474609375,
+          "log_loss": 0.837710928360675
+        },
+        "contextual": {
+          "accuracy": 0.66748046875,
+          "log_loss": 1.333733398461073
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.52294921875,
+          "log_loss": 0.6963654309002296
+        },
+        "broadcast": {
+          "accuracy": 0.58984375,
+          "log_loss": 0.7397983488474654
+        },
+        "contextual": {
+          "accuracy": 0.6279296875,
+          "log_loss": 1.1370858595523539
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.62939453125,
+          "log_loss": 0.6443512890200422
+        },
+        "broadcast": {
+          "accuracy": 0.7041015625,
+          "log_loss": 0.669932689918313
+        },
+        "contextual": {
+          "accuracy": 0.8642578125,
+          "log_loss": 0.4575678151477057
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.6005859375,
+          "log_loss": 0.6642322008681496
+        },
+        "broadcast": {
+          "accuracy": 0.61572265625,
+          "log_loss": 0.6878203733997725
+        },
+        "contextual": {
+          "accuracy": 0.79736328125,
+          "log_loss": 0.5510436945778854
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.64306640625,
+          "log_loss": 0.6444989716694387
+        },
+        "broadcast": {
+          "accuracy": 0.69775390625,
+          "log_loss": 0.7047384174778771
+        },
+        "contextual": {
+          "accuracy": 0.83837890625,
+          "log_loss": 0.6404944299412403
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.61376953125,
+          "log_loss": 0.6640320863198975
+        },
+        "broadcast": {
+          "accuracy": 0.62646484375,
+          "log_loss": 0.6896320483248064
+        },
+        "contextual": {
+          "accuracy": 0.79296875,
+          "log_loss": 0.6521739591764284
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.68359375,
+          "log_loss": 0.5790529945328331
+        },
+        "broadcast": {
+          "accuracy": 0.82470703125,
+          "log_loss": 0.39547157404324007
+        },
+        "contextual": {
+          "accuracy": 0.97314453125,
+          "log_loss": 0.08258228873078866
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.6796875,
+          "log_loss": 0.6083784606457806
+        },
+        "broadcast": {
+          "accuracy": 0.7138671875,
+          "log_loss": 0.5438497726389553
+        },
+        "contextual": {
+          "accuracy": 0.9482421875,
+          "log_loss": 0.14384652125604638
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.689453125,
+          "log_loss": 0.580067478996902
+        },
+        "broadcast": {
+          "accuracy": 0.830078125,
+          "log_loss": 0.41437125170348077
+        },
+        "contextual": {
+          "accuracy": 0.962890625,
+          "log_loss": 0.13632413207278532
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.68212890625,
+          "log_loss": 0.6084388599435848
+        },
+        "broadcast": {
+          "accuracy": 0.71826171875,
+          "log_loss": 0.5471803647972605
+        },
+        "contextual": {
+          "accuracy": 0.93798828125,
+          "log_loss": 0.17996743008101845
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5283203125,
+          "log_loss": 0.6980867251873762
+        },
+        "broadcast": {
+          "accuracy": 0.646484375,
+          "log_loss": 0.7650700767641812
+        },
+        "contextual": {
+          "accuracy": 0.6748046875,
+          "log_loss": 0.932341184831023
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5341796875,
+          "log_loss": 0.6953187683964664
+        },
+        "broadcast": {
+          "accuracy": 0.58740234375,
+          "log_loss": 0.7202162326813208
+        },
+        "contextual": {
+          "accuracy": 0.609375,
+          "log_loss": 0.9002747404129015
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.53955078125,
+          "log_loss": 0.696659077538647
+        },
+        "broadcast": {
+          "accuracy": 0.63623046875,
+          "log_loss": 0.8051286207877362
+        },
+        "contextual": {
+          "accuracy": 0.6630859375,
+          "log_loss": 1.0334449680140632
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.53564453125,
+          "log_loss": 0.694422576989782
+        },
+        "broadcast": {
+          "accuracy": 0.578125,
+          "log_loss": 0.7202518368894675
+        },
+        "contextual": {
+          "accuracy": 0.60986328125,
+          "log_loss": 0.9474557216038867
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.62646484375,
+          "log_loss": 0.6436390417530409
+        },
+        "broadcast": {
+          "accuracy": 0.70751953125,
+          "log_loss": 0.6462026949531845
+        },
+        "contextual": {
+          "accuracy": 0.837890625,
+          "log_loss": 0.44572563116931335
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.60302734375,
+          "log_loss": 0.6624084269843418
+        },
+        "broadcast": {
+          "accuracy": 0.6142578125,
+          "log_loss": 0.6714938092552324
+        },
+        "contextual": {
+          "accuracy": 0.7685546875,
+          "log_loss": 0.5547968400178428
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.63232421875,
+          "log_loss": 0.6428857609102689
+        },
+        "broadcast": {
+          "accuracy": 0.69873046875,
+          "log_loss": 0.6811889015627374
+        },
+        "contextual": {
+          "accuracy": 0.82763671875,
+          "log_loss": 0.5201306650634825
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.6103515625,
+          "log_loss": 0.6616645254610485
+        },
+        "broadcast": {
+          "accuracy": 0.6171875,
+          "log_loss": 0.6719634409859994
+        },
+        "contextual": {
+          "accuracy": 0.759765625,
+          "log_loss": 0.5902685489931682
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.6826171875,
+          "log_loss": 0.5798073965802476
+        },
+        "broadcast": {
+          "accuracy": 0.8271484375,
+          "log_loss": 0.39626762267062887
+        },
+        "contextual": {
+          "accuracy": 0.96240234375,
+          "log_loss": 0.10405770976066647
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.69189453125,
+          "log_loss": 0.6086208576251932
+        },
+        "broadcast": {
+          "accuracy": 0.71533203125,
+          "log_loss": 0.5428301415113018
+        },
+        "contextual": {
+          "accuracy": 0.9267578125,
+          "log_loss": 0.18388705744363626
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.677734375,
+          "log_loss": 0.5799446538388363
+        },
+        "broadcast": {
+          "accuracy": 0.8154296875,
+          "log_loss": 0.41902883130710067
+        },
+        "contextual": {
+          "accuracy": 0.95458984375,
+          "log_loss": 0.13653105803030618
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 42,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.69140625,
+          "log_loss": 0.6081238767067438
+        },
+        "broadcast": {
+          "accuracy": 0.70654296875,
+          "log_loss": 0.5446061555806031
+        },
+        "contextual": {
+          "accuracy": 0.9228515625,
+          "log_loss": 0.20255381976142084
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.5703125,
+          "log_loss": 0.6850095282144175
+        },
+        "broadcast": {
+          "accuracy": 0.65478515625,
+          "log_loss": 0.8000114360230444
+        },
+        "contextual": {
+          "accuracy": 0.6865234375,
+          "log_loss": 1.0533715804112416
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.556640625,
+          "log_loss": 0.6852906564873968
+        },
+        "broadcast": {
+          "accuracy": 0.61181640625,
+          "log_loss": 0.7207738955817186
+        },
+        "contextual": {
+          "accuracy": 0.63525390625,
+          "log_loss": 1.001127662727087
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.57177734375,
+          "log_loss": 0.6809375605519792
+        },
+        "broadcast": {
+          "accuracy": 0.64794921875,
+          "log_loss": 0.8264250422802815
+        },
+        "contextual": {
+          "accuracy": 0.6640625,
+          "log_loss": 1.3113859371706025
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.564453125,
+          "log_loss": 0.6830162051977053
+        },
+        "broadcast": {
+          "accuracy": 0.61328125,
+          "log_loss": 0.7271793340229393
+        },
+        "contextual": {
+          "accuracy": 0.62255859375,
+          "log_loss": 1.1658107229934251
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.7646484375,
+          "log_loss": 0.5546191583346276
+        },
+        "broadcast": {
+          "accuracy": 0.69970703125,
+          "log_loss": 0.6860349933673806
+        },
+        "contextual": {
+          "accuracy": 0.8662109375,
+          "log_loss": 0.41775756965605215
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.71826171875,
+          "log_loss": 0.597940351683183
+        },
+        "broadcast": {
+          "accuracy": 0.642578125,
+          "log_loss": 0.6700927933408528
+        },
+        "contextual": {
+          "accuracy": 0.81201171875,
+          "log_loss": 0.5209872892948555
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.7734375,
+          "log_loss": 0.5513678744207882
+        },
+        "broadcast": {
+          "accuracy": 0.68701171875,
+          "log_loss": 0.7147662653177991
+        },
+        "contextual": {
+          "accuracy": 0.84033203125,
+          "log_loss": 0.5924614393154196
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.72412109375,
+          "log_loss": 0.5959369982973559
+        },
+        "broadcast": {
+          "accuracy": 0.6416015625,
+          "log_loss": 0.6760695155189324
+        },
+        "contextual": {
+          "accuracy": 0.794921875,
+          "log_loss": 0.6482135126551856
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.9453125,
+          "log_loss": 0.3789730429217926
+        },
+        "broadcast": {
+          "accuracy": 0.82666015625,
+          "log_loss": 0.41176301142490723
+        },
+        "contextual": {
+          "accuracy": 0.9814453125,
+          "log_loss": 0.06300494773256461
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.9189453125,
+          "log_loss": 0.4324640751179293
+        },
+        "broadcast": {
+          "accuracy": 0.7236328125,
+          "log_loss": 0.5352953474449382
+        },
+        "contextual": {
+          "accuracy": 0.95458984375,
+          "log_loss": 0.13637189296811603
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.94677734375,
+          "log_loss": 0.37764584576475024
+        },
+        "broadcast": {
+          "accuracy": 0.806640625,
+          "log_loss": 0.4360775841663757
+        },
+        "contextual": {
+          "accuracy": 0.96533203125,
+          "log_loss": 0.1423776846579799
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": false,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.91796875,
+          "log_loss": 0.43137504020622675
+        },
+        "broadcast": {
+          "accuracy": 0.71533203125,
+          "log_loss": 0.5416062242562926
+        },
+        "contextual": {
+          "accuracy": 0.94873046875,
+          "log_loss": 0.19557972577321175
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.572265625,
+          "log_loss": 0.6846482619312817
+        },
+        "broadcast": {
+          "accuracy": 0.6552734375,
+          "log_loss": 0.8355901218515907
+        },
+        "contextual": {
+          "accuracy": 0.677734375,
+          "log_loss": 0.8798842167486257
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.56396484375,
+          "log_loss": 0.6852486484567968
+        },
+        "broadcast": {
+          "accuracy": 0.60302734375,
+          "log_loss": 0.7381364286893823
+        },
+        "contextual": {
+          "accuracy": 0.64306640625,
+          "log_loss": 0.8294047328413137
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 0.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.58154296875,
+          "log_loss": 0.68100429856937
+        },
+        "broadcast": {
+          "accuracy": 0.62744140625,
+          "log_loss": 0.8522847582663311
+        },
+        "contextual": {
+          "accuracy": 0.66796875,
+          "log_loss": 0.9684385914898819
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 0.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.57177734375,
+          "log_loss": 0.68314098820602
+        },
+        "broadcast": {
+          "accuracy": 0.60107421875,
+          "log_loss": 0.7419351268264451
+        },
+        "contextual": {
+          "accuracy": 0.630859375,
+          "log_loss": 0.870826548753725
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.76318359375,
+          "log_loss": 0.5549161131817266
+        },
+        "broadcast": {
+          "accuracy": 0.69140625,
+          "log_loss": 0.7185102889699463
+        },
+        "contextual": {
+          "accuracy": 0.849609375,
+          "log_loss": 0.395136931843981
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.72021484375,
+          "log_loss": 0.5981386401456185
+        },
+        "broadcast": {
+          "accuracy": 0.646484375,
+          "log_loss": 0.6877192932363598
+        },
+        "contextual": {
+          "accuracy": 0.8017578125,
+          "log_loss": 0.473614593603214
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 1.5,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.7666015625,
+          "log_loss": 0.5520729282729806
+        },
+        "broadcast": {
+          "accuracy": 0.68017578125,
+          "log_loss": 0.7352635989497378
+        },
+        "contextual": {
+          "accuracy": 0.84326171875,
+          "log_loss": 0.4621487763791904
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 1.5,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.7216796875,
+          "log_loss": 0.5963151192193099
+        },
+        "broadcast": {
+          "accuracy": 0.63427734375,
+          "log_loss": 0.692096190639704
+        },
+        "contextual": {
+          "accuracy": 0.7900390625,
+          "log_loss": 0.5082790089776427
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.94384765625,
+          "log_loss": 0.3799291423992758
+        },
+        "broadcast": {
+          "accuracy": 0.822265625,
+          "log_loss": 0.43547840472897675
+        },
+        "contextual": {
+          "accuracy": 0.970703125,
+          "log_loss": 0.08136004803974553
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": false,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.91845703125,
+          "log_loss": 0.4329957236954039
+        },
+        "broadcast": {
+          "accuracy": 0.72216796875,
+          "log_loss": 0.5537663154518173
+        },
+        "contextual": {
+          "accuracy": 0.9521484375,
+          "log_loss": 0.1251881313939292
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 3.0,
+      "tokens": 24,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.9462890625,
+          "log_loss": 0.3788799689985807
+        },
+        "broadcast": {
+          "accuracy": 0.80517578125,
+          "log_loss": 0.4511773257187175
+        },
+        "contextual": {
+          "accuracy": 0.96484375,
+          "log_loss": 0.10639412486375151
+        }
+      }
+    },
+    {
+      "correlation": 0.9409,
+      "seed": 43,
+      "cue": 3.0,
+      "tokens": 48,
+      "decoy_train": true,
+      "decoy_eval": true,
+      "metrics": {
+        "token_local": {
+          "accuracy": 0.9189453125,
+          "log_loss": 0.4321001840319386
+        },
+        "broadcast": {
+          "accuracy": 0.71533203125,
+          "log_loss": 0.5576557726623421
+        },
+        "contextual": {
+          "accuracy": 0.94677734375,
+          "log_loss": 0.1396505958507202
+        }
+      }
+    }
+  ]
+}

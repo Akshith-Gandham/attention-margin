@@ -1,0 +1,32 @@
+# Parallel research queue
+
+[Current readout](readout/) · [Sol runbook](source/docs/RESEARCH_SPRINT.md)
+
+Live snapshot: [Sol job states, diagnostic results, and next decisions](../../docs/SOL_SPRINT_STATUS.md). Stage 4a diagnostics have scored; held-out and selectability arrays are still running.
+
+| When | Lane | Action | Output or decision |
+| --- | --- | --- | --- |
+| Done | Local CPU | Train the same synthetic model with and without a coherent decoy. Sweep four cue strengths on paired clean and decoy inputs at two relation strengths. | Determine whether decoy exposure improves predictive-pair recovery, and whether a cue is necessary for the improvement. |
+| Running · Stage 4a held-out | Analysis | Two of 24 jobs remain; score job 4588690 follows them. Then apply P-4a1–P-4a3 and read the broadcast contrasts. | If the registered depth rule misses, close the depth-rescue claim. If it holds but broadcast matches SA2, favor the simpler treatment in the next experiment. |
+| Done · Stage 4a diagnostic | Analysis | All 24 development diagnostic jobs scored. Coherent blocks increased loss across every model arm and setting; contextual arms often had a larger increase. | Keep this as mechanism evidence only; it does not determine the held-out result. [Diagnostic](readout/README.md#stage-4a-development-diagnostics) |
+| Running · Stage 2A selectability | Analysis | Six of nine LP jobs remain; score job 4586435 follows the array. Read P-S1–P-S3 jointly, including solver errors and batch sizes nearest the isotropic transition. | Advance Stage 2D only if selectability explains something useful beyond covariance-matched controls. |
+| Done | Local CPU | Compare token-local, broadcast, and contextual arms at 24 and 48 tokens on paired held-out inputs. | Contextual accuracy retains an advantage under added independent distractors when the cue is strong. [Results](readout/cue-length-controls.md) |
+| After the text and synthetic readouts agree | Sol GPU pilot | Test coherent distractors on one development setting. Use a simple control and a short timing pilot. | Expand to a full grid only if success survives the matched development comparison. |
+| Done · Local synthetic line | Adaptation | Six follow-ups tested identity/whitening, shared distortion, calibration budget, covariance mismatch, target calibration, and frozen-model test-time adaptation. | Next test a label-free shift detector and robustness to missing or incorrect paired anchors. [Summary](../../docs/SOL_SPRINT_STATUS.md#synthetic-covariance-adaptation--six-follow-ups) |
+| After both registered scorecards | Write-up | Save one table joining result, control, and verdict. Record the negative findings and explain which follow-ups are exploratory. | Convert completed runs into a short results memo and a reproducible branch of experiments. |
+
+## Fast path when scores land
+
+Check development, test, diagnostics, and selectability independently. A finished lane can be read immediately while the others continue.
+
+```sh
+ssh sol 'cd /scratch/$USER/attention-margin-sprint && ls -l runs/score-*.json'
+```
+
+From the repository root, render any available scorecards from a local copy of the Sol `runs` directory:
+
+```sh
+python 'random stuff/sol-sprint/make_readout.py' --runs /path/to/runs --out /path/to/rendered-readout
+```
+
+Measure the longest task in each array before estimating the next run. Start short independent CPU experiments while dependency-bound GPU work finishes. Preserve the original Stage 4a test data and hypotheses for the registered scorecard.

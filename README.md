@@ -8,13 +8,17 @@ We study how one-layer attention selects tokens as the signal weakens, and when 
 
 ## What we’re pushing on next
 
-**Stage 4a · Can a second attention layer recover the signal in text with 64 distractor tokens?** The development check found that nearby token embeddings identify distractors well, but keeping the 32 most coherent tokens recovered near-clean performance in only **2 of 6** settings. The next experiment compares two-layer self-attention against one-layer attention, mean pooling, and a parameter-matched broadcast control.
+[Live Sol status and current findings](docs/SOL_SPRINT_STATUS.md) · [Research priorities and ASU Sol run plan](docs/RESEARCH_SPRINT.md)
+
+**Now: finish the registered Stage 4a held-out comparison and Stage 2A selectability score.** At the latest Sol check, 22/24 Stage 4a held-out shards and all 24 development diagnostics had completed; the final two held-out shards were running. The Stage 2A array had 3/9 tasks complete and 6 running. Both score jobs were waiting on their arrays. The diagnostic is descriptive and does not reveal the held-out results.
 
 | Workstream | Next action | Done when |
 | --- | --- | --- |
-| **Stage 4a · Depth and distractors** | Implement SA2 and the matched broadcast control. Tune on development data, then score the three designated test cells once. | Record all three preregistered outcomes. Drop the depth-rescue direction if SA2 fails to beat one-layer attention in at least two of the three cells under the registered interval rule. [Protocol](HYPOTHESES.md#amendment-21-2026-12-17-night-stage-4-specified-step-4-0-training-free-knn-check-fixed-before-it-is-run) |
-| **Stage 2A · Text selectability** | Check for a completed feasibility run. Reconcile the runner with the registered protocol and score P-S1–S3 using the Gaussian and shuffled-label controls. | Publish the full selectability score and a results-log addendum. The repository currently contains the prediction score without these checks. [Runner](scripts/33_stage2a_select.py) · [Current score](results/score_2a_noselect.json) |
+| **Stage 4a · Depth and distractors** | Let the final two held-out shards finish, then read the registered scorecard together with the already completed development diagnostic. | Record P-4a1–P-4a3 and the broadcast comparison. Keep the test split sealed until the score job finishes. [Protocol](HYPOTHESES.md#amendment-21-2026-12-17-night-stage-4-specified-step-4-0-training-free-knn-check-fixed-before-it-is-run) · [Status and diagnostic](docs/SOL_SPRINT_STATUS.md) |
+| **Stage 2A · Text selectability** | Finish the running LP tasks and evaluate P-S1–P-S3 with the registered Gaussian and shuffled-label controls. | Publish the full selectability score and a results-log addendum. [Runner](scripts/33_stage2a_select.py) · [Existing attention score](results/score_2a_noselect.json) |
 | **Stage 2D · Selectability gate** | Prototype the label-free margin gate with the orthogonal-to-head diagnostic and local batch fallback. | Evaluate the gate against the registered baselines and controls. [Design](docs/ROADMAP.md#queued-work) |
+
+The latest development diagnostic found that coherent 64-token distractors increased log loss for all four model arms across all three designated settings. SA2 and the parameter-matched broadcast arm often took a larger hit than one-layer attention. This is one-seed, development-only evidence; it motivates reading the native-token interventions alongside performance, but does not change the held-out decision rule. The parallel synthetic line found that unlabeled covariance correction helps under a shared distortion, while wrong-orientation whitening can hurt and unneeded adaptation can cost accuracy. [Diagnostic table and run status](docs/SOL_SPRINT_STATUS.md) · [Six synthetic follow-ups](random%20stuff/sol-sprint/readout/)
 
 ## Why distractors are the next test
 

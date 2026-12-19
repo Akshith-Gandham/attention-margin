@@ -125,3 +125,11 @@ No arm beats the majority baseline and every interval includes zero. Attention i
 ## Stage 4-0 · Recognizing distractors from context
 
 With 64 distractors per sentence, within-sentence nearest-neighbor affinity gave mean AUCs of 0.849–0.966 for contextualized tokens and 0.502–0.541 for static embeddings. P-K1 and P-K2 held. Keeping the 32 highest-affinity tokens improved development log loss under dilution in all six settings, but recovered to within 0.02 of clean mean pooling in only two, so P-K3 missed. Native tokens share a sentence and distractors come from separate sentences, which contributes to the geometric separation. All measurements here are on development data. [Recorded analysis](../HYPOTHESES.md#results-8-2026-12-17-stage-4-0-training-free-knn-native-versus-foreign-check-amendment-21-dev-split-only) · [Saved scores](../results/stage4_knn_dev.json)
+
+## Stage 4a · Coherent-block development diagnostic
+
+The registered Stage 4a held-out score remains pending. In the separate development diagnostic, a coherent 64-token foreign block raised log loss for all four arms in all three designated settings. SA2 and broadcast often incurred larger increases than M2, and SA2's final-pooling-only mask did not remove the full penalty. This is one seed per cell and does not answer the preregistered depth-rescue question. [Values, limitations, and live job states](SOL_SPRINT_STATUS.md) · [Numeric diagnostic scorecard](../random%20stuff/sol-sprint/readout/stage4a-diagnostic-score.json)
+
+## Exploratory synthetic covariance adaptation
+
+Six small Gaussian experiments suggest that identity initialization and unlabeled whitening can help when train and test share a distortion; a mismatched covariance can harm, and target whitening alone does not fix a new rotation. A small matched target sample helped in the tested setup, while frozen-model alignment under rotation required paired examples. Cue and partner-key interventions returned performance near chance. These experiments are exploratory and say nothing about performance on real embeddings. [Rounds and caveats](../random%20stuff/sol-sprint/readout/adaptive-initialization.md) · [Covariance mismatch, calibration, and online adaptation](../random%20stuff/sol-sprint/readout/covariance-mismatch.md)
