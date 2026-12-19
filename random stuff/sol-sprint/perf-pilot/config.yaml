@@ -1,0 +1,23 @@
+max_iterations: 2
+random_seed: 20261219
+enforce_evolve_blocks: true
+llm:
+  models:
+    - name: gemini-3.5-flash-lite
+      weight: 1.0
+  api_base: https://generativelanguage.googleapis.com/v1beta/openai/
+  api_key: ${GEMINI_API_KEY}
+  temperature: 0.2
+  max_tokens: 2048
+database:
+  population_size: 4
+  archive_size: 4
+  num_islands: 1
+  feature_dimensions: [complexity, diversity]
+evaluator:
+  cascade_evaluation: false
+  parallel_evaluations: 1
+  use_llm_feedback: false
+  timeout: 180
+prompt:
+  include_artifacts: true
