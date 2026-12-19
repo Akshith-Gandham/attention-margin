@@ -1,0 +1,40 @@
+{
+  "manifest": {
+    "git_sha": "1d7e4a4",
+    "dirty": false,
+    "host": "sg021",
+    "device": "cuda",
+    "platform": "Linux-4.18.0-553.172.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "python": "3.12.16",
+    "torch": "2.11.0+cu128",
+    "torch_threads": 4,
+    "config": {
+      "encoder": "E2",
+      "dataset": "tfn",
+      "k": 0,
+      "arm": "M1",
+      "stage": "test",
+      "pilot": false,
+      "embedding_source": "cache/stage2a/npy"
+    },
+    "config_sha256": "7cf2f7c8c7fff5a9a4c2b9ebddde252ab6444a854d7ef8dc8a4f6bc2e5854833",
+    "data_sha256": "",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "wall_seconds": 62.269,
+    "utc": "2026-12-19T00:22:21Z"
+  },
+  "metrics": {
+    "loss": 0.3083486533682894
+  }
+}

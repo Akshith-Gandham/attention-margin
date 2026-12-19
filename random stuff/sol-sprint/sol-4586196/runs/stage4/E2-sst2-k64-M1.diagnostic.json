@@ -1,0 +1,57 @@
+{
+  "manifest": {
+    "git_sha": "1d7e4a4",
+    "dirty": false,
+    "host": "sg040",
+    "device": "cuda",
+    "platform": "Linux-4.18.0-553.172.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "python": "3.12.16",
+    "torch": "2.11.0+cu128",
+    "torch_threads": 4,
+    "config": {
+      "encoder": "E2",
+      "dataset": "sst2",
+      "k": 64,
+      "arm": "M1",
+      "stage": "diagnostic",
+      "pilot": false,
+      "embedding_source": "cache/stage2a/npy"
+    },
+    "config_sha256": "097368ac9279eccedcf6f00220148613defe7d3989006f5434a6507a1e355fce",
+    "data_sha256": "",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "wall_seconds": 457.998,
+    "utc": "2026-12-19T00:20:27Z"
+  },
+  "metrics": {
+    "clean|loss": 0.5943237543106079,
+    "clean|native_only_loss": 0.5943237543106079,
+    "clean|native_pool_only_loss": 0.5943237543106079,
+    "clean|native_mass": 1.0,
+    "clean|winner_native": 1.0,
+    "isolated16|loss": 0.5050709247589111,
+    "isolated16|native_only_loss": 0.5943237543106079,
+    "isolated16|native_pool_only_loss": 0.5943237543106079,
+    "isolated16|native_mass": 0.35508570075035095,
+    "isolated16|winner_native": 1.0,
+    "isolated64|loss": 0.5495734214782715,
+    "isolated64|native_only_loss": 0.5943237543106079,
+    "isolated64|native_pool_only_loss": 0.5943237543106079,
+    "isolated64|native_mass": 0.137262225151062,
+    "isolated64|winner_native": 1.0,
+    "repeated64|loss": 0.7288501262664795,
+    "repeated64|native_only_loss": 0.5943237543106079,
+    "repeated64|native_pool_only_loss": 0.5943237543106079,
+    "repeated64|native_mass": 0.137262225151062,
+    "repeated64|winner_native": 1.0,
+    "coherent64|loss": 1.2252483367919922,
+    "coherent64|native_only_loss": 0.5943237543106079,
+    "coherent64|native_pool_only_loss": 0.5943237543106079,
+    "coherent64|native_mass": 0.137262225151062,
+    "coherent64|winner_native": 1.0
+  }
+}

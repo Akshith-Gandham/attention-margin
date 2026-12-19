@@ -1,0 +1,219 @@
+{
+  "manifest": {
+    "git_sha": "1d7e4a4",
+    "dirty": false,
+    "host": "sc070",
+    "device": "cpu",
+    "platform": "Linux-4.18.0-553.172.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "python": "3.12.16",
+    "torch": "2.11.0+cu128",
+    "torch_threads": 1,
+    "config": {
+      "encoders": [
+        "E2"
+      ],
+      "datasets": [
+        "fpb"
+      ],
+      "nbs": [
+        16,
+        32,
+        64,
+        128,
+        256
+      ],
+      "batches": 100
+    },
+    "config_sha256": "ff89a523678681344e281a7e378666d556c652937c1e40f5c2a51d25d0e29213",
+    "data_sha256": "",
+    "seeds": [
+      0
+    ],
+    "wall_seconds": 4724.824,
+    "utc": "2026-12-19T00:21:55Z"
+  },
+  "metrics": {
+    "E2|fpb": {
+      "16": {
+        "real": {
+          "frac": 1.0,
+          "wilson99_low": 0.9377715786491766,
+          "wilson99_high": 0.9999999999999999,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "perm": {
+          "frac": 1.0,
+          "wilson99_low": 0.9377715786491766,
+          "wilson99_high": 0.9999999999999999,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "g_iso": {
+          "frac": 1.0,
+          "wilson99_low": 0.9377715786491766,
+          "wilson99_high": 0.9999999999999999,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "g_cov": {
+          "frac": 1.0,
+          "wilson99_low": 0.9377715786491766,
+          "wilson99_high": 0.9999999999999999,
+          "n": 100,
+          "lp_errors": 0
+        }
+      },
+      "32": {
+        "real": {
+          "frac": 1.0,
+          "wilson99_low": 0.9377715786491766,
+          "wilson99_high": 0.9999999999999999,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "perm": {
+          "frac": 1.0,
+          "wilson99_low": 0.9377715786491766,
+          "wilson99_high": 0.9999999999999999,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "g_iso": {
+          "frac": 1.0,
+          "wilson99_low": 0.9377715786491766,
+          "wilson99_high": 0.9999999999999999,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "g_cov": {
+          "frac": 1.0,
+          "wilson99_low": 0.9377715786491766,
+          "wilson99_high": 0.9999999999999999,
+          "n": 100,
+          "lp_errors": 0
+        }
+      },
+      "64": {
+        "real": {
+          "frac": 1.0,
+          "wilson99_low": 0.9377715786491766,
+          "wilson99_high": 0.9999999999999999,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "perm": {
+          "frac": 1.0,
+          "wilson99_low": 0.9377715786491766,
+          "wilson99_high": 0.9999999999999999,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "g_iso": {
+          "frac": 1.0,
+          "wilson99_low": 0.9377715786491766,
+          "wilson99_high": 0.9999999999999999,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "g_cov": {
+          "frac": 1.0,
+          "wilson99_low": 0.9377715786491766,
+          "wilson99_high": 0.9999999999999999,
+          "n": 100,
+          "lp_errors": 0
+        }
+      },
+      "128": {
+        "real": {
+          "frac": 1.0,
+          "wilson99_low": 0.9377715786491766,
+          "wilson99_high": 0.9999999999999999,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "perm": {
+          "frac": 1.0,
+          "wilson99_low": 0.9377715786491766,
+          "wilson99_high": 0.9999999999999999,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "g_iso": {
+          "frac": 1.0,
+          "wilson99_low": 0.9377715786491766,
+          "wilson99_high": 0.9999999999999999,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "g_cov": {
+          "frac": 1.0,
+          "wilson99_low": 0.9377715786491766,
+          "wilson99_high": 0.9999999999999999,
+          "n": 100,
+          "lp_errors": 0
+        }
+      },
+      "256": {
+        "real": {
+          "frac": 1.0,
+          "wilson99_low": 0.9377715786491766,
+          "wilson99_high": 0.9999999999999999,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "perm": {
+          "frac": 1.0,
+          "wilson99_low": 0.9377715786491766,
+          "wilson99_high": 0.9999999999999999,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "g_iso": {
+          "frac": 0.45,
+          "wilson99_low": 0.3289695054008805,
+          "wilson99_high": 0.5772533367342018,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "g_cov": {
+          "frac": 0.52,
+          "wilson99_low": 0.3941209142042586,
+          "wilson99_high": 0.6433899489417085,
+          "n": 100,
+          "lp_errors": 0
+        }
+      },
+      "384": {
+        "real": {
+          "frac": 1.0,
+          "wilson99_low": 0.9377715786491766,
+          "wilson99_high": 0.9999999999999999,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "perm": {
+          "frac": 0.0,
+          "wilson99_low": 0.0,
+          "wilson99_high": 0.062228421350823196,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "g_iso": {
+          "frac": 0.0,
+          "wilson99_low": 0.0,
+          "wilson99_high": 0.062228421350823196,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "g_cov": {
+          "frac": 0.0,
+          "wilson99_low": 0.0,
+          "wilson99_high": 0.062228421350823196,
+          "n": 100,
+          "lp_errors": 0
+        }
+      }
+    }
+  }
+}

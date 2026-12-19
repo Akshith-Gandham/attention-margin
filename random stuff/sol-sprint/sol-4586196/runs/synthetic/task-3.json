@@ -1,0 +1,49 @@
+{
+  "manifest": {
+    "git_sha": "1d7e4a4",
+    "dirty": false,
+    "host": "sc063",
+    "device": "cpu",
+    "platform": "Linux-4.18.0-553.172.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "python": "3.12.16",
+    "torch": "2.11.0+cu128",
+    "torch_threads": 1,
+    "config": {
+      "task": "relational",
+      "seed": 1,
+      "out": "/scratch/idixit/attention-margin-sprint/runs/synthetic/task-3.json",
+      "train": 4096,
+      "dev": 2048,
+      "epochs": 25
+    },
+    "config_sha256": "833302b04c6b21d69673bb77759550f19ae867d1eae3e0c456ff5739e706463b",
+    "data_sha256": "",
+    "seeds": [
+      1
+    ],
+    "wall_seconds": 10.289,
+    "utc": "2026-12-18T22:55:48Z"
+  },
+  "metrics": {
+    "oracle_acc": 1.0,
+    "M1": {
+      "accuracy": 0.65478515625,
+      "logloss": 0.6493792899614788
+    },
+    "M2": {
+      "accuracy": 0.6279296875,
+      "logloss": 0.6531480633688713,
+      "planted_mass": 0.08338037133216858
+    },
+    "SA2": {
+      "accuracy": 0.62841796875,
+      "logloss": 0.7745670106572091,
+      "planted_mass": 0.08342250436544418
+    },
+    "broadcast": {
+      "accuracy": 0.640625,
+      "logloss": 0.7482038702266062,
+      "planted_mass": 0.08101923018693924
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "manifest": {
+    "git_sha": "341fa32",
+    "dirty": true,
+    "host": "sh003",
+    "device": "cpu",
+    "platform": "Linux-4.18.0-553.172.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "python": "3.12.16",
+    "torch": "2.11.0+cu128",
+    "torch_threads": 1,
+    "config": {
+      "encoders": [
+        "E0"
+      ],
+      "datasets": [
+        "tfn"
+      ],
+      "nbs": [
+        16,
+        32,
+        64,
+        128,
+        256
+      ],
+      "batches": 100,
+      "chunk": 5,
+      "workers": 32,
+      "solver_threads": 1,
+      "solver_method": "highs-ds"
+    },
+    "config_sha256": "350c9763b2de95a6d0eb2f07e30ae57dc7aeda4658013430be75207aa19c993e",
+    "data_sha256": "",
+    "seeds": [
+      0
+    ],
+    "wall_seconds": 12.906,
+    "utc": "2026-12-19T06:55:03Z"
+  },
+  "metrics": {
+    "E0|tfn": {
+      "16": {
+        "real": {
+          "frac": 0.39,
+          "wilson99_low": 0.27498045881082966,
+          "wilson99_high": 0.5187097938863515,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "perm": {
+          "frac": 0.4,
+          "wilson99_low": 0.2838564051989857,
+          "wilson99_high": 0.528589279071179,
+          "n": 100,
+          "lp_errors": 0
+        }
+      },
+      "32": {
+        "real": {
+          "frac": 0.13,
+          "wilson99_low": 0.06602932760068966,
+          "wilson99_high": 0.24001970419891946,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "perm": {
+          "frac": 0.16,
+          "wilson99_low": 0.08728995558436262,
+          "wilson99_high": 0.2750253709341971,
+          "n": 100,
+          "lp_errors": 0
+        }
+      },
+      "64": {
+        "real": {
+          "frac": 0.0,
+          "wilson99_low": 0.0,
+          "wilson99_high": 0.062228421350823196,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "perm": {
+          "frac": 0.02,
+          "wilson99_low": 0.003914527336959579,
+          "wilson99_high": 0.09582475715983069,
+          "n": 100,
+          "lp_errors": 0
+        }
+      },
+      "128": {
+        "real": {
+          "frac": 0.0,
+          "wilson99_low": 0.0,
+          "wilson99_high": 0.062228421350823196,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "perm": {
+          "frac": 0.0,
+          "wilson99_low": 0.0,
+          "wilson99_high": 0.062228421350823196,
+          "n": 100,
+          "lp_errors": 0
+        }
+      },
+      "256": {
+        "real": {
+          "frac": 0.0,
+          "wilson99_low": 0.0,
+          "wilson99_high": 0.062228421350823196,
+          "n": 100,
+          "lp_errors": 0
+        },
+        "perm": {
+          "frac": 0.0,
+          "wilson99_low": 0.0,
+          "wilson99_high": 0.062228421350823196,
+          "n": 100,
+          "lp_errors": 0
+        }
+      }
+    }
+  }
+}

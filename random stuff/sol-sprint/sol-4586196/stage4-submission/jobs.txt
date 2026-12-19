@@ -1,0 +1,6 @@
+device cuda
+dev 4588687
+test 4588688
+diagnostic 4588689
+score-test 4588690
+score-diagnostic 4588691
