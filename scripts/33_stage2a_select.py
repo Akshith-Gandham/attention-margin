@@ -23,17 +23,19 @@ ap.add_argument("--datasets", nargs="+", default=["sst2", "fpb", "tfn"])
 ap.add_argument("--nbs", type=int, nargs="+", default=[16, 32, 64, 128, 256])
 ap.add_argument("--batches", type=int, default=100)
 ap.add_argument("--chunk", type=int, default=5)
-ap.add_argument("--workers", type=int, default=16)
+ap.add_argument("--workers", type=int, default=4)
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--out", required=True)
 args = ap.parse_args()
 CONDS = ["real", "perm", "g_iso", "g_cov"]
 _C = {}
+SOLVER_THREADS = 1
 
 
 def feasible(A):
     m, d = A.shape
-    r = linprog(np.zeros(d), A_ub=-A, b_ub=-np.ones(m), bounds=[(None, None)] * d, method="highs-ipm")
+    r = linprog(np.zeros(d), A_ub=-A, b_ub=-np.ones(m), bounds=[(None, None)] * d,
+                method="highs-ipm", options={"threads": SOLVER_THREADS})
     return 1 if r.status == 0 else (0 if r.status == 2 else -1)
 
 
@@ -129,6 +131,8 @@ if __name__ == "__main__":
     for k in out:
         for nb in out[k]:
             print(k, nb, {c: round(v["frac"], 2) for c, v in out[k][nb].items()}, flush=True)
-    cfg = {"encoders": args.encoders, "datasets": args.datasets, "nbs": args.nbs, "batches": args.batches}
+    cfg = {"encoders": args.encoders, "datasets": args.datasets, "nbs": args.nbs,
+           "batches": args.batches, "chunk": args.chunk, "workers": args.workers,
+           "solver_threads": SOLVER_THREADS}
     write_result(args.out, build_manifest(cfg, [args.seed], time.time() - t0), out)
     print("done", round(time.time() - t0, 1), "s")
