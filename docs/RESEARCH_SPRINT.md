@@ -2,14 +2,14 @@
 
 [Project home](../README.md) · [Current roadmap](ROADMAP.md) · [Preregistration and run log](../HYPOTHESES.md)
 
-**Current priority: interpret Stage 2A selectability.** All Stage 4a work and Stage 2A shards are complete; score job 4615976 succeeded. E0 was rerun with HiGHS dual simplex after IPM errors and stalls; every E0 dataset has 1,000 samples and zero LP errors. E1/E2 also have zero LP errors. Evaluate P-S1–P-S3 against the preregistered thresholds before choosing the next experiment. [Live status, results, and next actions](SOL_SPRINT_STATUS.md) · [Sol submission and publisher runbook](../random%20stuff/sol-sprint/)
+**Current priority: validate the Stage 2A selectability pattern.** All Stage 4a work and Stage 2A shards are complete; score job 4615976 succeeded. P-S1–P-S3 missed overall, while the E0 static comparison held in all three datasets. The scorer used 100 batches per condition and its manifest records a dirty source tree. Reproduce the FPB real-vs-G-iso excess and E1 label-permutation effect at batch 256 from a clean tree before selecting a mechanism follow-up. [Live status, results, and next actions](SOL_SPRINT_STATUS.md) · [Sol submission and publisher runbook](../random%20stuff/sol-sprint/)
 
 ## What to run, in order
 
 | Priority | Work | Decision |
 | --- | --- | --- |
 | **Done · Stage 4a** | All shards and score jobs complete. P-4a1 missed; P-4a2 held; P-4a3 missed. | Depth rescue is closed under the registered rule. The diagnostic averages three development seeds; held-out results use 10 refit seeds. |
-| **1 · Interpret Stage 2A** | Evaluate completed score job 4615976 and its registered controls. | Record P-S1–P-S3 verdicts and uncertainty before advancing to Stage 2D. |
+| **1 · Validate Stage 2A** | Cleanly rerun targeted batches for FPB real-vs-G-iso and E1 at batch 256 with permuted labels. | Determine whether the two standout patterns survive before advancing to Stage 2D. |
 | **3 · Synthetic adaptation follow-up** | Test a label-free shift detector before adapting and stress paired alignment with missing, noisy, or incorrect correspondences. Reuse the interventions and paired seed design in the six completed rounds. | Determine when adaptation should be enabled and which paired-data assumptions are necessary. Keep claims limited to the constructed Gaussian task until a real embedding test is preregistered. |
 | **4 · Write up and choose one transfer test** | Combine registered outcomes, negative results, and diagnostic interventions after both scorecards are available. | Choose one mechanism-driven text follow-up or synthetic-to-text transfer, not a broader model sweep. |
 

@@ -894,3 +894,21 @@ The registered scorecard is `random stuff/sol-sprint/readout/stage4a-test-score.
 - Broadcast-minus-SA2 means at k=64 were within ±0.02, but every interval crossed zero and was wide. This is inconclusive about equivalence and does not show a unique pairwise-context benefit.
 
 The development diagnostic reports means over **three** trained seeds per cell, not one. Its aggregator's manifest records the seed-zero run as its aggregation key; the diagnostic scorer separately verifies and averages all three seeds. This corrects the descriptive wording in the earlier status notes; it does not alter the registered prediction or held-out score.
+
+### RESULTS 10 (2026-12-19): Stage 2A selectability score (AMENDMENTS 18 and 18a)
+
+The archived score is [`score-select.json`](random%20stuff/sol-sprint/sol-4586196/runs/score-select.json), produced by score job 4615976 from the Stage 2A shards. All six E1/E2 dataset settings and the three E0 static controls contain 1,000 samples per dataset and report zero LP errors. The score uses 100 batches per condition, as clarified in AMENDMENT 18a; E2 at $n_b=384$ remains exploratory. The scorer manifest records `dirty: true` and source SHA `341fa32`, so this archival result should be treated as a recorded run with that provenance limitation, not as a clean-tree rerun.
+
+| Encoder · dataset | Nearest $n_b$ | Real | G-iso | G-cov | Permuted labels | Real − G-iso | Covariance recovery |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| E1 · SST-2 | 128 | 1.00 | 0.95 | 0.91 | 1.00 | 0.05 | -0.80 |
+| E1 · FPB | 128 | 1.00 | 0.52 | 0.48 | 1.00 | 0.48 | -0.08 |
+| E1 · TFN | 128 | 1.00 | 0.95 | 0.90 | 1.00 | 0.05 | -1.00 |
+| E2 · SST-2 | 256 | 1.00 | 0.98 | 1.00 | 1.00 | 0.02 | 1.00 |
+| E2 · FPB | 256 | 1.00 | 0.45 | 0.52 | 1.00 | 0.55 | 0.13 |
+| E2 · TFN | 256 | 1.00 | 0.98 | 0.99 | 1.00 | 0.02 | 0.50 |
+
+- **P-S1 missed (2/6 settings; 6 required).** Only the two FPB settings exceed the registered 0.10 real-minus-G-iso threshold. The auxiliary E0 static-less-than-E1 comparison holds in all three datasets.
+- **P-S2 missed (1/6; 6 required).** Only E2/SST-2 reaches the 0.70 covariance-recovery threshold. Covariance matching does not consistently account for the real-token excess.
+- **P-S3 missed (3/6; 6 required).** E1's permuted-label feasibility differs from real by 0.28, 0.30, and 0.75 at $n_b=256$ for SST-2, FPB, and TFN, respectively. E2 meets the 0.05 bound at all primary batch sizes. The E2/FPB difference of 1.00 at $n_b=384$ is exploratory and excluded from this verdict.
+- Interpretation: the strong excess over G-iso is concentrated in FPB; SST-2 and TFN show little or no excess near the selected transition sizes. E1's large-batch label sensitivity also contradicts a geometry-only account in those three settings. These are threshold outcomes from 100 batches, not a causal decomposition; the small batch count and dirty source manifest limit precision and reproducibility. A focused follow-up should first validate E1's $n_b=256$ permutation effect and FPB's unusually large real-versus-Gaussian gap before proposing a broader mechanism or Stage 2D transfer.

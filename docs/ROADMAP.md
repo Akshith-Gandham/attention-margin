@@ -11,14 +11,14 @@ All Stage 4a development, diagnostic, and held-out jobs have completed. The diag
 Stage 4-0 cleared its continuation criterion. Within-sentence nearest-neighbor affinity distinguished native tokens from distractors in all six contextual settings on development data. The top-32 gate met the clean-performance target in two settings, short of the required four. [Development result](../results/stage4_knn_dev.json)
 
 1. Preserve the negative held-out result and close the registered depth-rescue direction; do not carry it into finance.
-2. Evaluate the completed Stage 2A score job 4615976 against the registered P-S1–P-S3 thresholds and controls.
-3. Record those verdicts before deciding whether Stage 2D is warranted. [Stage 2A protocol](../HYPOTHESES.md#amendment-18-2026-12-16-stage-2a-frozen-text-embeddings-written-before-any-download-or-code)
+2. Validate the Stage 2A FPB real-token excess and E1 large-batch label sensitivity from a clean source tree. The first score missed aggregate P-S1–P-S3; see [cell-level verdicts](../HYPOTHESES.md#results-10-2026-12-19-stage-2a-selectability-score-amendments-18-and-18a).
+3. Decide whether Stage 2D is warranted only after that focused check.
 
 ### Stage 2A · Close out text selectability
 
-At 2026-12-19 06:56 UTC, the Stage 2A shards and score job 4615976 were complete. E0 was rerun with HiGHS dual simplex after IPM errors and stalled shards; every E0 output has 1,000 samples per dataset and zero LP errors. E1/E2 outputs also report zero LP errors. See the [solver diagnosis and status](SOL_SPRINT_STATUS.md); next evaluate the registered P-S1–P-S3 thresholds.
+At 2026-12-19 06:56 UTC, the Stage 2A shards and score job 4615976 were complete. E0 was rerun with HiGHS dual simplex after IPM errors and stalled shards; every E0 output has 1,000 samples per dataset and zero LP errors. E1/E2 outputs also report zero LP errors. P-S1–P-S3 all missed their aggregate thresholds, while the E0 static comparison held in all three datasets. The score used 100 batches per condition and its scorer manifest is marked dirty. Validate the E1 batch-256 permutation effect and FPB excess from a clean source tree before any mechanism claim. See the [score and interpretation](RESULTS.md#fresh-returns-text-and-order-books-attention-is-not-the-bottleneck-and-not-the-fix) and [solver status](SOL_SPRINT_STATUS.md).
 
-The Stage 2A score is complete. Evaluate P-S1–P-S3 using Amendments 18 and 18a for the batch grid, ridge score direction, and LP settings. Compare real tokens against isotropic Gaussian, covariance-matched Gaussian, and permuted-label controls. Record the registered verdicts and uncertainty in a results addendum. [Protocol and amendments](../HYPOTHESES.md#amendment-18-2026-12-16-stage-2a-frozen-text-embeddings-written-before-any-download-or-code) · [Selectability runner](../scripts/33_stage2a_select.py) · [Scorer](../scripts/35_score_stage2a.py)
+The Stage 2A score is complete and its registered verdicts are recorded in RESULTS 10. P-S1–P-S3 missed overall; the E0 static comparison held in 3/3 datasets. A focused clean-source validation of FPB and E1 at batch 256 is the next step before deciding on Stage 2D. [Protocol and amendments](../HYPOTHESES.md#amendment-18-2026-12-16-stage-2a-frozen-text-embeddings-written-before-any-download-or-code) · [Selectability runner](../scripts/33_stage2a_select.py) · [Scorer](../scripts/35_score_stage2a.py)
 
 The separate December 15 local Stage 2A protocol remains in the log. The reported six-cell study uses the December 16 protocol. [Local protocol](../HYPOTHESES.md#amendment-17-local-protocol-2026-12-15-stage-2a-frozen-embedding-tasks-selectability-test-with-permutation-null)
 

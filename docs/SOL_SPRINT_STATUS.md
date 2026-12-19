@@ -89,6 +89,6 @@ These are small synthetic experiments, not evidence that real text embeddings or
 
 ## Next actions
 
-1. Evaluate score job 4615976 against the preregistered P-S1–P-S3 thresholds and all controls.
-2. Add the verdicts, uncertainty, and solver-method note to the research log before deciding whether Stage 2D is warranted.
-3. In the local synthetic line, test a shift detector before adaptation and quantify how alignment degrades with missing or incorrect pairs. Keep all runs paired and report the cue and partner controls.
+1. The Stage 2A score is interpreted in [RESULTS 10](../HYPOTHESES.md#results-10-2026-12-19-stage-2a-selectability-score-amendments-18-and-18a): P-S1–P-S3 missed overall; E0 static-less-than-E1 held 3/3.
+2. Reproduce the FPB real-vs-G-iso excess and E1 batch-256 permutation effect from a clean source tree; the archived scorer manifest is dirty.
+3. Then decide whether a Stage 2D gate test is justified. Separately, the local synthetic line can test a shift detector before adaptation and stress paired alignment with missing or incorrect pairs.
