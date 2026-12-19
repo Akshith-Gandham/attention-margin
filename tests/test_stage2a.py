@@ -22,23 +22,22 @@ def test_strip_special_tokens_removes_cls_sep_pad():
     # Create test data with special tokens
     X = np.random.randn(2, 10, 4)
     token_ids = np.array([
-        [101, 1, 2, 3, 102, 0, 0, 0, 0, 0],  # [CLS], tokens, [SEP], PADs
-        [101, 4, 5, 6, 7, 8, 102, 0, 0, 0],  # [CLS], tokens, [SEP], PADs
+        [101, 1, 2, 3, 4, 5, 6, 102, 0, 0],  # [CLS], six tokens, [SEP], PADs
+        [101, 4, 5, 6, 7, 8, 9, 10, 102, 0],  # [CLS], seven tokens, [SEP], PAD
     ], dtype=np.int64)
-    seq_lengths = np.array([5, 7], dtype=np.int64)
+    seq_lengths = np.array([8, 9], dtype=np.int64)
 
     X_clean, token_ids_clean, non_special_mask, seq_lengths_clean = strip_special_tokens(
         X, token_ids, seq_lengths
     )
 
     # Check that [CLS], [SEP], [PAD] are removed
-    assert 101 not in token_ids_clean
-    assert 102 not in token_ids_clean
-    assert 0 not in token_ids_clean
+    assert not np.isin(token_ids_clean[non_special_mask], [101, 102, 0]).any()
+    assert np.all(token_ids_clean[~non_special_mask] == 0)
 
     # Check that we have the correct number of non-special tokens
-    assert seq_lengths_clean[0] == 3  # tokens 1, 2, 3
-    assert seq_lengths_clean[1] == 5  # tokens 4, 5, 6, 7, 8
+    assert seq_lengths_clean[0] == 6  # tokens 1, 2, 3, 4, 5, 6
+    assert seq_lengths_clean[1] == 7  # tokens 4, 5, 6, 7, 8, 9, 10
 
 
 def test_strip_special_tokens_skips_short_sequences():
@@ -47,7 +46,7 @@ def test_strip_special_tokens_skips_short_sequences():
     X = np.random.randn(2, 10, 4)
     token_ids = np.array([
         [101, 102, 0, 0, 0, 0, 0, 0, 0, 0],  # Only special tokens
-        [101, 1, 2, 3, 4, 5, 6, 7, 102, 0],  # 6 non-special tokens
+        [101, 1, 2, 3, 4, 5, 6, 7, 102, 0],  # 7 non-special tokens
     ], dtype=np.int64)
     seq_lengths = np.array([2, 9], dtype=np.int64)
 
@@ -57,7 +56,7 @@ def test_strip_special_tokens_skips_short_sequences():
 
     # Check that short sequence was skipped
     assert len(X_clean) == 1
-    assert seq_lengths_clean[0] == 6
+    assert seq_lengths_clean[0] == 7
 
 
 def test_l2_norm_yields_unit_norm():

@@ -36,6 +36,8 @@ The complete diagnostic scorecard is archived at [`stage4a-diagnostic-score.json
 
 Coherent blocks increased loss for all arms across all three cells. SA2's loss rose by 1.010, 1.411, and 0.753 respectively; broadcast's rose by 1.797, 1.347, and 1.126. M2's increases were 0.769, 0.719, and 0.642. The observed decrease in native mass is not uniform, and loss can worsen without a corresponding mass change (for example M1). For SA2, masking foreign tokens only at final pooling does not erase the coherent-block penalty. Together these results suggest that contextualization and foreign-token values matter in addition to selection mass, but this single-seed diagnostic cannot identify a general mechanism.
 
+![Coherent-minus-isolated loss and native-mass changes for the three text settings.](../charts/stage4a-diagnostic.png)
+
 ## Synthetic covariance adaptation · six follow-ups
 
 Six exploratory runs used planted Gaussian tasks, fresh model seeds, and partner/cue interventions. They are separate from the registered text evaluation.
@@ -45,6 +47,8 @@ Six exploratory runs used planted Gaussian tasks, fresh model seeds, and partner
 - **Covariance mismatch:** wrong-orientation whitening reduced accuracy to 69.7% versus 84.2% with no whitening; matched covariance reached 90.7%. Shrinking the mismatched estimate toward isotropic made it approximately neutral. [Rounds 4–6 readout](../random%20stuff/sol-sprint/readout/covariance-mismatch.md)
 - **Target adaptation:** four matched unlabeled target sequences recovered the tested gain; unrelated, same-distortion Gaussian sequences also worked in this constructed setup. At test time, whitening alone did not handle a new rotation; an orthogonal alignment recovered performance only when supplied paired examples. This paired-data assumption is stronger than unlabeled target access.
 - **Controls:** breaking the partner key or moving the cue returned performance close to chance, including after whitening. Unnecessary adaptation could lower performance when no shift was present.
+
+![Synthetic test accuracy for each adaptation method across no shift, scale change, and rotation.](../charts/covariance-adaptation.png)
 
 These are small synthetic experiments, not evidence that real text embeddings or production models benefit from these procedures. The robust next question is when to adapt: test a label-free shift detector and stress paired alignment with noisy, partial, or incorrect correspondences before extending to another dataset.
 

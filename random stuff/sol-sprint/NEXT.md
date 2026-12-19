@@ -29,4 +29,6 @@ From the repository root, render any available scorecards from a local copy of t
 python 'random stuff/sol-sprint/make_readout.py' --runs /path/to/runs --out /path/to/rendered-readout
 ```
 
+To regenerate the published figures as well, pass `--figures charts` from the repository root.
+
 Measure the longest task in each array before estimating the next run. Start short independent CPU experiments while dependency-bound GPU work finishes. Preserve the original Stage 4a test data and hypotheses for the registered scorecard.

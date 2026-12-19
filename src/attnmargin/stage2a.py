@@ -8,18 +8,20 @@ This module implements the Stage 2A experimental pipeline:
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from collections.abc import Sequence
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 
 import numpy as np
 import numpy.typing as npt
 import torch
-from sklearn.linear_model import LogisticRegression
 from sklearn.decomposition import PCA
+from sklearn.linear_model import LogisticRegression
 
 Array = npt.NDArray[np.float64]
 IntArray = npt.NDArray[np.int64]
+MaskArray = npt.NDArray[np.bool_]
 
 # Constants
 T_MAX = 48
@@ -41,7 +43,7 @@ class TokenBatch:
     X: Array  # (n, T, d)
     y: Array  # (n,)
     q: IntArray  # (n,) - planted positions (for synthetic data)
-    non_special_mask: Array  # (n, T) - boolean mask for non-special tokens
+    non_special_mask: MaskArray  # (n, T) - boolean mask for non-special tokens
     seq_lengths: IntArray  # (n,) - actual sequence lengths
 
 
@@ -156,8 +158,8 @@ def extract_tokens(
 def strip_special_tokens(
     X: Array,
     token_ids: IntArray,
-    seq_lengths: IntArray,
-) -> tuple[Array, IntArray, Array, IntArray]:
+    seq_lengths: Sequence[int] | IntArray,
+) -> tuple[Array, IntArray, MaskArray, IntArray]:
     """Strip [CLS], [SEP], and [PAD] tokens from embeddings.
 
     Returns:
@@ -166,7 +168,7 @@ def strip_special_tokens(
         non_special_mask: (n, T_clean) boolean mask
         seq_lengths_clean: (n,) cleaned sequence lengths
     """
-    n, T, d = X.shape
+    n, _, d = X.shape
     X_clean_list = []
     token_ids_clean_list = []
     non_special_mask_list = []
@@ -188,7 +190,7 @@ def strip_special_tokens(
 
         X_clean_list.append(embeddings[non_special])
         token_ids_clean_list.append(tokens[non_special])
-        non_special_mask_list.append(non_special)
+        non_special_mask_list.append(np.ones(non_special.sum(), dtype=bool))
         seq_lengths_clean.append(non_special.sum())
 
     if len(X_clean_list) == 0:
@@ -209,14 +211,14 @@ def strip_special_tokens(
         T_i = len(x)
         X_clean[i, :T_i] = x
         token_ids_clean[i, :T_i] = tid
-        non_special_mask[i, :T_i] = mask[:T_i]  # Fix: slice mask to T_i
+        non_special_mask[i, :T_i] = mask
 
     return X_clean, token_ids_clean, non_special_mask, np.array(seq_lengths_clean, dtype=np.int64)
 
 
-def compute_geometry_stats(X: Array, non_special_mask: Array) -> GeometryStats:
+def compute_geometry_stats(X: Array, non_special_mask: MaskArray) -> GeometryStats:
     """Compute geometry diagnostics for token embeddings."""
-    n, T, d = X.shape
+    n, _, d = X.shape
 
     # Token norms
     norms = np.linalg.norm(X, axis=2)  # (n, T)
@@ -278,7 +280,7 @@ def apply_l2_norm(X: Array) -> Array:
 
 def fit_abtt_transform(
     X: Array,
-    non_special_mask: Array,
+    non_special_mask: MaskArray,
 ) -> tuple[Array, Array, None]:
     """Fit ABTT transform (subtract mean, project out top k PCs, L2 normalize).
 
@@ -324,7 +326,7 @@ def apply_abtt(
 def fit_probe(
     X: Array,
     y: Array,
-    non_special_mask: Array,
+    non_special_mask: MaskArray,
     C: float = 1.0,
 ) -> ProbeResult:
     """Fit L2-regularized logistic regression probe on mean-pooled embeddings."""
@@ -355,7 +357,7 @@ def compute_opt(
     X: Array,
     y: Array,
     v: Array,
-    non_special_mask: Array,
+    non_special_mask: MaskArray,
 ) -> IntArray:
     """Compute opt_i = argmax_t y_i * (v^T x_it) over non-special tokens."""
     opt = np.zeros(len(X), dtype=np.int64)
@@ -368,7 +370,7 @@ def compute_opt(
     return opt
 
 
-def compute_normalized_margin(X: Array, y: Array, p: Array, non_special_mask: Array) -> float:
+def compute_normalized_margin(X: Array, y: Array, p: Array, non_special_mask: MaskArray) -> float:
     """Compute normalized margin gamma = 1 / (||p||_2 * mean_norm)."""
     norms = np.linalg.norm(X, axis=2)
     mean_norm = norms[non_special_mask].mean()
@@ -380,7 +382,7 @@ def compute_fresh_data_selection(
     X: Array,
     y: Array,
     p: Array,
-    non_special_mask: Array,
+    non_special_mask: MaskArray,
 ) -> float:
     """Compute fresh-data selection fraction F_test(p_mm)."""
     # Compute attention probabilities
@@ -403,9 +405,9 @@ def compute_fresh_data_selection(
 def make_gaussian_null(
     X_real: Array,
     y_real: Array,
-    non_special_mask_real: Array,
+    non_special_mask_real: MaskArray,
     seed: int,
-) -> tuple[Array, Array, Array]:
+) -> tuple[Array, Array, MaskArray]:
     """Generate Gaussian null data matched to real data shape."""
     rng = np.random.default_rng(seed)
     n, T, d = X_real.shape
@@ -429,12 +431,12 @@ def permute_labels(
 def permute_tokens(
     X: Array,
     y: Array,
-    non_special_mask: Array,
+    non_special_mask: MaskArray,
     seed: int,
-) -> tuple[Array, Array, Array]:
+) -> tuple[Array, Array, MaskArray]:
     """Permute tokens within sequences (keep y fixed)."""
     rng = np.random.default_rng(seed)
-    n, T, d = X.shape
+    n = X.shape[0]
 
     X_perm = np.zeros_like(X)
     non_special_mask_perm = np.zeros_like(non_special_mask)
@@ -451,15 +453,13 @@ def permute_tokens(
 def stratified_split(
     X: Array,
     y: Array,
-    non_special_mask: Array,
+    non_special_mask: MaskArray,
     seed: int,
     train_frac: float = 0.4,
     val_frac: float = 0.4,
 ) -> SplitData:
     """Stratified 40/40/20 split."""
     rng = np.random.default_rng(seed)
-    n = len(X)
-
     # Stratify by label
     pos_idx = np.where(y == 1)[0]
     neg_idx = np.where(y == -1)[0]
@@ -517,14 +517,14 @@ def stratified_split(
 def run_null_experiment(
     X: Array,
     y: Array,
-    non_special_mask: Array,
+    non_special_mask: MaskArray,
     transform: str,
     null_type: str,
     probe_v: Array,
     seed: int,
     do_abtt: bool = False,
-    abtt_mean: Optional[Array] = None,
-    abtt_pca: Optional[Array] = None,
+    abtt_mean: Array | None = None,
+    abtt_pca: Array | None = None,
 ) -> NullExperiment:
     """Run a single null experiment."""
     # Apply transform
@@ -556,9 +556,6 @@ def run_null_experiment(
     else:
         raise ValueError(f"Unknown null type: {null_type}")
 
-    # Compute opt
-    opt = compute_opt(X_null, y_null, probe_v, non_special_mask_null)
-
     # Compute normalized margin
     gamma = compute_normalized_margin(X_null, y_null, probe_v, non_special_mask_null)
 
@@ -584,19 +581,17 @@ def run_stage2a_pipeline(
     null_type: str,
     seed: int,
     device: str = "cpu",
-    cache_dir: Optional[Path] = None,
+    cache_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Run the full Stage 2A pipeline for a single configuration."""
     # Load encoder
-    model, hidden_dim = load_encoder(encoder_name, device)
+    model, _ = load_encoder(encoder_name, device)
 
     # Extract tokens
     X, token_ids, seq_lengths = extract_tokens(model, texts, device)
 
     # Strip special tokens
-    X_clean, token_ids_clean, non_special_mask, seq_lengths_clean = strip_special_tokens(
-        X, token_ids, seq_lengths
-    )
+    X_clean, _, non_special_mask, _ = strip_special_tokens(X, token_ids, seq_lengths)
 
     # Compute geometry stats
     geom_stats = compute_geometry_stats(X_clean, non_special_mask)
@@ -728,8 +723,6 @@ def load_static_random_384(
     seed: int,
 ) -> tuple[Array, Array]:
     """Load static random embeddings (d=384) for lexical control."""
-    rng = np.random.default_rng(seed)
-
     # Hash token IDs to fixed embeddings
     n = len(texts)
     d = 384

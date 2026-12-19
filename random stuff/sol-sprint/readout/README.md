@@ -32,6 +32,8 @@ Stage 4a held-out scorecard pending; the final two shards are still running.
 
 These are one-seed, development-only descriptive results, not confirmatory evidence. Loss is measured on the same 64-distractor settings with isolated versus coherent foreign tokens.
 
+![Coherent-minus-isolated loss and native-mass changes for the three text settings.](../../../charts/stage4a-diagnostic.png)
+
 | Encoder and dataset | Arm | Isolated → coherent loss | Isolated → coherent native mass |
 | --- | --- | ---: | ---: |
 | MiniLM · SST-2 | M1 | 0.582 → 1.215 | 13.7% → 13.7% |
@@ -78,3 +80,5 @@ The six Sol outputs share clean source commit `1d7e4a4`. These are three-seed de
 [Three adaptive initialization experiments](adaptive-initialization.md).
 
 [Three adaptive experiments on covariance mismatch](covariance-mismatch.md).
+
+![Synthetic test accuracy across shifts and adaptation methods.](../../../charts/covariance-adaptation.png)

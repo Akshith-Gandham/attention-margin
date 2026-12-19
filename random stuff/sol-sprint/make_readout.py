@@ -1,8 +1,9 @@
 """Render numeric Sol scorecards without rerunning or rescoring the experiments."""
 import argparse
 import json
+import os
 from pathlib import Path
-from statistics import mean
+from statistics import mean, stdev
 
 ARMS = ("M1", "M2", "SA2", "broadcast")
 CELLS = ("E1|sst2", "E2|sst2", "E2|tfn")
@@ -50,7 +51,7 @@ def synthetic(runs):
     return lines
 
 
-def test_readout(metrics, out):
+def test_readout(metrics, out, figures):
     import matplotlib.pyplot as plt
 
     lines = ["## Stage 4a held-out comparisons", "",
@@ -76,56 +77,120 @@ def test_readout(metrics, out):
         ax.set_yticks(range(len(LABELS)), LABELS)
     axes[0].invert_yaxis()
     axes[1].legend(frameon=False)
-    fig.savefig(out / "stage4a-test.png", dpi=170)
+    fig.savefig(figures / "stage4a-test.png", dpi=170)
     plt.close(fig)
-    lines += ["", "![Paired test log-loss gaps and 99% intervals](stage4a-test.png)", ""]
+    image = Path(os.path.relpath(figures / "stage4a-test.png", out)).as_posix()
+    lines += ["", f"![Paired test log-loss gaps and 99% intervals]({image})", ""]
     for key, row in metrics["predictions"].items():
         outcome = "held" if row["holds"] else "missed"
         lines.append(f"- **{key}** {outcome} ({row['cells']} of 3 settings, {row['needed']} needed).")
     return lines
 
 
-def diagnostic_readout(metrics, out):
+def diagnostic_readout(metrics, out, figures):
     import matplotlib.pyplot as plt
 
     lines = ["## Stage 4a development diagnostics", "",
              "Models tuned with 64 distractors. Deltas are coherent minus isolated at the same count.",
              "", "| Encoder and dataset | Arm | Δ log loss | Δ native mass |",
              "| --- | --- | ---: | ---: |"]
-    fig, axes = plt.subplots(1, 2, figsize=(11, 3.8), sharey=True, layout="constrained")
+    fig, axes = plt.subplots(1, 3, figsize=(12, 5), sharex=True, sharey=True)
+    fig.subplots_adjust(left=0.08, right=0.99, top=0.77, bottom=0.25, wspace=0.06)
     keys = ("loss", "native_mass")
+    markers = ("o", "s", "D", "^")
     for i, (cell, label) in enumerate(zip(CELLS, LABELS)):
-        for j, (arm, color) in enumerate(zip(ARMS, COLORS)):
+        ax = axes[i]
+        for arm, color, marker in zip(ARMS, COLORS, markers):
             values = metrics[f"{cell}|64"][arm]
             deltas = [values[f"coherent64|{key}"] - values[f"isolated64|{key}"] for key in keys]
             lines.append(f"| {label} | {arm} | {deltas[0]:+.3f} | {deltas[1]:+.1%} |")
-            for ax, delta in zip(axes, deltas):
-                ax.barh(i + 0.17 * (j - 1.5), delta, height=0.14, color=color,
-                        label=arm if i == 0 else None)
-    for ax, title in zip(axes, ("Change in log loss", "Change in native-token mass")):
-        ax.axvline(0, color="#525b69", linewidth=1)
-        ax.set_title(title)
-        ax.set_yticks(range(len(LABELS)), LABELS)
-    axes[0].invert_yaxis()
-    axes[1].legend(frameon=False)
-    fig.savefig(out / "stage4a-diagnostic.png", dpi=170)
+            ax.scatter(deltas[1] * 100, deltas[0], color=color, marker=marker,
+                       s=58, label=arm if i == 0 else None, zorder=3)
+        ax.axhline(0, color="#7c8796", linewidth=0.8, linestyle="--")
+        ax.axvline(0, color="#7c8796", linewidth=0.8, linestyle="--")
+        ax.set_title(label)
+        ax.grid(axis="both", color="#d8dde5", linewidth=0.6, alpha=0.65)
+    axes[0].set_ylabel("Loss change · coherent − isolated")
+    for ax in axes:
+        ax.set_xlabel("Native mass change · percentage points")
+    axes[0].set_xlim(-6.5, 0.8)
+    axes[0].set_ylim(0.5, 1.9)
+    fig.suptitle("Coherent distractors raise loss even when native mass barely moves",
+                 fontsize=13, y=0.98)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="upper center", ncol=4,
+               frameon=False, bbox_to_anchor=(0.5, 0.89))
+    fig.text(0.5, 0.04, "One trained seed per cell · development diagnostic, not confirmatory",
+             ha="center", fontsize=9, color="#525b69")
+    fig.savefig(figures / "stage4a-diagnostic.png", dpi=180, bbox_inches="tight")
     plt.close(fig)
-    return lines + ["", "![Development changes under coherent distractors](stage4a-diagnostic.png)"]
+    image = Path(os.path.relpath(figures / "stage4a-diagnostic.png", out)).as_posix()
+    return lines + ["", f"![Coherent-minus-isolated log-loss and native-mass changes]({image})"]
+
+
+def adaptation_readout(out, figures):
+    import matplotlib.pyplot as plt
+
+    path = Path(__file__).with_name("readout") / "adaptive-6.json"
+    rows = json.loads(path.read_text())["rows"]
+    conditions = ("same", "rescaled", "rotated_rescaled")
+    methods = ("unchanged", "target_whitening", "target_whitening_and_alignment")
+    labels = ("No adaptation", "Whiten · 4 unlabeled", "Whiten + align · 4 paired")
+    levels = (0.750, 0.9409)
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 5), layout="constrained")
+    image = None
+    for ax, level in zip(axes, levels):
+        selected = [row for row in rows if abs(row["correlation"] - level) < 1e-4]
+        assert len(selected) == 4, f"Expected four seeds at correlation {level}"
+        values, deviations = [], []
+        for method in methods:
+            means, sds = [], []
+            for condition in conditions:
+                scores = [row["metrics"][condition][method]["intact"]["accuracy"]
+                          for row in selected]
+                means.append(mean(scores))
+                sds.append(stdev(scores))
+            values.append(means)
+            deviations.append(sds)
+        image = ax.imshow(values, cmap="RdYlGn", vmin=0.45, vmax=1.0, aspect="auto")
+        ax.set_title(f"Signal correlation {level:.3f}")
+        ax.set_xticks(range(len(conditions)), ("No shift", "Rescale", "Rotate + rescale"))
+        ax.set_yticks(range(len(labels)), labels if ax is axes[0] else ("", "", ""))
+        for i, row in enumerate(values):
+            for j, accuracy in enumerate(row):
+                ax.text(j, i, f"{accuracy:.1%}\n± {deviations[i][j]:.1%}",
+                        ha="center", va="center", fontsize=9, color="#18212b")
+    assert image is not None
+    fig.suptitle("Target adaptation helps with scale shift; rotation needs paired alignment",
+                 fontsize=13)
+    fig.colorbar(image, ax=axes, shrink=0.84, label="Accuracy")
+    fig.text(0.5, -0.02,
+             "Mean ± SD across four seeds · whitening uses four unlabeled target sequences · alignment uses paired examples",
+             ha="center", fontsize=9, color="#525b69")
+    fig.savefig(figures / "covariance-adaptation.png", dpi=180, bbox_inches="tight")
+    plt.close(fig)
+    image_ref = Path(os.path.relpath(figures / "covariance-adaptation.png", out)).as_posix()
+    return ["## Synthetic covariance adaptation", "",
+            "Accuracy on intact evaluations. The alignment arm receives paired target examples.", "",
+            f"![Accuracy across shifts and adaptation methods]({image_ref})"]
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--runs", type=Path, required=True, help="Sol runs directory or a local copy")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--figures", type=Path, help="Figure output directory (defaults to --out)")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
+    figures = args.figures or args.out
+    figures.mkdir(parents=True, exist_ok=True)
     sections = [["# Sol sprint readout"], synthetic(args.runs)]
     for name, render, pending in (
         ("score-test.json", test_readout, "Stage 4a held-out scorecard pending."),
         ("score-diagnostic.json", diagnostic_readout, "Stage 4a diagnostic scorecard pending."),
     ):
         path = args.runs / name
-        sections.append(render(load(path), args.out) if path.is_file() else [pending])
+        sections.append(render(load(path), args.out, figures) if path.is_file() else [pending])
+    sections.append(adaptation_readout(args.out, figures))
     (args.out / "README.md").write_text("\n\n".join("\n".join(section) for section in sections if section) + "\n")
 
 

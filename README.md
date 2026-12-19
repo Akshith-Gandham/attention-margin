@@ -20,6 +20,16 @@ We study how one-layer attention selects tokens as the signal weakens, and when 
 
 The latest development diagnostic found that coherent 64-token distractors increased log loss for all four model arms across all three designated settings. SA2 and the parameter-matched broadcast arm often took a larger hit than one-layer attention. This is one-seed, development-only evidence; it motivates reading the native-token interventions alongside performance, but does not change the held-out decision rule. The parallel synthetic line found that unlabeled covariance correction helps under a shared distortion, while wrong-orientation whitening can hurt and unneeded adaptation can cost accuracy. [Diagnostic table and run status](docs/SOL_SPRINT_STATUS.md) · [Six synthetic follow-ups](random%20stuff/sol-sprint/readout/)
 
+### What the latest experiments show
+
+![Across three development cells, coherent distractors raise loss even where native attention mass barely changes. One trained seed per cell.](charts/stage4a-diagnostic.png)
+
+*Stage 4a diagnostic · coherent minus isolated 64-token distractors; one development seed per cell, no inferential intervals.*
+
+![Synthetic test accuracy across no shift, rescaling, and rotation, comparing no adaptation, whitening, and whitening with paired alignment.](charts/covariance-adaptation.png)
+
+*Synthetic covariance adaptation · four seeds per signal level. The alignment method uses four paired examples; this is not an unlabeled-only method.* [Full interpretation](docs/SOL_SPRINT_STATUS.md#synthetic-covariance-adaptation--six-follow-ups)
+
 ## Why distractors are the next test
 
 ![At zero training label noise, adding 64 distractors shifts every attention-versus-mean-pooling log-loss gap toward mean pooling. Three clean settings favor attention and three diluted settings favor mean pooling by the 99% interval criterion.](charts/text_dilution.png)

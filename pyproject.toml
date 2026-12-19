@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Att-SVM max-margin token selection versus signal-to-noise: synthetic phase diagrams and real-data probes"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-dependencies = ["numpy>=1.26", "scipy>=1.11", "cvxpy>=1.4", "torch>=2.2", "pandas>=2.0"]
+dependencies = ["numpy>=1.26", "scipy>=1.11", "cvxpy>=1.4", "torch>=2.2", "pandas>=2.0", "scikit-learn>=1.4"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "mypy>=1.8", "ruff>=0.4", "matplotlib>=3.8"]
@@ -30,7 +30,7 @@ strict = true
 files = ["src/attnmargin"]
 
 [[tool.mypy.overrides]]
-module = ["cvxpy.*", "scipy.*", "pandas.*"]
+module = ["cvxpy.*", "scipy.*", "pandas.*", "sklearn.*", "sentence_transformers.*", "datasets.*"]
 ignore_missing_imports = true
 
 [tool.ruff.lint.per-file-ignores]
