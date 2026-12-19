@@ -10,7 +10,7 @@ We study how one-layer attention selects tokens as the signal weakens, and when 
 
 [Live Sol status and current findings](docs/SOL_SPRINT_STATUS.md) · [Research priorities and ASU Sol run plan](docs/RESEARCH_SPRINT.md)
 
-**Now: finish Stage 2A selectability.** At the latest Sol check (2026-12-19 03:45 UTC), Stage 4a is complete. Stage 2A has four original shards complete, two original shards running, and three high-memory retries active (one reduced to 16 workers after a 32-worker OOM); score job 4606502 waits on all five remaining shards. These LP workloads are CPU-bound, so GPU VRAM would not help.
+**Now: finish Stage 2A selectability.** At the latest Sol check (2026-12-19 03:50 UTC), Stage 4a is complete. Stage 2A has four original shards plus high-memory task 0 complete, two original shards and two high-memory retries active (task 3 uses 16 workers after a 32-worker OOM); score job 4606502 waits on the four remaining shards. These LP workloads are CPU-bound, so GPU VRAM would not help.
 
 | Workstream | Next action | Done when |
 | --- | --- | --- |

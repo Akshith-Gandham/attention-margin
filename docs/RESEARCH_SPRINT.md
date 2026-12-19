@@ -2,7 +2,7 @@
 
 [Project home](../README.md) · [Current roadmap](ROADMAP.md) · [Preregistration and run log](../HYPOTHESES.md)
 
-**Current priority: finish Stage 2A selectability.** All Stage 4a development, diagnostic, held-out, and scoring jobs are complete. P-4a1 missed and the registered rule closes the depth-rescue direction. At the 2026-12-19 03:45 UTC check, four original Stage 2A tasks were complete, two originals were running, and three high-memory retries were active; one retry was reduced to 16 workers after a 32-worker OOM. Score job 4606502 waits on the five remaining shards. [Live status, results, and next actions](SOL_SPRINT_STATUS.md) · [Sol submission and publisher runbook](../random%20stuff/sol-sprint/)
+**Current priority: finish Stage 2A selectability.** All Stage 4a development, diagnostic, held-out, and scoring jobs are complete. P-4a1 missed and the registered rule closes the depth-rescue direction. At the 2026-12-19 03:50 UTC check, four original Stage 2A tasks and high-memory task 0 were complete; two originals, task 6, and the 16-worker task 3 retry were active. Score job 4606502 waits on the four remaining shards. [Live status, results, and next actions](SOL_SPRINT_STATUS.md) · [Sol submission and publisher runbook](../random%20stuff/sol-sprint/)
 
 ## What to run, in order
 

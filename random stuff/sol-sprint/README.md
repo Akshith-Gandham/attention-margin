@@ -6,14 +6,14 @@
 
 The Sol-side source snapshot is under [source](source/). The parent repository supplies existing package code and experiment helpers.
 
-## Current run · checked 2026-12-19 03:45 UTC
+## Current run · checked 2026-12-19 03:50 UTC
 
 | Lane | State | Remaining |
 | --- | --- | --- |
 | Stage 4a development, job 4588687 | Complete, 24/24 | — |
 | Stage 4a diagnostic, job 4588689 | Complete, 24/24 | Score saved at `runs/score-diagnostic.json` |
 | Stage 4a held-out, job 4588688 | Complete, 24/24 | Score job 4588690 complete; see `readout/stage4a-test-score.json` |
-| Stage 2A original array 4586434 | Tasks 1, 2, 4, 5 complete; 7 and 8 still running; 0, 3, 6 canceled after OOM risk | Retries 4606343 and 4606501 active; score job 4606502 is dependency-pending |
+| Stage 2A original array 4586434 | Tasks 1, 2, 4, 5 complete; 7 and 8 still running; 0, 3, 6 replaced after OOM risk | Retry task 0 complete, task 6 and retry task 3 active; score job 4606502 waits on tasks 3, 6, 7, and 8 |
 
 See [the current status and readout](../../docs/SOL_SPRINT_STATUS.md). These counts are a snapshot; check Sol for live state. The diagnostic is development-only and does not expose held-out outcomes.
 
