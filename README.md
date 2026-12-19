@@ -10,21 +10,25 @@ We study how one-layer attention selects tokens as the signal weakens, and when 
 
 [Live Sol status and current findings](docs/SOL_SPRINT_STATUS.md) · [Research priorities and ASU Sol run plan](docs/RESEARCH_SPRINT.md)
 
-**Now: finish the registered Stage 4a held-out comparison and Stage 2A selectability score.** At the latest Sol check, 22/24 Stage 4a held-out shards and all 24 development diagnostics had completed; the final two held-out shards were running. The Stage 2A array had 3/9 tasks complete and 6 running. Both score jobs were waiting on their arrays. The diagnostic is descriptive and does not reveal the held-out results.
+**Now: finish Stage 2A selectability.** At the latest Sol check (2026-12-19 01:07 UTC), all 24 Stage 4a held-out and diagnostic shards plus both score jobs had completed. Stage 2A had 4/9 tasks complete and 5 running; its score job was waiting on the array.
 
 | Workstream | Next action | Done when |
 | --- | --- | --- |
-| **Stage 4a · Depth and distractors** | Let the final two held-out shards finish, then read the registered scorecard together with the already completed development diagnostic. | Record P-4a1–P-4a3 and the broadcast comparison. Keep the test split sealed until the score job finishes. [Protocol](HYPOTHESES.md#amendment-21-2026-12-17-night-stage-4-specified-step-4-0-training-free-knn-check-fixed-before-it-is-run) · [Status and diagnostic](docs/SOL_SPRINT_STATUS.md) |
+| **Stage 4a · Depth and distractors** | Complete. SA2 did not beat M2 in two of three confirmatory cells at k=64; the registered depth-rescue direction is closed. | Keep the negative result and three-seed development diagnostic in the record; do not carry the depth claim into Stage 2B/C. [Score and interpretation](docs/RESULTS.md#stage-4a--coherent-block-diagnostic-and-held-out-test) · [Protocol](HYPOTHESES.md#amendment-21-2026-12-17-night-stage-4-specified-step-4-0-training-free-knn-check-fixed-before-it-is-run) |
 | **Stage 2A · Text selectability** | Finish the running LP tasks and evaluate P-S1–P-S3 with the registered Gaussian and shuffled-label controls. | Publish the full selectability score and a results-log addendum. [Runner](scripts/33_stage2a_select.py) · [Existing attention score](results/score_2a_noselect.json) |
 | **Stage 2D · Selectability gate** | Prototype the label-free margin gate with the orthogonal-to-head diagnostic and local batch fallback. | Evaluate the gate against the registered baselines and controls. [Design](docs/ROADMAP.md#queued-work) |
 
-The latest development diagnostic found that coherent 64-token distractors increased log loss for all four model arms across all three designated settings. SA2 and the parameter-matched broadcast arm often took a larger hit than one-layer attention. This is one-seed, development-only evidence; it motivates reading the native-token interventions alongside performance, but does not change the held-out decision rule. The parallel synthetic line found that unlabeled covariance correction helps under a shared distortion, while wrong-orientation whitening can hurt and unneeded adaptation can cost accuracy. [Diagnostic table and run status](docs/SOL_SPRINT_STATUS.md) · [Six synthetic follow-ups](random%20stuff/sol-sprint/readout/)
+The three-seed development diagnostic found that coherent 64-token distractors increased log loss for all four model arms across all three designated settings. The held-out test then missed the registered depth-rescue rule: SA2 beat M2 with a positive 99% sentence-bootstrap interval in only one of three cells. SA2 was within 0.02 of M1 in all three cells, but at k=0 it was more than 0.02 worse than M2 in all three. The broadcast means were within 0.02 of SA2 at k=64, but the wide intervals do not establish equivalence. The parallel synthetic line found that unlabeled covariance correction helps under a shared distortion, while wrong-orientation whitening can hurt and unneeded adaptation can cost accuracy. [Full Stage 4a interpretation and run status](docs/SOL_SPRINT_STATUS.md) · [Six synthetic follow-ups](random%20stuff/sol-sprint/readout/)
 
 ### What the latest experiments show
 
-![Across three development cells, coherent distractors raise loss even where native attention mass barely changes. One trained seed per cell.](charts/stage4a-diagnostic.png)
+![Across three development cells, coherent distractors raise loss even where native attention mass barely changes. Means over three trained seeds per cell.](charts/stage4a-diagnostic.png)
 
-*Stage 4a diagnostic · coherent minus isolated 64-token distractors; one development seed per cell, no inferential intervals.*
+*Stage 4a diagnostic · coherent minus isolated 64-token distractors; means over three development seeds per cell, no inferential intervals.*
+
+![Held-out paired log-loss differences between each comparator and SA2 across the three confirmatory cells.](charts/stage4a-test.png)
+
+*Stage 4a held-out · positive gaps favor SA2; intervals are 99% sentence-bootstrap intervals across 10 refit seeds.*
 
 ![Synthetic test accuracy across no shift, rescaling, and rotation, comparing no adaptation, whitening, and whitening with paired alignment.](charts/covariance-adaptation.png)
 

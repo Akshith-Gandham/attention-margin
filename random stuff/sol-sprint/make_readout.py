@@ -119,7 +119,7 @@ def diagnostic_readout(metrics, out, figures):
                  fontsize=13, y=0.98)
     fig.legend(*axes[0].get_legend_handles_labels(), loc="upper center", ncol=4,
                frameon=False, bbox_to_anchor=(0.5, 0.89))
-    fig.text(0.5, 0.04, "One trained seed per cell · development diagnostic, not confirmatory",
+    fig.text(0.5, 0.04, "Mean over 3 development seeds per cell · diagnostic, not confirmatory",
              ha="center", fontsize=9, color="#525b69")
     fig.savefig(figures / "stage4a-diagnostic.png", dpi=180, bbox_inches="tight")
     plt.close(fig)

@@ -126,9 +126,29 @@ No arm beats the majority baseline and every interval includes zero. Attention i
 
 With 64 distractors per sentence, within-sentence nearest-neighbor affinity gave mean AUCs of 0.849–0.966 for contextualized tokens and 0.502–0.541 for static embeddings. P-K1 and P-K2 held. Keeping the 32 highest-affinity tokens improved development log loss under dilution in all six settings, but recovered to within 0.02 of clean mean pooling in only two, so P-K3 missed. Native tokens share a sentence and distractors come from separate sentences, which contributes to the geometric separation. All measurements here are on development data. [Recorded analysis](../HYPOTHESES.md#results-8-2026-12-17-stage-4-0-training-free-knn-native-versus-foreign-check-amendment-21-dev-split-only) · [Saved scores](../results/stage4_knn_dev.json)
 
-## Stage 4a · Coherent-block development diagnostic
+## Stage 4a · Coherent-block diagnostic and held-out test
 
-The registered Stage 4a held-out score remains pending. In the separate development diagnostic, a coherent 64-token foreign block raised log loss for all four arms in all three designated settings. SA2 and broadcast often incurred larger increases than M2, and SA2's final-pooling-only mask did not remove the full penalty. This is one seed per cell and does not answer the preregistered depth-rescue question. [Values, limitations, and live job states](SOL_SPRINT_STATUS.md) · [Numeric diagnostic scorecard](../random%20stuff/sol-sprint/readout/stage4a-diagnostic-score.json)
+The development diagnostic averaged three trained seeds per cell. A coherent 64-token foreign block raised log loss for all four arms in all three designated settings. SA2 and broadcast often incurred larger increases than M2, and SA2's final-pooling-only mask did not remove the full penalty. This is descriptive mechanism evidence, not the held-out decision. [Diagnostic values](../random%20stuff/sol-sprint/readout/stage4a-diagnostic-score.json)
+
+The once-only held-out score used 10 refit seeds per arm and cell. Positive comparator-minus-SA2 gaps favor SA2; intervals are 99% sentence-bootstrap intervals.
+
+| Encoder and dataset | Distractors | M1 − SA2 | M2 − SA2 | Broadcast − SA2 |
+| --- | ---: | ---: | ---: | ---: |
+| MiniLM · SST-2 | 0 | -0.023 [-0.052, +0.005] | -0.043 [-0.066, -0.020] | -0.021 [-0.039, -0.005] |
+| FinBERT · SST-2 | 0 | +0.021 [-0.007, +0.047] | -0.024 [-0.044, -0.005] | +0.002 [-0.010, +0.013] |
+| FinBERT · Twitter Finance | 0 | +0.036 [+0.008, +0.064] | -0.031 [-0.053, -0.008] | +0.029 [+0.003, +0.055] |
+| MiniLM · SST-2 | 64 | +0.010 [+0.001, +0.019] | +0.012 [-0.001, +0.024] | -0.011 [-0.025, +0.005] |
+| FinBERT · SST-2 | 64 | +0.018 [-0.010, +0.045] | +0.012 [-0.016, +0.038] | +0.002 [-0.027, +0.031] |
+| FinBERT · Twitter Finance | 64 | -0.001 [-0.012, +0.009] | +0.033 [+0.011, +0.054] | -0.007 [-0.029, +0.016] |
+
+![Held-out paired loss differences with registered 99% intervals.](../charts/stage4a-test.png)
+
+- **P-4a1 missed (1/3; 2 required):** SA2 beat M2 with a positive interval only for FinBERT/Twitter Finance at k=64. The registered kill rule fires; the depth-rescue claim is closed and not carried into Stage 2B/C.
+- **P-4a2 held (3/3):** at k=64, SA2's mean loss was within 0.02 of M1 or better in each confirmatory cell.
+- **P-4a3 missed (0/3; 2 required):** at k=0, M2's mean loss was more than 0.02 below SA2 in every cell; all three intervals were below zero.
+- At k=64, broadcast-minus-SA2 means were within ±0.02 and all intervals crossed zero. The wide intervals do not establish equivalence or a pairwise-context benefit.
+
+Full numeric results and the development-seed correction are in the [Sol status page](SOL_SPRINT_STATUS.md) and [held-out scorecard](../random%20stuff/sol-sprint/readout/stage4a-test-score.json).
 
 ## Exploratory synthetic covariance adaptation
 

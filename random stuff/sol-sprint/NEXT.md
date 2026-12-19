@@ -2,14 +2,14 @@
 
 [Current readout](readout/) · [Sol runbook](source/docs/RESEARCH_SPRINT.md)
 
-Live snapshot: [Sol job states, diagnostic results, and next decisions](../../docs/SOL_SPRINT_STATUS.md). Stage 4a diagnostics have scored; held-out and selectability arrays are still running.
+Live snapshot: [Sol job states, results, and next decisions](../../docs/SOL_SPRINT_STATUS.md). Stage 4a is complete and the depth-rescue direction is closed. Stage 2A selectability remains in progress.
 
 | When | Lane | Action | Output or decision |
 | --- | --- | --- | --- |
 | Done | Local CPU | Train the same synthetic model with and without a coherent decoy. Sweep four cue strengths on paired clean and decoy inputs at two relation strengths. | Determine whether decoy exposure improves predictive-pair recovery, and whether a cue is necessary for the improvement. |
-| Running · Stage 4a held-out | Analysis | Two of 24 jobs remain; score job 4588690 follows them. Then apply P-4a1–P-4a3 and read the broadcast contrasts. | If the registered depth rule misses, close the depth-rescue claim. If it holds but broadcast matches SA2, favor the simpler treatment in the next experiment. |
-| Done · Stage 4a diagnostic | Analysis | All 24 development diagnostic jobs scored. Coherent blocks increased loss across every model arm and setting; contextual arms often had a larger increase. | Keep this as mechanism evidence only; it does not determine the held-out result. [Diagnostic](readout/README.md#stage-4a-development-diagnostics) |
-| Running · Stage 2A selectability | Analysis | Six of nine LP jobs remain; score job 4586435 follows the array. Read P-S1–P-S3 jointly, including solver errors and batch sizes nearest the isotropic transition. | Advance Stage 2D only if selectability explains something useful beyond covariance-matched controls. |
+| Done · Stage 4a held-out | Analysis | P-4a1 missed (1/3); P-4a2 held (3/3); P-4a3 missed (0/3). Broadcast intervals are too wide to establish equivalence. | Close depth rescue under the registered rule. [Held-out results](readout/README.md#stage-4a-held-out-comparison) |
+| Done · Stage 4a diagnostic | Analysis | All 24 diagnostic jobs scored; table entries average three development seeds. Coherent blocks increased loss across every model arm and setting. | Keep as mechanism evidence only; it does not override held-out outcomes. [Diagnostic](readout/README.md#stage-4a-development-diagnostics) |
+| Running · Stage 2A selectability | Analysis | Four of nine LP jobs complete and five running at 01:07 UTC; score job 4586435 follows the array. Read P-S1–P-S3 jointly, including solver errors and batch sizes nearest the isotropic transition. | Advance Stage 2D only if selectability explains something useful beyond covariance-matched controls. |
 | Done | Local CPU | Compare token-local, broadcast, and contextual arms at 24 and 48 tokens on paired held-out inputs. | Contextual accuracy retains an advantage under added independent distractors when the cue is strong. [Results](readout/cue-length-controls.md) |
 | After the text and synthetic readouts agree | Sol GPU pilot | Test coherent distractors on one development setting. Use a simple control and a short timing pilot. | Expand to a full grid only if success survives the matched development comparison. |
 | Done · Local synthetic line | Adaptation | Six follow-ups tested identity/whitening, shared distortion, calibration budget, covariance mismatch, target calibration, and frozen-model test-time adaptation. | Next test a label-free shift detector and robustness to missing or incorrect paired anchors. [Summary](../../docs/SOL_SPRINT_STATUS.md#synthetic-covariance-adaptation--six-follow-ups) |

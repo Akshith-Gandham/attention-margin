@@ -6,17 +6,17 @@
 
 ### Stage 4a · Does depth help with distractors?
 
-The 24 development and 24 diagnostic jobs have completed. The diagnostic shows coherent 64-token blocks raise loss across all arms and cells, with often larger penalties for SA2 and broadcast. The once-only held-out array is 22/24 complete, with two shards running; its score job is dependency-pending. This one-seed development readout is not the registered comparison. [Live snapshot and diagnostic values](SOL_SPRINT_STATUS.md)
+All Stage 4a development, diagnostic, and held-out jobs have completed. The diagnostic averages three development seeds and shows coherent 64-token blocks raise loss across all arms and cells. The held-out score missed P-4a1 (1/3 cells), triggering the registered decision to drop the depth-rescue direction. P-4a2 held (3/3); P-4a3 missed (0/3). The broadcast comparison does not establish equivalence. [Score, interpretation, and current Sol status](SOL_SPRINT_STATUS.md)
 
 Stage 4-0 cleared its continuation criterion. Within-sentence nearest-neighbor affinity distinguished native tokens from distractors in all six contextual settings on development data. The top-32 gate met the clean-performance target in two settings, short of the required four. [Development result](../results/stage4_knn_dev.json)
 
-1. Let the final two held-out shards complete; do not launch another held-out pass.
-2. Apply P-4a1–P-4a3 with the registered interval and threshold rules, then report the broadcast comparison.
-3. Stop pursuing depth rescue if P-4a1 misses. A successful depth result and a matched broadcast comparison are required before carrying the claim into finance. [Stage 4 protocol](../HYPOTHESES.md#amendment-21-2026-12-17-night-stage-4-specified-step-4-0-training-free-knn-check-fixed-before-it-is-run)
+1. Preserve the negative held-out result and close the registered depth-rescue direction; do not carry it into finance.
+2. Finish Stage 2A selectability array 4586434 and read dependent score job 4586435.
+3. Apply the registered Stage 2A thresholds and controls before deciding whether Stage 2D is warranted. [Stage 4 protocol](../HYPOTHESES.md#amendment-21-2026-12-17-night-stage-4-specified-step-4-0-training-free-knn-check-fixed-before-it-is-run)
 
 ### Stage 2A · Close out text selectability
 
-Sol array 4586434 has 3/9 tasks complete and 6 running; its score job waits on the array. Check [live status](SOL_SPRINT_STATUS.md) before estimating or submitting more work.
+At 2026-12-19 01:07 UTC, Sol array 4586434 had 4/9 tasks complete and 5 running; score job 4586435 waits on the array. Check [live status](SOL_SPRINT_STATUS.md) before estimating or submitting more work.
 
 The attention results are scored. P-S1–P-S3 await the in-progress run. Use Amendments 18 and 18a for the batch grid, ridge score direction, and LP settings. Compare real tokens against isotropic Gaussian, covariance-matched Gaussian, and permuted-label controls. The scorer provides the contrasts, which still need evaluation against the registered thresholds. Record the full score and verdicts in a results addendum. [Protocol and amendments](../HYPOTHESES.md#amendment-18-2026-12-16-stage-2a-frozen-text-embeddings-written-before-any-download-or-code) · [Selectability runner](../scripts/33_stage2a_select.py) · [Scorer](../scripts/35_score_stage2a.py)
 

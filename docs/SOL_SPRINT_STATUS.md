@@ -1,6 +1,6 @@
 # Sol sprint status and latest findings
 
-Status captured **2026-12-19 00:25 UTC** from Sol with `squeue` and `sacct`. Slurm states can change after this snapshot. The [sprint runbook](../random%20stuff/sol-sprint/) has the commands and publisher details.
+Status captured **2026-12-19 01:07 UTC** from Sol with `squeue` and `sacct`. Slurm states can change after this snapshot. The [sprint runbook](../random%20stuff/sol-sprint/) has the commands and publisher details.
 
 ## Running work
 
@@ -8,16 +8,27 @@ Status captured **2026-12-19 00:25 UTC** from Sol with `squeue` and `sacct`. Slu
 | --- | ---: | --- | --- |
 | Stage 4a development array | 4588687 | 24/24 complete | Complete |
 | Stage 4a development diagnostic | 4588689 | 24/24 complete | Scorecard complete |
-| Stage 4a held-out array | 4588688 | 22/24 complete; 2 running | Score job 4588690 is waiting on the array |
-| Stage 2A selectability array | 4586434 | 3/9 complete; 6 running | Score job 4586435 is waiting on the array |
+| Stage 4a held-out array | 4588688 | 24/24 complete | Score job 4588690 complete (32 s) |
+| Stage 4a held-out score | 4588690 | Complete | `readout/stage4a-test-score.json` |
+| Stage 4a development diagnostic | 4588689 | 24/24 complete | Score job 4588691 complete (8 s) |
+| Stage 2A selectability array | 4586434 | 4/9 complete; 5 running | Score job 4586435 is waiting on the array |
+| CPU/GPU placement pilot | 4586436/4586437 | Both complete | See compute pilot below |
 
-No test task was pending for resources at the check. The two active Stage 4a test shards were 4588688_12 and 4588688_20. Stage 2A still has six CPU tasks running. The score jobs run after their dependency arrays finish.
+Stage 4a development array 4588687 also completed 24/24. Stage 2A tasks 4586434_0, _3, _6, _7, and _8 were running at the check; no Stage 2A score is available yet.
 
 The submitted source was clean commit `1d7e4a4`. The Sol results publisher waits until the full submitted job set is terminal, then pushes the whitelisted numeric outputs to [`random stuff/sol-sprint/sol-4586196/`](../random%20stuff/sol-sprint/). The publisher does not publish while unrelated jobs remain active.
 
+## Other completed Sol work
+
+The smoke check (4586428), dependency fetch/preparation (4586430/4586433), embedding cache tasks (4586431), and all six synthetic controls (4586429) completed successfully. The six synthetic controls and their limits are summarized below; they are development experiments, not the registered text test.
+
+The one-cell MiniLM/FinBERT, k=64, SA2 placement pilot completed on CPU and CUDA. For its same two-epoch dev fit, CUDA took 25.9 seconds versus 57.9 seconds on CPU (about 2.2× faster); final losses differed by about 2.6×10⁻⁸. This supports using CUDA for this measured shape and confirms close numerical agreement for this pilot. It is a single configuration, so the speedup should not be generalized to every task size.
+
+The one-seed smoke run also completed with finite values and monotone loss in its two cases. It is only a pipeline check and adds no evidence to the registered conclusions.
+
 ## Stage 4a diagnostic, development split only
 
-The complete diagnostic scorecard is archived at [`stage4a-diagnostic-score.json`](../random%20stuff/sol-sprint/readout/stage4a-diagnostic-score.json). It reports one trained seed per cell, so use this as descriptive mechanism evidence only. The registered held-out comparison remains unscored and untouched.
+The complete diagnostic scorecard is archived at [`stage4a-diagnostic-score.json`](../random%20stuff/sol-sprint/readout/stage4a-diagnostic-score.json). Each value is a mean over three trained development seeds per cell, without inferential intervals; use this as descriptive mechanism evidence only. The held-out score is separately archived at [`stage4a-test-score.json`](../random%20stuff/sol-sprint/readout/stage4a-test-score.json).
 
 | Encoder and dataset | Arm | Isolated → coherent loss | Isolated → coherent native mass |
 | --- | --- | ---: | ---: |
@@ -34,7 +45,27 @@ The complete diagnostic scorecard is archived at [`stage4a-diagnostic-score.json
 | FinBERT · Twitter Finance | SA2 | 0.443 → 1.196 | 24.2% → 24.0% |
 | FinBERT · Twitter Finance | Broadcast | 0.426 → 1.552 | 23.6% → 23.6% |
 
-Coherent blocks increased loss for all arms across all three cells. SA2's loss rose by 1.010, 1.411, and 0.753 respectively; broadcast's rose by 1.797, 1.347, and 1.126. M2's increases were 0.769, 0.719, and 0.642. The observed decrease in native mass is not uniform, and loss can worsen without a corresponding mass change (for example M1). For SA2, masking foreign tokens only at final pooling does not erase the coherent-block penalty. Together these results suggest that contextualization and foreign-token values matter in addition to selection mass, but this single-seed diagnostic cannot identify a general mechanism.
+Coherent blocks increased loss for all arms across all three cells. SA2's loss rose by 1.010, 1.411, and 0.753 respectively; broadcast's rose by 1.797, 1.347, and 1.126. M2's increases were 0.769, 0.719, and 0.642. The observed decrease in native mass is not uniform, and loss can worsen without a corresponding mass change (for example M1). For SA2, masking foreign tokens only at final pooling does not erase the coherent-block penalty. These three-seed means suggest contextualization and foreign-token values matter in addition to selection mass, but do not identify a general mechanism.
+
+## Stage 4a held-out score · registered decision
+
+The score uses 10 refit seeds per arm and cell. Positive comparator-minus-SA2 gaps favor SA2; the intervals below are the registered 99% sentence-bootstrap intervals.
+
+| Encoder and dataset | Distractors | M1 − SA2 | M2 − SA2 | Broadcast − SA2 |
+| --- | ---: | ---: | ---: | ---: |
+| MiniLM · SST-2 | 0 | -0.023 [-0.052, +0.005] | -0.043 [-0.066, -0.020] | -0.021 [-0.039, -0.005] |
+| FinBERT · SST-2 | 0 | +0.021 [-0.007, +0.047] | -0.024 [-0.044, -0.005] | +0.002 [-0.010, +0.013] |
+| FinBERT · Twitter Finance | 0 | +0.036 [+0.008, +0.064] | -0.031 [-0.053, -0.008] | +0.029 [+0.003, +0.055] |
+| MiniLM · SST-2 | 64 | +0.010 [+0.001, +0.019] | +0.012 [-0.001, +0.024] | -0.011 [-0.025, +0.005] |
+| FinBERT · SST-2 | 64 | +0.018 [-0.010, +0.045] | +0.012 [-0.016, +0.038] | +0.002 [-0.027, +0.031] |
+| FinBERT · Twitter Finance | 64 | -0.001 [-0.012, +0.009] | +0.033 [+0.011, +0.054] | -0.007 [-0.029, +0.016] |
+
+![Held-out paired loss differences with registered 99% intervals.](../charts/stage4a-test.png)
+
+- **P-4a1 missed (1/3; 2 needed):** SA2 beat M2 with the interval above zero only for FinBERT/Twitter Finance at k=64. The registered depth-rescue kill rule fires; stop the depth-rescue direction and do not transfer that claim to Stage 2B/C.
+- **P-4a2 held (3/3):** SA2's mean loss at k=64 was within 0.02 of M1 or better in each cell. This registered mean threshold does not show a significant difference in every cell.
+- **P-4a3 missed (0/3; 2 needed):** at k=0, M2's mean loss was more than 0.02 below SA2 in all three cells; all three 99% intervals for M2−SA2 were below zero.
+- At k=64, all broadcast-minus-SA2 means were within ±0.02 and all intervals crossed zero. This is inconclusive about equivalence because the intervals are wide; it does not support a unique pairwise-context benefit.
 
 ![Coherent-minus-isolated loss and native-mass changes for the three text settings.](../charts/stage4a-diagnostic.png)
 
@@ -54,7 +85,6 @@ These are small synthetic experiments, not evidence that real text embeddings or
 
 ## Next actions
 
-1. Let jobs 4588688 and 4586434 finish; do not resubmit or alter their registered data.
-2. Read Stage 4a's once-only held-out score alongside the diagnostic. Apply P-4a1–P-4a3 exactly as preregistered, then report whether broadcast matches SA2.
-3. Read Stage 2A P-S1–P-S3 with solver errors and all null controls, and add its verdicts to the research log.
-4. In the local synthetic line, test a shift detector before adaptation and quantify how alignment degrades with missing or incorrect pairs. Keep all runs paired and report the cue and partner controls.
+1. Let Stage 2A array 4586434 finish; score job 4586435 depends on all nine tasks. Do not duplicate the registered array.
+2. Evaluate Stage 2A P-S1–P-S3 with solver errors and all null controls, then add its verdicts to the research log.
+3. In the local synthetic line, test a shift detector before adaptation and quantify how alignment degrades with missing or incorrect pairs. Keep all runs paired and report the cue and partner controls.

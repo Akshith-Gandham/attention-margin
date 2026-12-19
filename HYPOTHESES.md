@@ -874,3 +874,23 @@ Kill and limits. If P-K1 fails in at least 3 cells, the kNN coherence idea is dr
 - **P-K2 holds (3 of 3 datasets).** E0 (static embeddings) AUC is 0.502, 0.541 and 0.511, at least 0.37 below E1. Contextualised tokens are what make distractors recognisable.
 - **P-K3 misses (2 of 6; 4 needed).** Gating to the 32 highest-affinity tokens lowers M1's dev log loss at k = 64 in every cell, but the gated model is within 0.02 of ungated M1 at k = 0 only for E1|fpb (+0.014) and E1|tfn (+0.019). The shortfall is +0.154 (E1|sst2), +0.148 (E2|sst2), +0.091 (E2|fpb) and +0.054 (E2|tfn). Part of this is that gating removes native tokens as well when a sentence is shorter than 32; I did not test that.
 - Reading: distractors are identifiable without labels in these cells (the separation is partly built in, as stated in AMENDMENT 21), but a top-32 affinity gate does not recover clean-level performance. The kill rule for the kNN idea (P-K1 failing in 3 cells) is not triggered, so 4a may proceed. Nothing here says a trained attention model can use this signal.
+
+### RESULTS 9 (2026-12-19): Stage 4a held-out comparison (AMENDMENT 21)
+
+The registered scorecard is `random stuff/sol-sprint/readout/stage4a-test-score.json`, from clean source commit `1d7e4a4`. The three confirmatory cells were scored once with ten refit seeds per arm. Positive comparator-minus-SA2 log-loss gaps favor SA2; intervals below are the registered 99% sentence-bootstrap intervals.
+
+| Encoder and dataset | Distractors | M1 − SA2 | M2 − SA2 | Broadcast − SA2 |
+| --- | ---: | ---: | ---: | ---: |
+| MiniLM · SST-2 | 0 | -0.023 [-0.052, +0.005] | -0.043 [-0.066, -0.020] | -0.021 [-0.039, -0.005] |
+| FinBERT · SST-2 | 0 | +0.021 [-0.007, +0.047] | -0.024 [-0.044, -0.005] | +0.002 [-0.010, +0.013] |
+| FinBERT · Twitter Finance | 0 | +0.036 [+0.008, +0.064] | -0.031 [-0.053, -0.008] | +0.029 [+0.003, +0.055] |
+| MiniLM · SST-2 | 64 | +0.010 [+0.001, +0.019] | +0.012 [-0.001, +0.024] | -0.011 [-0.025, +0.005] |
+| FinBERT · SST-2 | 64 | +0.018 [-0.010, +0.045] | +0.012 [-0.016, +0.038] | +0.002 [-0.027, +0.031] |
+| FinBERT · Twitter Finance | 64 | -0.001 [-0.012, +0.009] | +0.033 [+0.011, +0.054] | -0.007 [-0.029, +0.016] |
+
+- **P-4a1 missed (1/3; two required):** SA2 beat M2 with the sentence interval above zero only in FinBERT/Twitter Finance at k=64. The registered kill rule fires; close the depth-rescue direction and do not transfer that claim to Stage 2B/C.
+- **P-4a2 held (3/3):** SA2's mean loss at k=64 was within 0.02 of M1 or better in all three cells.
+- **P-4a3 missed (0/3; two required):** at k=0, M2's mean loss was more than 0.02 below SA2 in all three cells; all three intervals are below zero.
+- Broadcast-minus-SA2 means at k=64 were within ±0.02, but every interval crossed zero and was wide. This is inconclusive about equivalence and does not show a unique pairwise-context benefit.
+
+The development diagnostic reports means over **three** trained seeds per cell, not one. Its aggregator's manifest records the seed-zero run as its aggregation key; the diagnostic scorer separately verifies and averages all three seeds. This corrects the descriptive wording in the earlier status notes; it does not alter the registered prediction or held-out score.

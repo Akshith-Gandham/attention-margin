@@ -1,6 +1,6 @@
 # Stage 4a development scores
 
-These are the selected development losses from the 24 completed Sol tuning tasks in array `4588687`. They were used to choose hyperparameters. The independent held-out results and diagnostic scorecards are pending.
+These are the selected development losses from the 24 completed Sol tuning tasks in array `4588687`. They were used to choose hyperparameters. The independent held-out scorecard and three-seed diagnostic are complete; see the [combined Stage 4a readout](README.md#stage-4a-held-out-comparison).
 
 | Encoder · dataset | Distractors | Mean pooling | One-layer attention | SA2 | Broadcast |
 | --- | ---: | ---: | ---: | ---: | ---: |
