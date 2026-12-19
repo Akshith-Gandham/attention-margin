@@ -8,7 +8,20 @@ from statistics import mean, stdev
 ARMS = ("M1", "M2", "SA2", "broadcast")
 CELLS = ("E1|sst2", "E2|sst2", "E2|tfn")
 LABELS = ("MiniLM · SST-2", "FinBERT · SST-2", "FinBERT · Twitter Finance")
-COLORS = ("#525b69", "#355dc2", "#087768", "#b84a28")
+COLORS = ("#526784", "#3157a4", "#08796f", "#c65a35")
+INK = "#172541"
+PAPER = "#f5f2ea"
+PANEL = "#fffdf8"
+GRID = "#d6dbe3"
+
+
+def style_axis(ax):
+    ax.set_facecolor(PANEL)
+    ax.tick_params(colors=INK)
+    for spine in ax.spines.values():
+        spine.set_color(GRID)
+    ax.xaxis.label.set_color(INK)
+    ax.yaxis.label.set_color(INK)
 
 
 def load(path):
@@ -58,9 +71,14 @@ def test_readout(metrics, out, figures):
              "Positive log-loss gaps favor SA2. Intervals are the registered 99% sentence bootstrap.",
              "", "| Encoder and dataset | Distractors | M1 − SA2 | M2 − SA2 | Broadcast − SA2 |",
              "| --- | ---: | ---: | ---: | ---: |"]
-    fig, axes = plt.subplots(1, 2, figsize=(11, 3.8), sharey=True, sharex=True, layout="constrained")
+    fig = plt.figure(figsize=(12, 5.6), facecolor=PAPER, layout="constrained")
+    grid = fig.add_gridspec(2, 2, height_ratios=(4, 1.25), hspace=0.32)
+    axes = (fig.add_subplot(grid[0, 0]), fig.add_subplot(grid[0, 1], sharey=None))
+    axes[1].sharey(axes[0])
+    axes[1].sharex(axes[0])
     for ax, k in zip(axes, (0, 64)):
-        ax.axvline(0, color="#525b69", linewidth=1)
+        style_axis(ax)
+        ax.axvline(0, color=INK, linewidth=1.1, alpha=0.8)
         for i, (cell, label) in enumerate(zip(CELLS, LABELS)):
             vals = []
             for j, (arm, color) in enumerate(zip(("M1", "M2", "broadcast"), (COLORS[0], COLORS[1], COLORS[3]))):
@@ -72,15 +90,39 @@ def test_readout(metrics, out, figures):
                 ax.plot(center, y, "o", color=color, label=arm if i == 0 else None)
                 vals.append(f"{center:+.3f} [{lower:+.3f}, {upper:+.3f}]")
             lines.append(f"| {label} | {k} | " + " | ".join(vals) + " |")
-        ax.set_title(f"{k} distractors")
+        ax.set_title(f"{k} distractors", color=INK, fontweight="bold")
         ax.set_xlabel("Comparator log loss − SA2 log loss")
         ax.set_yticks(range(len(LABELS)), LABELS)
     axes[0].invert_yaxis()
     axes[1].legend(frameon=False)
-    fig.savefig(figures / "stage4a-test.png", dpi=170)
+    verdict_ax = fig.add_subplot(grid[1, :])
+    style_axis(verdict_ax)
+    verdict_ax.set_title("Registered predictions · threshold = 2 of 3 cells", color=INK,
+                         loc="left", fontsize=10, fontweight="bold")
+    descriptions = ("SA2 beats M2 · k=64", "SA2 within 0.02 of M1 · k=64",
+                    "SA2 not >0.02 worse than M2 · k=0")
+    positions = (2, 1, 0)
+    for result, description, y in zip(metrics["predictions"].values(), descriptions, positions):
+        holds = result["holds"]
+        verdict_ax.barh(y, 3, height=0.48, color=GRID, alpha=0.55, zorder=1)
+        verdict_ax.barh(y, result["cells"], height=0.48,
+                        color=COLORS[2] if holds else COLORS[3], zorder=2)
+        verdict_ax.text(3.08, y, f"{result['cells']}/3 · {'HELD' if holds else 'MISSED'}",
+                        va="center", ha="left", color=COLORS[2] if holds else COLORS[3],
+                        fontsize=9, fontweight="bold")
+    verdict_ax.axvline(2, color=INK, linewidth=1.2, linestyle=(0, (3, 2)), zorder=3)
+    verdict_ax.set_yticks(positions, [f"{key}  ·  {label}" for key, label in
+                                      zip(metrics["predictions"], descriptions)])
+    verdict_ax.set_xlim(0, 4.4)
+    verdict_ax.set_xticks((0, 1, 2, 3), ("0", "1", "needed: 2", "3"))
+    verdict_ax.tick_params(axis="y", length=0, labelsize=8)
+    verdict_ax.grid(axis="x", color=GRID, linewidth=0.6, alpha=0.6)
+    verdict_ax.set_axisbelow(True)
+    verdict_ax.set_xlabel("Confirmatory cells meeting prediction", color=INK)
+    fig.savefig(figures / "stage4a-test.png", dpi=180, facecolor=fig.get_facecolor())
     plt.close(fig)
     image = Path(os.path.relpath(figures / "stage4a-test.png", out)).as_posix()
-    lines += ["", f"![Paired test log-loss gaps and 99% intervals]({image})", ""]
+    lines += ["", f"![Paired test log-loss gaps, 99% intervals, and registered prediction outcomes]({image})", ""]
     for key, row in metrics["predictions"].items():
         outcome = "held" if row["holds"] else "missed"
         lines.append(f"- **{key}** {outcome} ({row['cells']} of 3 settings, {row['needed']} needed).")
@@ -94,7 +136,7 @@ def diagnostic_readout(metrics, out, figures):
              "Models tuned with 64 distractors. Deltas are coherent minus isolated at the same count.",
              "", "| Encoder and dataset | Arm | Δ log loss | Δ native mass |",
              "| --- | --- | ---: | ---: |"]
-    fig, axes = plt.subplots(1, 3, figsize=(12, 5), sharex=True, sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(12, 5), sharex=True, sharey=True, facecolor=PAPER)
     fig.subplots_adjust(left=0.08, right=0.99, top=0.77, bottom=0.25, wspace=0.06)
     keys = ("loss", "native_mass")
     markers = ("o", "s", "D", "^")
@@ -106,8 +148,9 @@ def diagnostic_readout(metrics, out, figures):
             lines.append(f"| {label} | {arm} | {deltas[0]:+.3f} | {deltas[1]:+.1%} |")
             ax.scatter(deltas[1] * 100, deltas[0], color=color, marker=marker,
                        s=58, label=arm if i == 0 else None, zorder=3)
-        ax.axhline(0, color="#7c8796", linewidth=0.8, linestyle="--")
-        ax.axvline(0, color="#7c8796", linewidth=0.8, linestyle="--")
+        style_axis(ax)
+        ax.axhline(0, color=INK, linewidth=0.8, linestyle="--", alpha=0.65)
+        ax.axvline(0, color=INK, linewidth=0.8, linestyle="--", alpha=0.65)
         ax.set_title(label)
         ax.grid(axis="both", color="#d8dde5", linewidth=0.6, alpha=0.65)
     axes[0].set_ylabel("Loss change · coherent − isolated")
@@ -116,7 +159,7 @@ def diagnostic_readout(metrics, out, figures):
     axes[0].set_xlim(-6.5, 0.8)
     axes[0].set_ylim(0.5, 1.9)
     fig.suptitle("Coherent distractors raise loss even when native mass barely moves",
-                 fontsize=13, y=0.98)
+                 fontsize=13, y=0.98, color=INK)
     fig.legend(*axes[0].get_legend_handles_labels(), loc="upper center", ncol=4,
                frameon=False, bbox_to_anchor=(0.5, 0.89))
     fig.text(0.5, 0.04, "Mean over 3 development seeds per cell · diagnostic, not confirmatory",

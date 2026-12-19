@@ -1,6 +1,6 @@
 # Sol sprint status and latest findings
 
-Status captured **2026-12-19 01:07 UTC** from Sol with `squeue` and `sacct`. Slurm states can change after this snapshot. The [sprint runbook](../random%20stuff/sol-sprint/) has the commands and publisher details.
+Status captured **2026-12-19 01:16 UTC** from Sol with `squeue` and `sacct`. Slurm states can change after this snapshot. The [sprint runbook](../random%20stuff/sol-sprint/) has the commands and publisher details.
 
 ## Running work
 
@@ -10,7 +10,7 @@ Status captured **2026-12-19 01:07 UTC** from Sol with `squeue` and `sacct`. Slu
 | Stage 4a development diagnostic | 4588689 | 24/24 complete | Scorecard complete |
 | Stage 4a held-out array | 4588688 | 24/24 complete | Score job 4588690 complete (32 s) |
 | Stage 4a held-out score | 4588690 | Complete | `readout/stage4a-test-score.json` |
-| Stage 4a development diagnostic | 4588689 | 24/24 complete | Score job 4588691 complete (8 s) |
+| Stage 4a diagnostic scoring | 4588691 | Complete | `readout/stage4a-diagnostic-score.json` (8 s) |
 | Stage 2A selectability array | 4586434 | 4/9 complete; 5 running | Score job 4586435 is waiting on the array |
 | CPU/GPU placement pilot | 4586436/4586437 | Both complete | See compute pilot below |
 

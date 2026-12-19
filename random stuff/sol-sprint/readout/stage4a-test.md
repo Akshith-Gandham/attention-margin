@@ -11,7 +11,7 @@ Positive log-loss gaps favor SA2. Intervals are the registered 99% sentence boot
 | FinBERT · SST-2 | 64 | +0.018 [-0.010, +0.045] | +0.012 [-0.016, +0.038] | +0.002 [-0.027, +0.031] |
 | FinBERT · Twitter Finance | 64 | -0.001 [-0.012, +0.009] | +0.033 [+0.011, +0.054] | -0.007 [-0.029, +0.016] |
 
-![Paired test log-loss gaps and 99% intervals](../../../charts/stage4a-test.png)
+![Paired test log-loss gaps, 99% intervals, and registered prediction outcomes](../../../charts/stage4a-test.png)
 
 - **P-4a1** missed (1 of 3 settings, 2 needed).
 - **P-4a2** held (3 of 3 settings, 2 needed).

@@ -2,7 +2,7 @@
 
 [Project home](../README.md) · [Current roadmap](ROADMAP.md) · [Preregistration and run log](../HYPOTHESES.md)
 
-**Current priority: finish Stage 2A selectability.** All Stage 4a development, diagnostic, held-out, and scoring jobs are complete. P-4a1 missed and the registered rule closes the depth-rescue direction. At the 2026-12-19 01:07 UTC check, Stage 2A had four of nine tasks complete, five running, and its score job dependency-pending. [Live status, results, and next actions](SOL_SPRINT_STATUS.md) · [Sol submission and publisher runbook](../random%20stuff/sol-sprint/)
+**Current priority: finish Stage 2A selectability.** All Stage 4a development, diagnostic, held-out, and scoring jobs are complete. P-4a1 missed and the registered rule closes the depth-rescue direction. At the 2026-12-19 01:16 UTC check, Stage 2A had four of nine tasks complete, five running, and its score job dependency-pending. [Live status, results, and next actions](SOL_SPRINT_STATUS.md) · [Sol submission and publisher runbook](../random%20stuff/sol-sprint/)
 
 ## What to run, in order
 

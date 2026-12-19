@@ -16,7 +16,7 @@ Stage 4-0 cleared its continuation criterion. Within-sentence nearest-neighbor a
 
 ### Stage 2A · Close out text selectability
 
-At 2026-12-19 01:07 UTC, Sol array 4586434 had 4/9 tasks complete and 5 running; score job 4586435 waits on the array. Check [live status](SOL_SPRINT_STATUS.md) before estimating or submitting more work.
+At 2026-12-19 01:16 UTC, Sol array 4586434 had 4/9 tasks complete and 5 running; score job 4586435 waits on the array. Check [live status](SOL_SPRINT_STATUS.md) before estimating or submitting more work.
 
 The attention results are scored. P-S1–P-S3 await the in-progress run. Use Amendments 18 and 18a for the batch grid, ridge score direction, and LP settings. Compare real tokens against isotropic Gaussian, covariance-matched Gaussian, and permuted-label controls. The scorer provides the contrasts, which still need evaluation against the registered thresholds. Record the full score and verdicts in a results addendum. [Protocol and amendments](../HYPOTHESES.md#amendment-18-2026-12-16-stage-2a-frozen-text-embeddings-written-before-any-download-or-code) · [Selectability runner](../scripts/33_stage2a_select.py) · [Scorer](../scripts/35_score_stage2a.py)
 

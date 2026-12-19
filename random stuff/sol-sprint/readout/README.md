@@ -30,7 +30,7 @@ Means over three seeds per task. Uniform pooling gives the two planted tokens 2/
 
 The once-only held-out scorecard used ten refit seeds per arm and cell. Positive gaps favor SA2; intervals are the registered 99% sentence-bootstrap intervals. P-4a1 missed (1/3; two required), P-4a2 held (3/3), and P-4a3 missed (0/3; two required). The depth-rescue direction is closed by its preregistered rule. Broadcast comparisons do not establish equivalence. See the [numeric scorecard](stage4a-test-score.json) and [full interpretation](../../../docs/SOL_SPRINT_STATUS.md#stage-4a-held-out-score--registered-decision).
 
-![Held-out paired log-loss gaps and 99% intervals across the three confirmatory cells.](../../../charts/stage4a-test.png)
+![Held-out paired log-loss gaps, 99% intervals, and registered prediction outcomes.](../../../charts/stage4a-test.png)
 
 ## Stage 4a development diagnostics
 

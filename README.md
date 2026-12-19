@@ -10,7 +10,7 @@ We study how one-layer attention selects tokens as the signal weakens, and when 
 
 [Live Sol status and current findings](docs/SOL_SPRINT_STATUS.md) · [Research priorities and ASU Sol run plan](docs/RESEARCH_SPRINT.md)
 
-**Now: finish Stage 2A selectability.** At the latest Sol check (2026-12-19 01:07 UTC), all 24 Stage 4a held-out and diagnostic shards plus both score jobs had completed. Stage 2A had 4/9 tasks complete and 5 running; its score job was waiting on the array.
+**Now: finish Stage 2A selectability.** At the latest Sol check (2026-12-19 01:16 UTC), all 24 Stage 4a held-out and diagnostic shards plus both score jobs had completed. Stage 2A had 4/9 tasks complete and 5 running; its score job was waiting on the array.
 
 | Workstream | Next action | Done when |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ The three-seed development diagnostic found that coherent 64-token distractors i
 
 *Stage 4a diagnostic · coherent minus isolated 64-token distractors; means over three development seeds per cell, no inferential intervals.*
 
-![Held-out paired log-loss differences between each comparator and SA2 across the three confirmatory cells.](charts/stage4a-test.png)
+![Held-out paired log-loss differences and intervals, with a summary of the three preregistered prediction outcomes.](charts/stage4a-test.png)
 
 *Stage 4a held-out · positive gaps favor SA2; intervals are 99% sentence-bootstrap intervals across 10 refit seeds.*
 
