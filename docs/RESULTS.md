@@ -122,6 +122,8 @@ No arm beats the majority baseline and every interval includes zero. Attention i
 
 The separate training-free selectability score also missed all three aggregate predictions. At the G-iso transition batch, real-minus-G-iso feasibility was 0.05, 0.48 and 0.05 for E1 (SST-2, FPB, TFN), and 0.02, 0.55 and 0.02 for E2. Thus the registered 0.10 advantage appeared only in FPB. Covariance matching removed at least 70% of the excess only for E2/SST-2. Permuted labels changed E1 feasibility by 0.28–0.75 at batch size 256, while E2 stayed within the 0.05 bound at all primary sizes. The static E0 control was less selectable than E1 in all three datasets. Each condition used 100 batches with zero LP errors. Re-scoring all nine archived shards reproduced the archived metrics exactly, validating score aggregation but not independently repeating the LP solves. The scorer manifest is marked dirty, and the local checkout has no embedding cache or raw Stage 2A inputs; a fresh, focused validation is still needed before a mechanistic claim. [Cell-level table and verdicts](../HYPOTHESES.md#results-10-2026-12-19-stage-2a-selectability-score-amendments-18-and-18a) · [Archived score](../random%20stuff/sol-sprint/sol-4586196/runs/score-select.json)
 
+![Feasibility across batch sizes for real tokens and controls, with the registered transition batch and exploratory FinBERT size marked.](../charts/stage2a-selectability.png)
+
 ![Attention versus mean pooling on clean text and text with 64 distractors, with 99% intervals across all six settings.](../charts/text_dilution.png)
 
 ## Stage 4-0 · Recognizing distractors from context

@@ -235,10 +235,85 @@ def text_dilution():
     plt.close(fig)
 
 
+def stage2a_selectability():
+    score = J("random stuff/sol-sprint/sol-4586196/runs/score-select.json")
+    lp = score["lp"]
+    conditions = (("real", BLUE, "Real contextual tokens"),
+                  ("g_iso", MUTED, "Isotropic Gaussian"),
+                  ("g_cov", ORANGE, "Covariance-matched Gaussian"),
+                  ("perm", AQUA, "Permuted labels"))
+    fig, axs = plt.subplots(2, 3, figsize=(12, 7), sharex=True, sharey=True)
+    fig.suptitle("The real-vs-Gaussian gap is concentrated in PhraseBank", fontsize=20,
+                 fontweight="bold", color=INK, x=0.04, y=0.97, ha="left")
+    fig.text(0.04, 0.91, "Feasible fraction across batch sizes · 100 batches per condition",
+             fontsize=10.5, color=MUTED)
+    for j, (ds, name) in enumerate(TEXT_DATASETS):
+        for i, (enc, model) in enumerate(TEXT_ENCODERS):
+            ax = axs[i, j]
+            key = f"{enc}|{ds}"
+            batches = sorted(lp[key], key=int)
+            for condition, color, label in conditions:
+                xs, ys, lows, highs = [], [], [], []
+                for batch in batches:
+                    if condition not in lp[key][batch]:
+                        continue
+                    item = lp[key][batch][condition]
+                    xs.append(int(batch))
+                    ys.append(item["frac"])
+                    lows.append(max(0, item["frac"] - item["wilson99_low"]))
+                    highs.append(max(0, item["wilson99_high"] - item["frac"]))
+                if xs:
+                    ax.errorbar(xs, ys, yerr=[lows, highs], color=color, marker="o",
+                                markersize=4, linewidth=1.6, elinewidth=0.9,
+                                capsize=2, label=label)
+            if enc == "E1":
+                xs, ys = [], []
+                lows, highs = [], []
+                for batch in batches:
+                    item = lp[f"E0|{ds}"][batch]["real"]
+                    xs.append(int(batch))
+                    ys.append(item["frac"])
+                    lows.append(max(0, item["frac"] - item["wilson99_low"]))
+                    highs.append(max(0, item["wilson99_high"] - item["frac"]))
+                ax.errorbar(xs, ys, yerr=[lows, highs], color=INK, marker="s",
+                            markersize=3.5, linewidth=1.4, elinewidth=0.8,
+                            capsize=2, linestyle=(0, (3, 2)), label="Static E0")
+            nearest = score["comparisons"][key]["nearest_batch"]
+            ax.axvline(nearest, color=INK, alpha=0.32, linewidth=1, linestyle=(0, (2, 2)))
+            if enc == "E2":
+                ax.axvspan(314, 410, color=GRID, alpha=0.35, zorder=0)
+            if i == 0:
+                ax.set_title(name, loc="left", fontsize=11, color=INK, pad=7)
+            ax.set_xscale("log", base=2)
+            ax.set_xticks([16, 32, 64, 128, 256, 384],
+                          ["16", "32", "64", "128", "256", "384"])
+            ax.set_ylim(-0.03, 1.08)
+            ax.grid(axis="x", visible=False)
+            ax.tick_params(axis="y", length=0)
+    fig.text(0.045, 0.69, "MiniLM · E1", rotation=90, va="center", ha="center",
+             fontsize=9.5, fontweight="bold", color=INK)
+    fig.text(0.045, 0.32, "FinBERT · E2", rotation=90, va="center", ha="center",
+             fontsize=9.5, fontweight="bold", color=INK)
+    fig.text(0.015, 0.5, "Fraction of feasible LP batches", rotation=90,
+             va="center", ha="center", color=INK)
+    fig.text(0.55, 0.045, "Sentences per batch, n", ha="center", color=INK)
+    fig.text(0.11, 0.008,
+             "Dashed line: G-iso transition batch · Shaded E2 region: n = 384 (exploratory)",
+             fontsize=8, color=MUTED)
+    handles, labels = axs[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.53, 0.855),
+               ncol=5, frameon=False, fontsize=8.5)
+    fig.subplots_adjust(left=0.11, right=0.99, top=0.77, bottom=0.12,
+                        wspace=0.14, hspace=0.27)
+    fig.savefig("charts/stage2a-selectability.png", dpi=180)
+    plt.close(fig)
+
+
 cover()
 phase()
 selection()
 stage2b()
 stage4()
 text_dilution()
+stage2a_selectability()
 print("charts written")

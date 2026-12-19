@@ -22,6 +22,10 @@ The three-seed development diagnostic found that coherent 64-token distractors i
 
 ### What the latest experiments show
 
+![Stage 2A batch feasibility for MiniLM and FinBERT on SST-2, PhraseBank and Twitter Finance. Curves compare real tokens with Gaussian and shuffled-label controls; static E0 appears in the MiniLM row.](charts/stage2a-selectability.png)
+
+*Stage 2A selectability · Points show feasible-batch fractions with 99% Wilson intervals (100 batches per condition). Dashed verticals mark the registered G-iso transition batch; shaded FinBERT points at n = 384 are exploratory. The clearest real-token advantage is in PhraseBank.* [Registered verdicts and caveats](HYPOTHESES.md#results-10-2026-12-19-stage-2a-selectability-score-amendments-18-and-18a)
+
 ![Across three development cells, coherent distractors raise loss even where native attention mass barely changes. Means over three trained seeds per cell.](charts/stage4a-diagnostic.png)
 
 *Stage 4a diagnostic · coherent minus isolated 64-token distractors; means over three development seeds per cell, no inferential intervals.*
