@@ -1,8 +1,8 @@
 # Sol sprint status and latest findings
 
-Status captured **2026-12-19 03:50 UTC** from Sol with `squeue` and `sacct`. Slurm states can change after this snapshot. The [sprint runbook](../random%20stuff/sol-sprint/) has the commands and publisher details.
+Status captured **2026-12-19 06:56 UTC** from Sol with `squeue` and `sacct`. The Stage 2A shards and scoring job are complete. The [sprint runbook](../random%20stuff/sol-sprint/) has the commands and publisher details.
 
-## Running work
+## Work and state at closeout
 
 | Work | Job | State at check | Next event |
 | --- | ---: | --- | --- |
@@ -11,11 +11,14 @@ Status captured **2026-12-19 03:50 UTC** from Sol with `squeue` and `sacct`. Slu
 | Stage 4a held-out array | 4588688 | 24/24 complete | Score job 4588690 complete (32 s) |
 | Stage 4a held-out score | 4588690 | Complete | `readout/stage4a-test-score.json` |
 | Stage 4a diagnostic scoring | 4588691 | Complete | `readout/stage4a-diagnostic-score.json` (8 s) |
-| Stage 2A original selectability array | 4586434 | Tasks 1, 2, 4, 5 complete; tasks 7 and 8 still running; tasks 0, 3, 6 replaced after OOM risk | Original score job 4586435 canceled; replacement chain below |
-| Stage 2A high-memory retries | 4606343, 4606501 | Task 0 complete; task 6 running at 32 workers; task 3 retry 4606501_3 running at 16 workers | Score job 4606502 waits on all five remaining tasks |
+| Stage 2A original selectability array | 4586434 | Tasks 1, 2, 4, 5 complete; tasks 0, 3, 6, 7, 8 canceled during solver repair | Replaced E0 shards with dual-simplex jobs |
+| Stage 2A E1/SST-2 retry | 4606343_0 | Complete (9 m 43 s); zero LP errors | Included in score job 4615976 |
+| Stage 2A E2/SST-2 retry | 4606501_3 | Complete (1 h 50 m); zero LP errors | Included in score job 4615976 |
+| Stage 2A E0 dual-simplex array | 4615975 | Tasks 6, 7, 8 complete (2:28, 0:20, 0:20); 1,000 samples per dataset, zero LP errors | Complete |
+| Stage 2A score | 4615976 | Complete (4 s) | `runs/score-select.json`; archived by the Sol publisher |
 | CPU/GPU placement pilot | 4586436/4586437 | Both complete | See compute pilot below |
 
-Stage 4a development array 4588687 also completed 24/24. The original 20 GiB Stage 2A jobs for tasks 0, 3, and 6 hit worker OOMs. Tasks 0 and 6 were restarted on high-memory CPU nodes with 128 GiB each. Task 0 completed in 9.5 minutes with all 500 LPs valid and zero solver errors; task 6 remains active. Task 3 exceeded 128 GiB at 32 workers, so it was canceled and restarted with 16 workers; that retry is active on high-memory CPU with 128 GiB. Original tasks 7 and 8 remain active. The original score job was canceled because its dependencies referenced the failed array; replacement score job 4606502 waits on tasks 3, 6, 7, and 8 (task 0 is complete). These LP solves are CPU-bound; GPU VRAM does not accelerate them.
+E0 shards using `highs-ipm` made no progress for hours. A direct E0/FPB batch check (n=16, seed 11610) returned HiGHS internal status 4 for four of five real-token LPs. `highs-ds` solved those four with maximum constraint violation below 1e-7 and classified the fifth as infeasible. The same dual-simplex check completed within seconds on E0/TFN and E0/SST-2. The IPM E0 shards and their dependent score job were canceled; replacement array 4615975 completed all three datasets in 20 seconds to 2 minutes 28 seconds each, with 1,000 samples and zero LP errors per dataset. The Stage 2A runner now records `solver_method=highs-ds` in each result manifest. Existing E1/E2 shards used IPM and also report zero LP errors. Score job 4615976 completed in 4 seconds. The score and numeric shard outputs are in the [Sol run archive](../random%20stuff/sol-sprint/sol-4586196/). These LP workloads are CPU-bound; GPU VRAM does not accelerate them.
 
 The submitted source was clean commit `1d7e4a4`. The Sol results publisher waits until the full submitted job set is terminal, then pushes the whitelisted numeric outputs to [`random stuff/sol-sprint/sol-4586196/`](../random%20stuff/sol-sprint/). The publisher does not publish while unrelated jobs remain active.
 
@@ -86,6 +89,6 @@ These are small synthetic experiments, not evidence that real text embeddings or
 
 ## Next actions
 
-1. Monitor Stage 2A retries 4606343_6 and 4606501_3 alongside original tasks 4586434_7 and 4586434_8; investigate any repeated OOM or stalled progress.
-2. Read score job 4606502 when those four tasks finish. Evaluate P-S1–P-S3 with solver errors and all null controls, then add the verdicts to the research log.
+1. Evaluate score job 4615976 against the preregistered P-S1–P-S3 thresholds and all controls.
+2. Add the verdicts, uncertainty, and solver-method note to the research log before deciding whether Stage 2D is warranted.
 3. In the local synthetic line, test a shift detector before adaptation and quantify how alignment degrades with missing or incorrect pairs. Keep all runs paired and report the cue and partner controls.

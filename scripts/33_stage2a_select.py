@@ -30,12 +30,13 @@ args = ap.parse_args()
 CONDS = ["real", "perm", "g_iso", "g_cov"]
 _C = {}
 SOLVER_THREADS = 1
+SOLVER_METHOD = "highs-ds"
 
 
 def feasible(A):
     m, d = A.shape
     r = linprog(np.zeros(d), A_ub=-A, b_ub=-np.ones(m), bounds=[(None, None)] * d,
-                method="highs-ipm", options={"threads": SOLVER_THREADS})
+                method=SOLVER_METHOD, options={"threads": SOLVER_THREADS})
     return 1 if r.status == 0 else (0 if r.status == 2 else -1)
 
 
@@ -133,6 +134,6 @@ if __name__ == "__main__":
             print(k, nb, {c: round(v["frac"], 2) for c, v in out[k][nb].items()}, flush=True)
     cfg = {"encoders": args.encoders, "datasets": args.datasets, "nbs": args.nbs,
            "batches": args.batches, "chunk": args.chunk, "workers": args.workers,
-           "solver_threads": SOLVER_THREADS}
+           "solver_threads": SOLVER_THREADS, "solver_method": SOLVER_METHOD}
     write_result(args.out, build_manifest(cfg, [args.seed], time.time() - t0), out)
     print("done", round(time.time() - t0, 1), "s")
