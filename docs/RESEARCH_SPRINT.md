@@ -2,14 +2,14 @@
 
 [Project home](../README.md) · [Current roadmap](ROADMAP.md) · [Preregistration and run log](../HYPOTHESES.md)
 
-**Current priority: finish Stage 2A selectability.** All Stage 4a development, diagnostic, held-out, and scoring jobs are complete. P-4a1 missed and the registered rule closes the depth-rescue direction. At the 2026-12-19 01:16 UTC check, Stage 2A had four of nine tasks complete, five running, and its score job dependency-pending. [Live status, results, and next actions](SOL_SPRINT_STATUS.md) · [Sol submission and publisher runbook](../random%20stuff/sol-sprint/)
+**Current priority: finish Stage 2A selectability.** All Stage 4a development, diagnostic, held-out, and scoring jobs are complete. P-4a1 missed and the registered rule closes the depth-rescue direction. At the 2026-12-19 03:45 UTC check, four original Stage 2A tasks were complete, two originals were running, and three high-memory retries were active; one retry was reduced to 16 workers after a 32-worker OOM. Score job 4606502 waits on the five remaining shards. [Live status, results, and next actions](SOL_SPRINT_STATUS.md) · [Sol submission and publisher runbook](../random%20stuff/sol-sprint/)
 
 ## What to run, in order
 
 | Priority | Work | Decision |
 | --- | --- | --- |
 | **Done · Stage 4a** | All shards and score jobs complete. P-4a1 missed; P-4a2 held; P-4a3 missed. | Depth rescue is closed under the registered rule. The diagnostic averages three development seeds; held-out results use 10 refit seeds. |
-| **1 · Close Stage 2A** | Let selectability job 4586434 finish and read dependent score job 4586435. | Evaluate P-S1–P-S3 with solver errors and all registered null controls before advancing to Stage 2D. |
+| **1 · Close Stage 2A** | Finish the Stage 2A high-memory retries and read dependent score job 4606502. | Evaluate P-S1–P-S3 with solver errors and all registered null controls before advancing to Stage 2D. |
 | **3 · Synthetic adaptation follow-up** | Test a label-free shift detector before adapting and stress paired alignment with missing, noisy, or incorrect correspondences. Reuse the interventions and paired seed design in the six completed rounds. | Determine when adaptation should be enabled and which paired-data assumptions are necessary. Keep claims limited to the constructed Gaussian task until a real embedding test is preregistered. |
 | **4 · Write up and choose one transfer test** | Combine registered outcomes, negative results, and diagnostic interventions after both scorecards are available. | Choose one mechanism-driven text follow-up or synthetic-to-text transfer, not a broader model sweep. |
 

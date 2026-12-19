@@ -11,12 +11,12 @@ All Stage 4a development, diagnostic, and held-out jobs have completed. The diag
 Stage 4-0 cleared its continuation criterion. Within-sentence nearest-neighbor affinity distinguished native tokens from distractors in all six contextual settings on development data. The top-32 gate met the clean-performance target in two settings, short of the required four. [Development result](../results/stage4_knn_dev.json)
 
 1. Preserve the negative held-out result and close the registered depth-rescue direction; do not carry it into finance.
-2. Finish Stage 2A selectability array 4586434 and read dependent score job 4586435.
+2. Finish the Stage 2A high-memory retries (4606343, 4606501) and read score job 4606502.
 3. Apply the registered Stage 2A thresholds and controls before deciding whether Stage 2D is warranted. [Stage 4 protocol](../HYPOTHESES.md#amendment-21-2026-12-17-night-stage-4-specified-step-4-0-training-free-knn-check-fixed-before-it-is-run)
 
 ### Stage 2A · Close out text selectability
 
-At 2026-12-19 01:16 UTC, Sol array 4586434 had 4/9 tasks complete and 5 running; score job 4586435 waits on the array. Check [live status](SOL_SPRINT_STATUS.md) before estimating or submitting more work.
+At 2026-12-19 03:45 UTC, four original tasks were complete, tasks 7 and 8 were still running, and three OOM-affected shards were being retried on high-memory CPU nodes. The E2/SST-2 retry uses 16 workers after 32 workers exceeded 128 GiB. Score job 4606502 waits on all five remaining shards. Check [live status](SOL_SPRINT_STATUS.md) before estimating or submitting more work.
 
 The attention results are scored. P-S1–P-S3 await the in-progress run. Use Amendments 18 and 18a for the batch grid, ridge score direction, and LP settings. Compare real tokens against isotropic Gaussian, covariance-matched Gaussian, and permuted-label controls. The scorer provides the contrasts, which still need evaluation against the registered thresholds. Record the full score and verdicts in a results addendum. [Protocol and amendments](../HYPOTHESES.md#amendment-18-2026-12-16-stage-2a-frozen-text-embeddings-written-before-any-download-or-code) · [Selectability runner](../scripts/33_stage2a_select.py) · [Scorer](../scripts/35_score_stage2a.py)
 

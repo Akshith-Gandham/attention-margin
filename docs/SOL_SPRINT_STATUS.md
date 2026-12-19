@@ -1,6 +1,6 @@
 # Sol sprint status and latest findings
 
-Status captured **2026-12-19 01:16 UTC** from Sol with `squeue` and `sacct`. Slurm states can change after this snapshot. The [sprint runbook](../random%20stuff/sol-sprint/) has the commands and publisher details.
+Status captured **2026-12-19 03:45 UTC** from Sol with `squeue` and `sacct`. Slurm states can change after this snapshot. The [sprint runbook](../random%20stuff/sol-sprint/) has the commands and publisher details.
 
 ## Running work
 
@@ -11,10 +11,11 @@ Status captured **2026-12-19 01:16 UTC** from Sol with `squeue` and `sacct`. Slu
 | Stage 4a held-out array | 4588688 | 24/24 complete | Score job 4588690 complete (32 s) |
 | Stage 4a held-out score | 4588690 | Complete | `readout/stage4a-test-score.json` |
 | Stage 4a diagnostic scoring | 4588691 | Complete | `readout/stage4a-diagnostic-score.json` (8 s) |
-| Stage 2A selectability array | 4586434 | 4/9 complete; 5 running | Score job 4586435 is waiting on the array |
+| Stage 2A original selectability array | 4586434 | Tasks 1, 2, 4, 5 complete; tasks 7 and 8 still running; tasks 0, 3, 6 canceled after OOM risk | Original score job 4586435 canceled; replacement chain below |
+| Stage 2A high-memory retries | 4606343, 4606501 | Tasks 0 and 6 running at 32 workers; task 3 retry 4606501_3 running at 16 workers | Score job 4606502 waits on all five remaining tasks |
 | CPU/GPU placement pilot | 4586436/4586437 | Both complete | See compute pilot below |
 
-Stage 4a development array 4588687 also completed 24/24. Stage 2A tasks 4586434_0, _3, _6, _7, and _8 were running at the check; no Stage 2A score is available yet.
+Stage 4a development array 4588687 also completed 24/24. The original 20 GiB Stage 2A jobs for tasks 0, 3, and 6 hit worker OOMs. Tasks 0 and 6 were restarted on high-memory CPU nodes with 128 GiB each and are progressing; task 3 exceeded 128 GiB at 32 workers, so it was canceled and restarted with 16 workers. The retry is active on high-memory CPU with 128 GiB. Original tasks 7 and 8 remain active. The original score job was canceled because its dependencies referenced the failed array; replacement score job 4606502 waits on tasks 0, 3, 6, 7, and 8. These LP solves are CPU-bound; GPU VRAM does not accelerate them.
 
 The submitted source was clean commit `1d7e4a4`. The Sol results publisher waits until the full submitted job set is terminal, then pushes the whitelisted numeric outputs to [`random stuff/sol-sprint/sol-4586196/`](../random%20stuff/sol-sprint/). The publisher does not publish while unrelated jobs remain active.
 
@@ -85,6 +86,6 @@ These are small synthetic experiments, not evidence that real text embeddings or
 
 ## Next actions
 
-1. Let Stage 2A array 4586434 finish; score job 4586435 depends on all nine tasks. Do not duplicate the registered array.
-2. Evaluate Stage 2A P-S1–P-S3 with solver errors and all null controls, then add its verdicts to the research log.
+1. Monitor Stage 2A retries 4606343_0, 4606343_6, and 4606501_3 alongside original tasks 4586434_7 and 4586434_8; investigate any repeated OOM or stalled progress.
+2. Read score job 4606502 when those five tasks finish. Evaluate P-S1–P-S3 with solver errors and all null controls, then add the verdicts to the research log.
 3. In the local synthetic line, test a shift detector before adaptation and quantify how alignment degrades with missing or incorrect pairs. Keep all runs paired and report the cue and partner controls.
