@@ -19,3 +19,15 @@ Method: four web searches, three of them reading search-result snippets only. No
 - arxiv.org/abs/2407.03475 (Littwin et al.)
 - proceedings.mlr.press/v306/rubacher26a.html (Rubacher, ICML 2026)
 - papers.baulab.info/papers/also/Golik-2013.pdf; people.eecs.berkeley.edu/~jrs/189/lec/18.pdf
+
+## Update 2026-12-19 (second pass): what was actually read
+Method: PDF text extracted locally (`pdftotext`) and searched by keyword for Thrampoulidis and Rubacher, with selected passages read; Tarzanagh from the cached text in `papers_cache/` by keyword; Duranthon from a fetch agent (first 40k of 196k characters verbatim, the rest as a model summary, last 56k not read). None of these is a front-to-back read, so "not found" means not found by keyword search or in the parts read.
+
+| Paper | Verified | Not found |
+|---|---|---|
+| Tarzanagh et al. 2306.13596, 2308.16898 | Assumption A requires a strictly decreasing loss with bounded derivative (logistic, exponential, correlation). Squared loss is not in that class. | Any analysis of squared loss or regression targets (related-work mentions only). |
+| Thrampoulidis 2402.18551 | Cross-entropy only. Linear model over fixed context embeddings, no attention. Theorem 2: GD iterates align with the max-margin direction $W^{mm}$ and the projection onto the data subspace converges to a finite $W^\star$ (equality constraints on in-support tokens, margin constraints against out-of-support tokens). A footnote says a cited regression result does not apply to NTP. | Squared loss, attention. |
+| Rubacher (ICML 2026) | Bayes posterior and exponential-family duality for a single head; text says its results do not imply that standard gradient training recovers its constructions. | Implicit bias, training dynamics, squared loss versus cross-entropy, the identity $\nabla L = \Sigma_p \nabla D$. |
+| Duranthon et al. 2509.21936 (ICLR 2026) | Squared loss on a real target, one softmax-attention-style predictor with separate key and value vectors, no query. Analyses the ERM in the proportional limit and shows numerically that gradient methods reach it; notes symmetric activations give zero gradient at initialisation. | Max-margin or SVM solutions, wrong-token trapping under squared loss, squared versus cross-entropy, vertex or face targets, in the parts read (last 56k characters unread). |
+
+**Reading.** The structure of our dual-loss (face) result is the same as Thrampoulidis's Theorem 2 (finite in-support part plus a max-margin direction under equality constraints), for a linear predictor with class-specific weights; ours has a shared $p$ and token-dependent features, so it is related, not a corollary. For squared loss on a softmax-attention pooler (vertex, interior and face limits, wrong-token trapping from saturated starts), none of the four papers covers it in the parts read. That narrows the "possibly open" row of the table above; it does not close it, because the search was not exhaustive and one paper's last quarter is unread.
