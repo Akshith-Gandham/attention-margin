@@ -1079,3 +1079,28 @@ Synthetic Gaussian instances with keys equal to values, exact targets, plain num
 **Limits.** Synthetic, small dimension (4 to 12), keys equal to values, noiseless exact targets, one instance family, plain Adam defaults. Nothing here concerns learned encoders or the case where the dual loss is unavailable (J5, values different from keys), which is where a preconditioned fix would matter practically. No novelty claim (`docs/PRIOR_ART_STAGE4.md`). I did not test why the natural step fails at large step sizes on the obtuse instance; a plausible but untested reason is that at saturation $\Sigma_p$ is rank-deficient, so the step drops the component of the residual outside its range.
 
 **Disclosures.** Worktree `wt_fix` was created for this run at commit e6f9b6d. `scripts/verify_claims.py` now accepts a numeric path segment as a list index (one-line change; all 294 claims verify). Claims added: 84, ids `s4.fix.*`.
+
+### AMENDMENT 26 (2026-12-20, before any code or run for it): does the preconditioner fix survive when values differ from keys? (Stage 4 JEPA-SVM, step J5)
+**Why.** RESULTS 13 showed that on instances with keys equal to values and $n = 1$, a damped step $(\Sigma_p + \lambda I)^{-1}\nabla L$ removes the squared-loss trap (13 to 30 of 30 off-centre), while Adam does not (17 of 30). In those checks the step equals the dual-loss step up to damping, so it does not show that anything useful exists when the dual loss is unavailable. A JEPA-style predictor pools value vectors that are a projection of the tokens, not the tokens themselves. This amendment tests the same arms when $v_t = V x_t$.
+
+**Setup.** Tokens $x_t \in \mathbb R^4$ ($T = 6$, i.i.d. standard normal), scores $x_t^\top p$, weights $s = \mathrm{softmax}(Xp)$, pooled key $m_x = \sum_t s_t x_t$, prediction $m = V m_x$ (linear values), target $y = V x_o$ where $o = \arg\max_t x_t^\top p_s$ for a planted $p_s$ (as K-c). Loss $L = \tfrac12\|m - y\|^2$. With $r = V m_x - y$, $\nabla_p L = \Sigma_x(p)\,V^\top r$, where $\Sigma_x$ is the covariance of the tokens under $s$. The registered natural step is $p \leftarrow p - \eta\,(\Sigma_x + \lambda I)^{-1}\nabla_p L$, which for $\lambda \to 0$ is $p \leftarrow p - \eta V^\top r$ (gradient descent on $L$ in the pooled-key space, a step that does not depend on $\Sigma_x$). $V$ is known to the learner and fixed in J5a; it is learned in J5b.
+
+**J5a (confirmatory for this amendment).** $V = Q\,\mathrm{diag}(\sigma)$ with $Q$ a random orthogonal matrix and $\sigma$ log-spaced from 1 down to $1/\kappa$, for $\kappa \in \{3, 30\}$. Instances: 10 tuning (seeds 100 to 109) and 30 scored (seeds 0 to 29), $n = 1$ sample each. Starts: the off-centre start of AMENDMENT 23 (with the target token taken as $x_o$) and $p = 0$. Arms: L, A-L (Adam), N-L (damped natural step), each tuned with 24 configurations as in AMENDMENT 25 (same grids, tie rules and 200,000 steps), plus **DV**, the oracle $p \leftarrow p - \eta V^\top r$ with 24 step sizes in [0.01, 30]. Pass: cosine of $p$ to the key-space Att-SVM direction of the planted token at least 0.95 (as K-c). Reported also: final pooled-key error $\|m_x - x_o\|$ and the trap fraction (final top token is not $x_o$).
+
+**J5b (exploratory, no predictions).** Same instances with $V$ learned jointly, initialised at $V_0 = I$, updated by the same rule as $p$ (plain gradient for L and N-L, Adam for A-L) with $\nabla_V L = r\,m_x^\top$. The loss does not identify the selected token when $V$ can adapt (many $(p, V)$ solve it), so there is no pass criterion; I report the final loss and whether the planted token carries the top weight, and I do not interpret it beyond that. $\kappa = 3$ only.
+
+**Script and files.** `scripts/50_jepa_values.py` (new, written after this amendment) will check its $V = I$ case against script 49 to 1e-12 in a `--selftest`, write partial results to `results/logs/` after every unit with resume, and write `results/stage4_jepa_values.json`. Run from a clean worktree.
+
+**Predictions, set now (probability in brackets). Primary quantity: J5a off-centre start, instances passing of 30.**
+- **P-J1 (the trap persists with $V \ne I$).** L passes at most 20 of 30 for both $\kappa = 3$ and $\kappa = 30$ [60%].
+- **P-J2 (the natural step removes it).** N-L (tuned) passes at least 27 of 30 for both $\kappa$ [55%].
+- **P-J3 (Adam does not).** A-L passes at most 22 of 30 for both $\kappa$ [60%].
+- **P-J4 (the natural step tracks the oracle).** N-L is within 3 passes of DV for both $\kappa$ [60%].
+- **P-J5 (conditioning).** N-L at $\kappa = 30$ passes at least as many as at $\kappa = 3$ minus 2 [60%].
+
+**Kill rule and meaning.**
+- If N-L passes at most 20 of 30 for either $\kappa$ (P-J2 fails by more than 6), the claim that a Fisher-damped step removes the trap for non-identity values is dropped and the fix line stops at RESULTS 13.
+- If L passes at least 25 of 30 for both $\kappa$, the trap disappears with $V \ne I$ and the practical claim is dropped.
+- If P-J1 to P-J4 mostly hold: the trap and its fix generalise to a linear value projection, and the next step is a real-embedding test with a learned $V$ (a separate amendment).
+
+**Limits.** Linear values only, known $V$ in J5a, $n = 1$ (the regime where RESULTS 13 found a trap; $n = 20$ had none), $d = 4$, synthetic Gaussian tokens, noiseless exact targets, one planted-vertex family. Nothing here concerns noisy targets (J4), multi-head attention, or non-linear value networks. The J5b design cannot identify the selected token, so it is descriptive. No novelty claim (`docs/PRIOR_ART_STAGE4.md`).
