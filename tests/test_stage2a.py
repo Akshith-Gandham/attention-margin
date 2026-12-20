@@ -2,7 +2,9 @@
 import numpy as np
 import pytest
 
-from attnmargin.stage2a import (
+pytest.importorskip("sklearn")
+
+from attnmargin.legacy.stage2a import (
     T_MAX,
     apply_l2_norm,
     compute_geometry_stats,

@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 
 from attnmargin.manifest import build_manifest, write_result
-from attnmargin.stage2a import (
+from attnmargin.legacy.stage2a import (
     T_MAX,
     load_sst2,
     load_financial_phrasebank,

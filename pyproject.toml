@@ -8,11 +8,12 @@ version = "0.1.0"
 description = "Att-SVM max-margin token selection versus signal-to-noise: synthetic phase diagrams and real-data probes"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-dependencies = ["numpy>=1.26", "scipy>=1.11", "cvxpy>=1.4", "torch>=2.2", "pandas>=2.0", "scikit-learn>=1.4"]
+dependencies = ["numpy>=1.26", "scipy>=1.11", "cvxpy>=1.4", "torch>=2.2", "pandas>=2.0"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "mypy>=1.8", "ruff>=0.4", "matplotlib>=3.8"]
 fetch = ["yfinance>=0.2"]
+legacy = ["scikit-learn>=1.4"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -23,7 +24,7 @@ markers = ["slow: longer known-answer runs"]
 
 [tool.ruff]
 line-length = 100
-src = ["src", "tests", "scripts"]
+src = ["src", "tests", "experiments", "tools"]
 
 [tool.mypy]
 strict = true
@@ -34,7 +35,8 @@ module = ["cvxpy.*", "scipy.*", "pandas.*", "sklearn.*", "sentence_transformers.
 ignore_missing_imports = true
 
 [tool.ruff.lint.per-file-ignores]
-# Keep archived Sol scripts byte-for-byte identical to the deployed scripts.
-"random stuff/sol-sprint/source/scripts/**" = ["ALL"]
-"scripts/**" = ["ALL"]
+# Archived Sol scripts stay byte-for-byte identical to the deployed scripts.
+"archive/**" = ["ALL"]
+"experiments/**" = ["ALL"]
+"tools/**" = ["ALL"]
 "tests/**" = ["ALL"]
