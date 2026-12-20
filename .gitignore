@@ -12,3 +12,11 @@ results/logs/
 dist/
 results/_rescore/
 cache/
+
+# latex build
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+private/
