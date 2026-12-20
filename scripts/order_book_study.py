@@ -245,7 +245,14 @@ def job_test(j):
     pred = lg.argmax(1).numpy()
     pu, pdn = lg[:, 2].numpy(), lg[:, 0].numpy()
     mv = yte != 1
-    rec = {"loss": np.bincount(cl, weights=loss, minlength=ncl).tolist(),
+    lp = torch.log_softmax(lg, dim=1).numpy().astype(np.float64)
+    pf = np.exp(lp[:, 1])
+    move_loss = -np.where(mv, np.log(np.clip(1 - pf, 1e-300, None)), lp[:, 1])
+    l2 = lp[:, [0, 2]] - np.logaddexp(lp[:, 0], lp[:, 2])[:, None]
+    dir_loss = np.where(mv, -l2[np.arange(len(yte)), (yte == 2).astype(int)], 0.0)
+    rec = {"move_loss": np.bincount(cl, weights=move_loss, minlength=ncl).tolist(),
+           "dir_loss": np.bincount(cl, weights=dir_loss, minlength=ncl).tolist(),
+           "loss": np.bincount(cl, weights=loss, minlength=ncl).tolist(),
            "correct": np.bincount(cl, weights=(pred == yte).astype(float), minlength=ncl).tolist(),
            "dir_correct": np.bincount(cl[mv], weights=((pu > pdn)[mv] == (yte[mv] == 2)).astype(float), minlength=ncl).tolist()}
     if arm in ("AC", "AP", "AB"):
@@ -348,9 +355,15 @@ if __name__ == "__main__":
             pri = np.bincount(data[f"ytr{h}"], minlength=3) / len(data[f"ytr{h}"])
             c0 = -np.log(pri[yte])
             mv = yte != 1
+            pm = 1 - pri[1]
+            c0_move = -np.where(mv, np.log(pm), np.log(1 - pm))
+            pdir = pri[2] / (pri[0] + pri[2])
+            c0_dir = np.where(mv, -np.where(yte == 2, np.log(pdir), np.log(1 - pdir)), 0.0)
             maj = int(np.argmax(pri))
             hh = {"n_by_cluster": np.bincount(cl, minlength=ncl).tolist(), "moves_by_cluster": np.bincount(cl[mv], minlength=ncl).tolist(),
                   "c0_loss": np.bincount(cl, weights=c0, minlength=ncl).tolist(),
+                  "c0_move_loss": np.bincount(cl, weights=c0_move, minlength=ncl).tolist(),
+                  "c0_dir_loss": np.bincount(cl, weights=c0_dir, minlength=ncl).tolist(),
                   "c0_correct": np.bincount(cl, weights=(yte == maj).astype(float), minlength=ncl).tolist(), "arms": {}}
             for a in ARMS:
                 rr = [r[3] for r in res if r[0] == h and r[1] == a]
