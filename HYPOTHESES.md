@@ -1160,3 +1160,35 @@ Share of pool-token variance along $w$: 0.0005 to 0.002. Foreign-target fraction
 **Limits.** Dev split only, no test scoring. Single seed per cell. $w$ is a linear direction; non-linear sentiment structure in the pool is not removed. E1|fpb and E1|tfn are non-confirmatory cells (AMENDMENT 21).
 
 **Disclosures.** Worktree `wt_dec` at a3a9689 (with junctions to `data` and `cache`). Script 48 imports script 46 by `importlib`. The run shared the machine with the script 49 and 50 runs. Claims added: 50 (`s4.decouple.*`), 412 in total, all verified with `verify_claims.py --strict`.
+
+## AMENDMENT 27 (2026-12-20): direction versus magnitude, confirmatory protocol (registered before any fresh-seed run)
+
+**Status of the evidence so far.** A preliminary replay (not recorded in this file, run by an earlier assessment on the stored OVER-test trajectories, seeds 1000 to 1019) rescaled the step-1,000 attention vector to the norm of the step-5 vector and reported better test accuracy at $\rho \in \{1, 2, 4\}$. The checkpoints 5 and 1,000 were chosen after the scored trajectories had been inspected, so that replay is exploratory. On 2026-12-20, before writing this amendment, I re-implemented the intervention (`scripts/direction_magnitude.py`, selftest: GD step 5 matches an independent numpy gradient to $3 \times 10^{-16}$) and ran it on seeds 1000 to 1019 with a fresh and larger test set (10,000 sequences per seed, test seeds $10^7 +$ seed; 1,000 steps; $\rho \in \{1,2,4\}$; 120 s). I saw these results: median paired accuracy gain from restoring the early norm on the late direction was +2.9, +6.2 and +0.9 percentage points at $\rho = 1, 2, 4$ (positive in 19, 20 and 20 of 20 seeds); log loss improved in 20/20 seeds at $\rho = 1, 2$ and worsened in 20/20 at $\rho = 4$; the late direction was slightly worse than the early direction at the early norm at $\rho = 2$ ($-1.4$ points); uniform pooling beat the late GD model at $\rho = 1, 2$; the planted-key direction at the late norm reached 77.8% at $\rho = 2$. A one-seed smoke run (seed 9000, $\rho = 2$, 1,000 steps) was also seen. Those seeds and results are exploratory. The predictions below use them as priors and are not confirmatory evidence about them.
+
+**Model and data (unchanged from the OVER-test of AMENDMENT 13).** Planted-token model, fixed head $v = e_0$, learned attention vector $p$, logistic loss, full-batch GD from $p = 0$ with learning rate 2, float64, $n = 48$, $T = 24$, $d = 96$, $a_v = a_k = \rho$. Test: 10,000 fresh sequences per seed (seed $10^7 + s$). Validation: 4,000 fresh sequences (seed $2 \times 10^7 + s$), used only by the validation-selected arms.
+
+**Arms (all evaluated on the same test sequences, paired).** Early checkpoint $e = 5$, late checkpoint $l = 1000$ (fixed now; the choice is post-exploration and is disclosed as such).
+- Factorial: early direction early norm (ED-EM = $p_e$), ED-LM ($\hat p_e \|p_l\|$), LD-EM ($\hat p_l \|p_e\|$), LD-LM ($p_l$).
+- Baselines: uniform pooling ($p = 0$); oracle key direction $e_1$ at the early and late norms; planted-token Att-SVM direction (training-set planted positions) at the early and late norms when feasible; plain GD at every grid step up to $10^5$ with validation-selected stopping (by loss and by accuracy); the late $p$ times $\beta \in \{2^{-8}, \dots, 2^{2}\}$ with $\beta$ chosen on validation (by loss and by accuracy); L2-regularised GD with $\lambda \in \{10^{-3}, 10^{-2}, 10^{-1}, 1\}$, 5,000 steps, chosen on validation; GD at fixed norm $\|p_e\|$ (projected GD from $p_e$, 995 steps).
+- Tuning effort: no arm is tuned on test; the validation-selected arms get 22, 11 and 4 candidates; the factorial and oracle arms have no tuning.
+
+**Primary metric.** Paired test accuracy difference LD-EM minus LD-LM at $\rho = 2$, per seed, median across seeds with a 99% percentile bootstrap interval (10,000 resamples over seeds). The seed (an independent draw of training data) is the unit; test sequences within a seed are paired, not independent. Secondary: paired test log loss (LD-LM minus LD-EM), the other factorial contrasts, and all baselines.
+
+**Seeds and stopping rule.** Stage A: seeds 5000 to 5039 (40), $\rho \in \{1, 2, 4\}$, 100,000 steps. Stage B (regime discrimination, $\rho = 2$ for the signal-strength cells; seeds 6000 to 6019, 20 per cell): $n \in \{24, 96, 192\}$ at $d = 96$; $T \in \{8, 48\}$; $d \in \{48, 192\}$ with $n = d/2$; $(a_k, a_v) \in \{(0.5, 2), (2, 0.5)\}$. All seeds are run; no seed is added, dropped or replaced; a failed or non-finite seed is reported and counted as a miss. The run is made from a clean worktree at the commit containing this amendment.
+
+**Predictions (probability in brackets).**
+- **P-D1 (primary).** At $\rho = 2$, median LD-EM minus LD-LM accuracy is at least 0.03 and its 99% interval excludes 0 [85%].
+- **P-D2 (magnitude, not direction, carries the effect).** At $\rho = 2$, the median magnitude effect (LD-EM minus LD-LM) exceeds the median direction effect at the early norm (LD-EM minus ED-EM) by at least 0.03 [80%].
+- **P-D3 (accuracy and log loss dissociate at $\rho = 4$).** Restoring the early norm raises accuracy in at least 90% of seeds and worsens log loss in at least 90% of seeds [85%].
+- **P-D4 (they agree at $\rho = 2$).** Restoring the early norm lowers log loss in at least 90% of seeds [80%].
+- **P-D5 (cheap baselines recover the effect).** At $\rho = 2$, the median accuracy of the validation-selected-$\beta$ arm (chosen by accuracy) minus LD-LM is at least 75% of the median of LD-EM minus LD-LM [70%].
+- **P-D6 (uniform pooling).** At $\rho \in \{1, 2\}$, uniform pooling beats LD-LM by a median of at least 0.02 [70%].
+- **P-D7 (direction error is the larger loss).** At $\rho = 2$, the oracle key direction at the late norm beats LD-LM by a median of at least 0.10 [80%].
+- **P-D8 (sample size).** In Stage B, the median magnitude effect at $n = 192$ is smaller than at $n = 24$ by at least 0.02 [45%].
+- **P-D9 (weak key).** In Stage B, the median magnitude effect with $(a_k, a_v) = (0.5, 2)$ is smaller than the Stage A $\rho = 2$ effect by at least 0.02 [45%].
+
+**Failure criteria.** If P-D1 fails, I conclude that growth of the attention norm is not established as a reproducible component of the degradation in this model, report the factorial table as it stands, and look at direction error (cosine to the key direction, token recovery) as the best-supported alternative; no claim about the norm mechanism is made. If P-D2 fails with P-D1 held, the effect is attributed to both. P-D3 failing means the accuracy and loss readings of the intervention do not dissociate and the "accuracy versus probabilistic risk" statement is dropped.
+
+**Not predicted, reported.** All cells of the arm table; norms; cosines to the key direction; top attention mass on test; late-checkpoint token recovery; feasibility counts of the planted Att-SVM; results at the 100,000-step checkpoint.
+
+**Limits fixed now.** Synthetic planted-token model, fixed value head, one learning rate, full-batch GD. The result is about this model and says nothing about transformers in general.
