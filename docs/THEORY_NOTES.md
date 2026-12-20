@@ -5,7 +5,7 @@ Derivations and proofs accompanying `HYPOTHESES.md` (`AMENDMENT 9`, `11`, `13`, 
 *This file is the source of truth. It is mirrored to the repository wiki (the "Theory Notes" tab) by `make wiki`, which overwrites the wiki page — so edit this file, not the wiki.*
 
 **Status labels used throughout:**
-* **Proved (paper-level):** Self-contained argument under the Gaussian fixed-query model, checked once by a second reader (not machine-verified and not externally refereed).
+* **Derived (CGMT), checked internally:** Self-contained argument under the Gaussian fixed-query model, read once by a second reader and numerically verified; not machine-verified and not externally refereed. (Earlier drafts of these notes and some entries in `HYPOTHESES.md` say "Proved" or "heuristic"; this is the single status used from 2026-12-20.) The short deductive argument for gate vacuity (Section 5) is an ordinary proof.
 * **Heuristic / Open:** Unproved mechanism, $\text{finite-}d$ hypothesis, or conjecture pending further tests.
 
 ---
@@ -14,12 +14,12 @@ Derivations and proofs accompanying `HYPOTHESES.md` (`AMENDMENT 9`, `11`, `13`, 
 
 | Section | Result | Status | Plain-English Takeaway |
 |---|---|---|---|
-| 1.1 | Zero-signal threshold $\alpha_c(T) = 1/\delta(C_T^\circ)$ | Proved | Pure noise tokens stay separable by a single query direction up to $n/d = \alpha_c(T)$, reproducing Cover's $\alpha_c(2) = 2$. |
-| 1.2 | $\text{Large-}T$ scaling $\delta(C_T^\circ) = 2\ln T - 3\ln(2\ln T) + O(1)$ | Proved | Capacity shrinks only logarithmically with context length $T$, not linearly. |
-| 2.1–2.3 | Signal-shifted threshold $\alpha_c(\rho, T) = [\min_{\tau \ge 0} f(\tau)]^{-1}$ | Proved | Adding a key signal $\rho > 0$ raises the feasibility limit strictly above $\alpha_c(0, T)$; the value coordinate drops out under balanced labels. |
+| 1.1 | Zero-signal threshold $\alpha_c(T) = 1/\delta(C_T^\circ)$ | Derived (CGMT), checked internally | Pure noise tokens stay separable by a single query direction up to $n/d = \alpha_c(T)$, reproducing Cover's $\alpha_c(2) = 2$. |
+| 1.2 | $\text{Large-}T$ scaling $\delta(C_T^\circ) = 2\ln T - 3\ln(2\ln T) + O(1)$ | Derived (CGMT), checked internally | Capacity shrinks only logarithmically with context length $T$, not linearly. |
+| 2.1–2.3 | Signal-shifted threshold $\alpha_c(\rho, T) = [\min_{\tau \ge 0} f(\tau)]^{-1}$ | Derived (CGMT), checked internally | Adding a key signal $\rho > 0$ raises the feasibility limit strictly above $\alpha_c(0, T)$; the value coordinate drops out under balanced labels. |
 | 2.4 | $\text{Finite-}d$ offset of $-2/d = -0.50\%$ at $d=400$ | Refuted by `C1b` | The `-2/d` shift from separating 2 axes was not found: at $d = 400$, $d\,e = +0.19 \pm 0.30$ ($a_v = \rho$) and $-0.11 \pm 0.32$ ($a_v = 0$) against predicted $-2$ and $-1$ (T = 2, $\rho = 1$). The $-0.5\%$ bias in `RESULTS 5` is unexplained. |
-| 3 | Exact 2D program for $\|p_{\mathrm{mm}}\|_2$, $\cos(p_{\mathrm{mm}}, e_{\mathrm{key}})$, and $F_{\mathrm{test}}$ | Proved; numerically checked (`C1` `70/72`) | Below $\alpha_c(\rho, T)$, norm, key alignment, and selection converge to a 2D convex program; `C1` at $d=400$ matches with mean signed norm error `+0.93%`. |
-| 4 | Soft-margin Att-SVM CGMT for $\alpha > 0$ (`Theorem 4`, `Corollary 4.1`) | Proved (QP only); `C3a` not refuted | Sequence slack keeps convex QP finite past $\alpha_c$ (collapsing at low $\rho$, high $\alpha$); 20-seed `C3a` confirms collapse (`3/3`) and $\rho \ge 2$ (`6/6`). `C3b`: the soft-margin QP collapses to $p \approx 0$ for $\rho \le 2$ on UNDER-test while the trained model does not, so it does not describe the non-convex ERM below $\rho = 4$. |
+| 3 | Exact 2D program for $\|p_{\mathrm{mm}}\|_2$, $\cos(p_{\mathrm{mm}}, e_{\mathrm{key}})$, and $F_{\mathrm{test}}$ | Derived (CGMT), checked internally; numerically checked (`C1` `70/72`) | Below $\alpha_c(\rho, T)$, norm, key alignment, and selection converge to a 2D convex program; `C1` at $d=400$ matches with mean signed norm error `+0.93%`. |
+| 4 | Soft-margin Att-SVM CGMT for $\alpha > 0$ (`Theorem 4`, `Corollary 4.1`) | Derived (CGMT), checked internally (QP only); `C3a` not refuted | Sequence slack keeps convex QP finite past $\alpha_c$ (collapsing at low $\rho$, high $\alpha$); 20-seed `C3a` confirms collapse (`3/3`) and $\rho \ge 2$ (`6/6`). `C3b`: the soft-margin QP collapses to $p \approx 0$ for $\rho \le 2$ on UNDER-test while the trained model does not, so it does not describe the non-convex ERM below $\rho = 4$. |
 | 5 | OVER $\text{low-}\rho$ sparsity, Stage 2B excess feasibility, Stage 2D gate vacuity | Mixed | Single-window ($n_b = 1$) and $d \ge T-1$ gate vacuity are proved; `OVER` local-SVM: `C2` passed (feasible 20/20, median cos 0.993 at all five $\rho$) but the planted token is selected only 3% to 55% of the time; Stage 2B heuristic tested by `R2b`. |
 | 6 | Stage 2B Excess Mechanism: Copula vs. Heavy Tails & LayerNorm | Reconciled (`R2b`) | Same-day $\|r_t\| \leftrightarrow (\log(H/L), z)$ copula drives raw excess (`+0.090`–`+0.176`); symmetric Pareto/Student-$t$ give zero excess; LayerNorm cancels real excess via $\|x_t\|_2$ denominator coupling. |
 | 7–9 | Spot checks, internal second review, & `Corollary 3.3`/`Theorem 4` proofs | Internally read | Isotonic & 2D checks, second-reader review of Sec. 1–3, plus full proofs of `Corollary 3.3` (softmax accuracy) and `Theorem 4` (soft-margin CGMT). |
@@ -48,7 +48,7 @@ Derivations and proofs accompanying `HYPOTHESES.md` (`AMENDMENT 9`, `11`, `13`, 
 
 ## 1. Zero-Signal Feasibility Boundary ($\rho = 0$)
 
-### 1.1 Exact strict feasibility via Farkas polarity (Proved, asymptotic with $\text{finite-}d$ concentration)
+### 1.1 Exact strict feasibility via Farkas polarity (Derived, checked internally, asymptotic with $\text{finite-}d$ concentration)
 
 **Geometric picture.** A vector $p \in \mathbb{R}^d$ produces $nT$ token scores $s = Gp$, which span a uniformly random $d$-dimensional subspace $L = \mathrm{range}(G) \subset \mathbb{R}^{nT}$. Strict feasibility of the planted Att-SVM asks whether $L$ hits the open cone $\mathrm{int}(K)$ where the planted token beats every distractor token in every sequence. By duality, missing $\mathrm{int}(K)$ is equivalent to the orthogonal complement $L^\perp$ hitting the polar cone $K^\circ$.
 
@@ -78,7 +78,7 @@ Strict feasibility ($\exists\, p \in \mathbb{R}^d$ with $(x_{i,1} - x_{i,t})^\to
 
 ---
 
-### 1.2 Fast exact evaluation and $\text{large-}T$ scaling of $\delta(C_T^\circ)$ (Proved)
+### 1.2 Fast exact evaluation and $\text{large-}T$ scaling of $\delta(C_T^\circ)$ (Derived, checked internally)
 
 **Geometric picture.** Projecting a Gaussian vector $g \sim \mathcal{N}(0, I_T)$ onto $C_T$ means picking a single ceiling $u = s_1$ and clipping every larger distractor score $g_t > u$ down to $u$. Raising $u$ costs $(u - g_1)^2$ on the planted token but saves clipping cost on all distractors above $u$. At large $T$, the optimal ceiling $u^*$ sits near the extreme value $\sqrt{2\ln T}$ of $T - 1$ Gaussians, so the squared distance $\delta(C_T^\circ)$ grows as $2\ln T - 3\ln(2\ln T) + O(1)$.
 
@@ -143,7 +143,7 @@ Because every $w_i \in C_T^\circ$ satisfies $\langle w_i, \mathbf{1}_T \rangle =
 
 $$\max_{w \in K^\circ \cap B_1} \langle \tilde{G}\tilde{p} + p_{\mathrm{key}}\Xi_{\mathrm{key}} + p_{\mathrm{val}}\Xi_{\mathrm{val}},\, w \rangle < 0.$$
 
-### 2.1 Why the value coordinate drops out under balanced labels (Proved in AO)
+### 2.1 Why the value coordinate drops out under balanced labels (Derived, checked internally in AO)
 
 For $m \in \{0, 1\}$ (covering both feasibility at $m = 0$ and margin 1 at $m = 1$), define
 
@@ -157,7 +157,7 @@ $$F_m(c_v, c_k, r) := \mathbb{E}_{g,\xi,y}\Big[\big\|\Pi_{C_T^\circ}(r g + c_k \
 
 Thus $c_v = 0$ simultaneously minimizes $\|p\|_2$ and minimizes the auxiliary constraint for all $a_v \ge 0$. *(If class labels are imbalanced, $\mathbb{P}(y = +1) = \pi \neq 1/2$, symmetry breaks and $c_v^* \neq 0$, raising $\alpha_c$ even at $a_k = 0$.)*
 
-### 2.2 Why any key signal strictly raises the threshold (Proved)
+### 2.2 Why any key signal strictly raises the threshold (Derived, checked internally)
 
 Write $B_\tau := -\tau \Xi_{1,\mathrm{key}}$, so $(B_\tau)_1 = 0$, $(B_\tau)_t = \tau(a_k + \xi_{1,\mathrm{key}} - \xi_{t,\mathrm{key}})$ for $t \ge 2$, and $g - B_\tau = g + \tau \Xi_{1,\mathrm{key}}$. Let
 
@@ -173,7 +173,7 @@ $$\alpha_c(\rho, T) := \frac{1}{\min_{\tau \ge 0} f(\tau)} > \frac{1}{\delta(C_T
 
 and any feasible solution above $\alpha_c(0, T)$ must have $p_{\mathrm{key}} > 0$ with probability $1 - e^{-cd}$.
 
-### 2.3 Exact phase transition for $\rho > 0$ (Proved)
+### 2.3 Exact phase transition for $\rho > 0$ (Derived, checked internally)
 
 **Theorem 2 (Nonzero-signal feasibility phase transition).** Fix $T \ge 2$, $a_v \ge 0$, $a_k = \rho > 0$, and let $n, d \to \infty$ with $n/d \to \alpha \in (0, \infty)$. For any $\epsilon > 0$, there exist constants $C, c > 0$ (depending on $\alpha, \rho, a_v, T, \epsilon$) such that for all sufficiently large $d$:
 1. If $\alpha \le \alpha_c(\rho, T) - \epsilon$, then $\mathbb{P}(\text{Att-SVM is strictly feasible}) \ge 1 - C e^{-c d}$.
@@ -284,7 +284,7 @@ $$M^* := \min_{c_k \in \mathbb{R},\, r \ge 0} \sqrt{c_k^2 + r^2} \quad \text{s.t
 1. *Boundary limit ($r \to \infty$ with $\tau = c_k / r$):* $e_1 / r \to 0$, and the constraint becomes $\alpha f(\tau) \le 1$, recovering $\alpha_c(\rho, T)$.
 2. * $\text{Small-}\alpha$ binary limit ($T = 2, \rho = 0, \alpha \ll 1$):* Here $c_k^* = 0$ and $C_2^\circ = \mathrm{ray}((e_2 - e_1)/\sqrt{2})$, so $\mathrm{dist}^2(rg - e_1, C_2) = (rZ + 1/\sqrt{2})_+^2$ ($Z \sim \mathcal{N}(0, 1)$). As $r \to 0$, $F_1(0, 0, r) \to 1/2$, giving $r^* \approx \sqrt{\alpha/2} = \sqrt{n/(2d)}$. At $n = 1$, this equals $1/\sqrt{2d}$, matching $\|x_1 - x_2\|_2^{-1}$ exactly.
 
-### 3.2 Proof of convergence for $\alpha \le \alpha_c(\rho, T) - \epsilon$ (Proved)
+### 3.2 Proof of convergence for $\alpha \le \alpha_c(\rho, T) - \epsilon$ (Derived, checked internally)
 
 **Theorem 3 (Norm, alignment, and fresh-data selection limits).** Assume $\alpha \le \alpha_c(\rho, T) - \epsilon$ ($\epsilon > 0$). Let
 
@@ -328,7 +328,7 @@ $$F_{\mathrm{test}}(p_{\mathrm{mm}}) \xrightarrow{\mathbb{P}} \mathbb{P}\!\left(
 
   Since the event $\{ (x_1 - x_t)^\top p_{\mathrm{mm}} > 0 \ \forall t \ge 2 \}$ has probability continuous in $(p_{\mathrm{mm},\mathrm{val}}, p_{\mathrm{mm},\mathrm{key}}, \|\tilde{p}_{\mathrm{mm}}\|_2)$, $F_{\mathrm{test}}(p_{\mathrm{mm}})$ converges in probability to $\mathbb{P}(Z_1 + \rho\cos\theta^* > \max_{t \ge 2} Z_t)$. $\blacksquare$
 
-### 3.3 Exact asymptotic test accuracy and temperature scaling (Proved)
+### 3.3 Exact asymptotic test accuracy and temperature scaling (Derived, checked internally)
 
 Recall the classifier logit in `src/attnmargin/model.py`: for a sequence $(X_{\mathrm{test}}, y_{\mathrm{test}})$ independent of training data and attention direction $\beta_{\mathrm{temp}} p$ ($\beta_{\mathrm{temp}} > 0$), $s(\beta_{\mathrm{temp}} p) = \mathrm{softmax}(\beta_{\mathrm{temp}} X_{\mathrm{test}} p)$ and
 $$f(X_{\mathrm{test}}; \beta_{\mathrm{temp}} p) = \sum_{t=1}^T s_t(\beta_{\mathrm{temp}} p)\, (v^\top x_t), \qquad \mathrm{Acc}_{\mathrm{test}}(\beta_{\mathrm{temp}} p) := \mathbb{P}\!\big(y_{\mathrm{test}} f(X_{\mathrm{test}}; \beta_{\mathrm{temp}} p) > 0\big).$$

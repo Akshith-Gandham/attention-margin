@@ -1,0 +1,10 @@
+# Limitations
+
+1. **Scope of the model.** One-layer softmax attention, fixed value head `v = e0`, fixed query `z = e1`, one planted token, iid Gaussian noise tokens. Results say nothing direct about multi-layer transformers, learned values, or real data.
+2. **Feasibility threshold.** The nonzero-signal threshold is derived by the Convex Gaussian Min-Max Theorem. The proof was checked internally only; it is not refereed or machine-checked. Numerical agreement is tested at a handful of `(T, rho)` cells and finite `d`; agreement within a few percent is the resolution of the test, not a proof.
+3. **Finite-dimension correction.** A proposed `-2/d` correction was refuted (check C1b) and is not used.
+4. **Direction versus magnitude.** Two of nine predictions missed (the norm effect grows with `n` rather than shrinking, and is not smaller with a weak key). The decomposition is for this training recipe (full-batch GD, logistic loss, lr 2, float64); other optimizers are untested.
+5. **Optimal-concentration rule.** It improves accuracy, not calibration: at strong signal it worsens log loss in every seed. It uses a scale constant calibrated on a table of synthetic cells and has not been tested outside this model.
+6. **Order book.** Exploratory. All test days had been inspected before the final protocol; a smoke run on test days was seen before scoring (disclosed in the results log). 25 ticker-days give few independent units, horizons overlap, and clusters are bootstrapped by ticker-day. Only five large-cap Nasdaq names and a short date range. No transaction costs, no execution model, and no profitability claim.
+7. **Attention diagnostics.** Attention mass over positions is descriptive. Position-only attention matches content attention within the intervals, so the data do not show that content-based selection is being used.
+8. **Not claimed.** That attention fails in finance because of low signal-to-noise. The evidence is for a mechanism in a synthetic model and a null-leaning application.

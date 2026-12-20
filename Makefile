@@ -4,7 +4,7 @@ SEEDS = $(shell seq 1000 1019)
 T2A = 1.69986 1.79985 1.89984 1.95984 1.99983 2.03983 2.09983 2.19982 2.29981
 F3A = 0.8392 0.88857 0.93793 0.96755 0.9873 1.00705 1.03666 1.08603 1.13539
 
-.PHONY: lint typecheck test test-slow verify rescore regen reproduce reproduce-steps
+.PHONY: figures lint typecheck test test-slow verify rescore regen reproduce reproduce-steps
 
 lint:
 	$(PY) -m ruff check .
@@ -17,6 +17,9 @@ test:
 
 test-slow:
 	$(PY) -m pytest tests -q
+
+figures:
+	$(PY) experiments/make_figures.py
 
 verify:
 	$(PY) tools/verify_claims.py --strict
