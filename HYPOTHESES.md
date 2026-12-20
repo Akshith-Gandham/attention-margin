@@ -1318,3 +1318,23 @@ Stage B, gain of the label-free rule over the late model: $T = 8$ +0.084, $T = 4
 - The tie to previous results: validation-selected temperature, early stopping, L2 and fixed-norm training (RESULTS 16) reach the same accuracy; the rule is a cheaper, validation-free way to choose the scale in this model, not a better learner.
 
 **Disclosures.** One-seed smoke run (seed 9001) seen before registration. Worktrees `wt_ctr`, `wt_cts`.
+
+## AMENDMENT 29 (2026-12-20): sharper re-measurement of the nonzero-signal feasibility boundary (registered before any scan)
+
+**Why.** The earlier boundary check (AMENDMENTS 11 to 13) reports a maximum disagreement of 1.2% from first-downcrossing interpolation on a 9-point grid with 60 repetitions, with a Monte Carlo prediction of 60,000 draws. A read-only audit found the measurement and the prediction both carry errors of about the claimed size (docs/AUDIT_2.md). This amendment replaces the estimator and does not change the formula.
+
+**Prediction.** $\alpha_c(\rho, T)$ from `attnmargin.cgmt.alpha_c` with $2 \times 10^6$ draws, five seeds (0 to 4), reported as the mean with its relative standard deviation (`scripts/phase_predict.py`).
+
+**Measurement.** Two cells, $(T, \rho) = (4, 1)$ and $(8, 2)$, at $d \in \{100, 200, 400\}$. Feasibility is the existing LP (`is_feasible`, default HiGHS). For each cell and $d$: 13 values of $\alpha$ at $\alpha_0 \times (0.94 + 0.01 k)$, $k = 0, \dots, 12$, where $\alpha_0 = 1.205$ for $T = 4$ and $1.452$ for $T = 8$ (fixed now, from a 200,000-draw evaluation I saw); $n = \mathrm{round}(\alpha d)$ and the fit uses the actual $n / d$. Repetitions per point: 400 at $d = 100$, 300 at $d = 200$, 150 at $d = 400$. Fresh data seeds `seed0` $= 50 \times 10^6 + 10^7 j$ for scan $j = 0, \dots, 5$ in the order $(4,1,100), (4,1,200), (4,1,400), (8,2,100), (8,2,200), (8,2,400)$ (`scripts/phase_scan` is `scripts/08_phase_l1.py`).
+**Estimator.** Pool all trials of a scan and fit $P(\text{feasible}) = \sigma(b_0 + b_1 n/d)$ by maximum likelihood; $\alpha_{50} = -b_0 / b_1$. The relative error is $\alpha_{50} / \alpha_c - 1$ with $\alpha_c$ the mean prediction. Uncertainty: 99% percentile bootstrap over trials (2,000 resamples), conditional on the prediction (the prediction's own relative SD is reported separately, `scripts/phase_fit.py`).
+
+**Predictions (probability in brackets).**
+- **P-P1.** At $d = 400$ in both cells $|\alpha_{50} / \alpha_c - 1| \le 0.01$ [75%].
+- **P-P2.** The mean of the two signed relative errors at $d = 400$ has magnitude at most 0.005 [55%].
+- **P-P3.** The error magnitude at $d = 400$ is at most the error magnitude at $d = 100$ in both cells [55%].
+- **P-P4.** The relative standard deviation of the predicted $\alpha_c$ across the five Monte Carlo seeds is at most 0.2% in both cells [90%].
+- **P-P5.** The 99% interval of the relative error at $d = 400$ excludes 0 in at most one of the two cells [50%].
+
+**Outcome rules.** If P-P1 fails in either cell, the claim of agreement within about 1% is withdrawn and the boundary is described by the measured errors with their intervals. All six fits are reported with their intervals, whatever they show; no scan is dropped; a scan that does not bracket 0 and 1 in feasible fraction is reported as such. The estimator is not changed after seeing results.
+
+**Limits fixed now.** Gaussian tokens, one query, $a_v = a_k = \rho$, two cells, three dimensions, 6 scans. A pass says the formula is accurate in these cells at these sizes, not that it holds in general.
