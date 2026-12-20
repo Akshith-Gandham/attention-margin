@@ -1,0 +1,105 @@
+diff --git a/docs/PRIOR_ART.md b/docs/PRIOR_ART.md
+index cba8308..df2d168 100644
+--- a/docs/PRIOR_ART.md
++++ b/docs/PRIOR_ART.md
+@@ -78,3 +78,15 @@ FI-2010 availability and licence: not checked yet (Stage 2). Sheen et al. and Oy
+ 
+ **Citation status (checked 2026-12-15 by web search of titles and arXiv ids; abstracts only).** Duranthon et al. (`arXiv:2509.21936`) exists and appeared at ICLR 2026. "Attention Implements the Fisher Geometry of Exponential Families" is confirmed as an ICML 2026 paper by **Bodie Rubacher** (`https://openreview.net/forum?id=Mzdg78Zg7l`). I could not verify a public author list, arXiv id, or direct OpenReview URL for the "Sharp Phase Transition for MLE Existence in Multinomial Logistic Regression" entry (only indexed as an anonymous double-blind submission); keep that item flagged unverified and do not cite it until located. The other arXiv ids in this section were not re-checked here.
+ 
++---
++
++## Multilayer Implicit Bias, Conservation Laws, Depth Collapse, and LLM Geometry (2026-12-17)
++
++*Method:* Targeted web search of titles and published/arXiv summaries for Sections 11–14 of [docs/THEORY_NOTES.md](THEORY_NOTES.md); full PDFs/proofs were not read beyond abstracts/summaries, so no pure-theory novelty is claimed on `Theorems 5–12`.
++
++- **Linear & deep factorized implicit bias:** **Soudry, Hoffer, Nacson, Gunasekar, & Srebro (2018)**, *"The Implicit Bias of Gradient Descent on Separable Data"*, JMLR (`arXiv:1710.10345`), and **Gunasekar, Lee, Soudry, & Srebro (2018)**, *"Implicit Bias of Gradient Descent on Linear Convolutional Networks"*, NeurIPS 2018 (`arXiv:1806.00468`), establishing max-margin convergence in unregularized separable classification and depth-$L$ Gram balance / $\ell_{2/L}$ frequency bias in homogeneous linear architectures.
++- **Transformer gradient-flow conservation laws & skip-connection breakdown:** **Marcotte, Gribonval, & Peyré (ICML 2025)**, *"Transformative or Conservative? Conservation laws for ResNets and Transformers"*, characterizing complete gradient-flow invariants for single-layer self-attention and how residual skips constrain or break them; **Tran, Bui, Ngoc, Nguyen, Dam, & Nguyen (2026)**, *"Conservation Laws for Modern Neural Architectures"* (`arXiv:2606.17816`), extending invariants to multi-head attention, RoPE/positional encodings, SwiGLU/GELU/SiLU MLPs, and MoE designs. *(Without reading Marcotte/Tran in full, our telescoping multi-layer chain in `Theorem 11` should be treated as overlapping with or subsumed by their frameworks.)*
++- **Dynamical systems, Dobrushin stability, multi-hop depth, and sequential layer learning:** **Geshkovski, Letrouit, Polyanskiy, & Rigollet**, particle-system / Dobrushin stability analyses complementing **Dong, Cordonnier, & Loukas (ICML 2021, `arXiv:2103.03404`)**; **Sanford, Hsu, & Telgarsky (2024)**, *"Transformers, parallel computation, and logarithmic depth"*, proving multi-hop / $k$-hop induction depth requirements; and **Troiani, Cui, Dandi, Krzakala, & Zdeborová (2025)**, *"Fundamental limits of learning in sequence multi-index models and deep attention networks"* (`arXiv:2502.00901`), demonstrating sequential layerwise learning in high-dimensional asymptotics.
++- **Polytopes and cones in LLM representation geometry:** **Park, Choe, & Veitch (2024)**, *"The Linear Representation Hypothesis and the Geometry of Large Language Models"* and *"The Geometry of Categorical and Hierarchical Concepts in Large Language Models"*, formalizing semantic concepts via polytopes, cones, and a non-Euclidean causal inner product tying hidden states to the unembedding matrix.
++
++
+diff --git a/docs/THEORY_NOTES.md b/docs/THEORY_NOTES.md
+index 7415358..774de46 100644
+--- a/docs/THEORY_NOTES.md
++++ b/docs/THEORY_NOTES.md
+@@ -523,3 +523,80 @@ After the Section 8 check above, Sections 3.3 and 4 were completed (preserving S
+ * **`C1b` (`results/checks/c1b.json`, T = 2, $\rho = 1$, $d \in \{100, 200, 400\}$, clean manifest at `50e9ae6`):** fails. $d\,e$ is about 0 at every $d$ (`+0.19 ± 0.30` and `-0.11 ± 0.32` at $d = 400$), not $-2$ and $-1$. Section 2.4's explanation is refuted in this setting; the $-0.5\%$ bias of `RESULTS 5` is unexplained.
+ * **`C2` (`results/checks/c2.json`, clean manifest at `0efbbc4`):** passes. Local SVM feasible 20/20 at $\rho \in \{0.1, 0.25, 0.5, 1, 2\}$, median final cosine 0.993 to 0.994. Planted-token selection fraction 0.03, 0.04, 0.06, 0.16, 0.55. Inverse-log fits beat inverse-sqrt at every $\rho$ ($R^2$ 0.61 to 0.70), suggestive only.
+ * **`C3b` (`results/checks/c3b.json`, clean manifest at `0efbbc4`, descriptive):** for $\rho \le 2$ the soft-margin QP returns $p \approx 0$ at every $\tilde C$ while the trained model has norm 1.6 to 4.4 and higher accuracy (0.52 / 0.58 / 0.78 vs 0.53 / 0.57 / 0.65). At $\rho = 4$: cos(ERM, soft) = 0.986 to 0.988, norm ratio 5.3 to 8.6. `Theorem 4` stays scoped to the convex QP.
++
++---
++
++## 11. Conic Polytope Unification & Stage 2 Diagnostics (2026-12-17)
++
++*(Note: Unless already covered in Sections 1–4, theorems in Sections 11–13 synthesize established conic duality, Marcotte/Tran conservation laws, Dong/Geshkovski contraction, and Sanford/Troiani depth separation; see [PRIOR_ART.md](PRIOR_ART.md) for literature attributions. No foundational pure-theory novelty is claimed.)*
++
++### Theorem 5 (Exact Conic Feasibility–Margin–Tie Duality)
++For sequences $X = \{X_i \in \mathbb{R}^{T \times d}\}_{i=1}^n$, targets $q = (q_1,\dots,q_n) \in [T]^n$, and $m := n(T-1)$, define `constraint_matrix(X, q)` $D = D(X,q) \in \mathbb{R}^{m \times d}$ with rows $d_{i,t}^\top := (x_{i,q_i} - x_{i,t})^\top$ ($t \neq q_i$), subspace $L := \mathrm{im}(D) \subseteq \mathbb{R}^m$, orthant $K := \mathbb{R}_{\ge 0}^m$ ($\mathrm{int}(K) = \mathbb{R}_{>0}^m$, polar $K^\circ = -\mathbb{R}_{\ge 0}^m$), and difference polytope $\mathcal{P}_{\mathrm{diff}}(X,q) := \mathrm{conv}\{d_{i,t} : i \in [n], t \neq q_i\} \subset \mathbb{R}^d$.
++1. **Tri-equivalence:** $L \cap \mathrm{int}(K) \neq \emptyset \iff \ker(D^\top) \cap ((-K^\circ) \setminus \{0\}) = \emptyset \iff 0 \notin \mathcal{P}_{\mathrm{diff}}(X,q)$.
++2. **Exact Margin = Distance to $\mathcal{P}_{\mathrm{diff}}$:** When feasible, $p_{\mathrm{mm}} := \arg\min\{\|p\|_2 : D p \ge \mathbf{1}_m\}$ satisfies
++   $$\gamma^*(X,q) := \max_{\|p\|_2 \le 1} \min_{i, t \neq q_i} d_{i,t}^\top p = \frac{1}{\|p_{\mathrm{mm}}\|_2} = \mathrm{dist}\big(0, \mathcal{P}_{\mathrm{diff}}(X,q)\big) = \min_{\mu \in \Delta^{m-1}} \|D^\top \mu\|_2,$$
++   with $p_{\mathrm{mm}} = D^\top \mu^* / \|D^\top \mu^*\|_2^2$ and active support constraints in $\mathrm{supp}(\mu^*)$.
++3. **Single-Sample Collision Law:** If even one pair satisfies $x_{i,t} = x_{i,q_i}$ ($d_{i,t} = 0$), then $0 \in \mathcal{P}_{\mathrm{diff}}(X,q)$ via $\mu = e_{(i,t)}$, rendering every batch $n \ge 1$ containing sample $i$ strictly infeasible (directly explaining Stage 2C LOB $n_b = 1$ selectability `0.915–0.930 < 1.0`).
++
++*Proof sketch:* Polarity follows by normalizing any $\lambda \in \ker(D^\top) \cap (\mathbb{R}_{\ge 0}^m \setminus \{0\})$ into $\Delta^{m-1}$ vs. strict hyperplane separation of compact convex $\mathcal{P}_{\mathrm{diff}}(X,q)$ from $0$. The margin identity follows from Sion's minimax theorem on compact convex $B_2(0,1) \times \Delta^{m-1}$ and first-order optimality at $w^* = D^\top \mu^*$. $\blacksquare$
++
++### Theorem 6 (Affine Invariance & Full-Rank `G-cov` Null-Model Equivalence)
++1. **Deterministic $GL_d$ & Per-Sequence Shift Invariance:** For any $M \in GL_d(\mathbb{R})$ and shifts $b_1,\dots,b_n \in \mathbb{R}^d$, let $H_{i,t} := M x_{i,t} + b_i$. Shifts cancel in $d_{i,t}$, leaving $\mathcal{P}_{\mathrm{diff}}(H,q) = M \mathcal{P}_{\mathrm{diff}}(X,q)$, so $L(H) \cap \mathrm{int}(K) \neq \emptyset \iff L(X) \cap \mathrm{int}(K) \neq \emptyset$ identically, with transformed Euclidean margin $\gamma^*(H,q) = \min_{\mu \in \Delta^{m-1}} \|M D(X,q)^\top \mu\|_2$.
++2. **`G-cov` Equivalence ($\Sigma \succ 0$):** If $x_{i,t} \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(\mu_0, \Sigma)$ with full-rank $\Sigma \succ 0$ and $q_i = \arg\max_t y_i v^\top (x_{i,t} - \mu_0)$ for fixed/independent $v \neq 0$, then writing $x_{i,t} - \mu_0 = \Sigma^{1/2} z_{i,t}$ maps $v \mapsto \Sigma^{1/2} v$ under spherical symmetry of $\mathcal{N}(0, I_d)$ and applies Part 1 with $M = \Sigma^{1/2}$, proving $\mathbb{P}(\mathrm{Feasible}(X,q)) = \mathbb{P}(\mathrm{Feasible}(Z, q_{\mathrm{iso}}))$ identically across all $n, T, d$ and all $\Sigma \succ 0$ (`P-S2` null invariance).
++3. **Rank-Deficient Collapse ($\mathrm{rank}(\Sigma) = r < d$):** If $\mathrm{rank}(\Sigma) = r < d$, $\mathcal{P}_{\mathrm{diff}}$ lies inside an $r$-dimensional subspace, collapsing threshold capacity from $n/d = \alpha_c(T)$ to $n/r = \alpha_c(T)$.
++
++### Proposition 7 (Key–Value Confounding in Stage 2A `k=64` Dilution)
++In `scripts/32_stage2a_train.py`, concatenating $T_0$ native sentence tokens with $k=64$ foreign tokens drawn from the split's embedding pool preserves mean-pool linear SNR at $\Theta(\sqrt{T_0/(T_0+k)})$, while single-query softmax `M2` suffers key–value confounding: without an auxiliary key separating native vs. pool sentiment tokens, extreme-score selection picks foreign sentiment distractors (random label polarity wrt $y_i$) at rate $\approx k/(T_0+k)$, forcing regularized ERM `M2` back toward uniform pooling (`top_mass = 0.0273–0.0721 < 0.1472–0.2823` permuted control) and reversing the clean `k=0` advantage (`gap_M1_minus_M2 = +0.0156..+0.0669`) into negative diluted gaps (`-0.0719` `E1|fpb`, `-0.0489` `E1|tfn`, `-0.0338` `E2|tfn` in `results/score_2a_partial.json`).
++
++---
++
++## 12. Two-Layer & $L$-Layer Induction Extensions (`Theorems 8–12`, 2026-12-17)
++
++### Theorem 8 (Depth-1 Obstruction vs. Depth-2 Residual Cone Lifting)
++For Layer-1 representations feeding Layer-2 Att-SVM against $(H, q)$:
++1. **Broadcast Residual Nullity:** If Layer 1 adds one sequence-pooled vector equally across all tokens, $H_i^{\mathrm{bcast}} = X_i + \mathbf{1}_T \delta_i^\top$, then $D(H^{\mathrm{bcast}}, q) = D(X, q)$ identically ($\gamma_2^* = \gamma_1^*$, Theorem 6 Part 1).
++2. **Contextual Self-Attention Cone Lifting ($H_i = X_i + A_i^{(1)}(X_i) X_i V_1$):** There exist contextual parity-tag distributions where single-layer Att-SVM and broadcast residual fail with probability $1 - o(1)$ ($0/20$ feasible), whereas rank-2 self-attention $W_1 = \beta(e_3 e_1^\top + e_2 e_2^\top), V_1 = \gamma e_1 e_4^\top$ achieves strict Layer-2 feasibility (`20/20`, median margin `4.207` at $n=60, T=10, d=24$) once asymmetric anchor gain exceeds quadratic self-similarity noise ($a_q a_k \gg \sqrt{2}\,a_{\mathrm{tag}}$). Moreover, pooling $T-1$ interchangeable distractors toward a shared centroid shrinks effective sequence length $T \to T_{\mathrm{eff}} = 2$, boosting Gaussian feasibility from $\alpha_c(\rho, T)$ to $\alpha_c(\rho, 2)$ (`Stage 1` $\rho=0.5, T=16, \alpha=1.5$: `0/20 -> 20/20`).
++
++### Theorem 9 (Two-Layer Softmax Conservation & Joint Rate Split)
++1. **Joint $(u, p)$ Rate Split:** Under gradient flow on idealized $f = u R \tanh(p R)$ from $(u(0),p(0))=(\varepsilon,0)$ with exponential/logistic loss, $\sinh^2(p(t)R) = R^2(u(t)^2 - \varepsilon^2)$ is strictly conserved, giving $u(t) = \Theta(\log t)$ while softmax saturation slows $p(t) = \Theta(\log \log t)$.
++2. **Exact Two-Layer Matrix Conservation:** For non-residual $H_i^{(1)} = \mathrm{softmax}(X_i W_1 X_i^\top) X_i V_1$ and $f_i = u_2^\top H_i^{(1)\top}\mathrm{softmax}(H_i^{(1)} p_2)$ on any smooth loss $\mathcal{L}$, $\frac{d}{dt}(V_1^\top V_1 - u_2 u_2^\top - p_2 p_2^\top) = 0$ identically, forcing $\mathrm{rank}(V_1) \to \le 2$ from small balanced init while $W_1$ stays outside the invariant.
++3. **Conditional Tracking vs. Early Shortcut Lock-In:** Stationary Layer-1 cones yield local Att-SVM tracking in $p_2$; joint small-init GD can lock into memorization shortcuts (`L2_feas = False` despite near-zero train loss).
++
++### Theorem 10 (Inductive $L$-Layer Polytope Evolution)
++Let $\Phi_\ell(X_i) := \max_{r,s} \|h_{i,r}^{(\ell)} - h_{i,s}^{(\ell)}\|_2$ and $\eta(A) := \max_{r,s} d_{\mathrm{TV}}(a_r, a_s) \in [0, 1]$.
++1. **Non-Residual Dobrushin Contraction Induction ($H_i^{(\ell)} = A_i^{(\ell)} H_i^{(\ell-1)} V_\ell$):** By maximal coupling of attention rows, $\Phi_\ell(X_i) \le \eta(A_i^{(\ell)})\|V_\ell\|_2 \Phi_{\ell-1}(X_i)$, yielding by induction $\gamma_{L-1}^* \le \min_i \Phi_0(X_i)\prod_{\ell=1}^{L-1} \eta(A_i^{(\ell)})\|V_\ell\|_2$ and $\mathrm{rank}(D^{(L-1)}) \le \min_\ell \mathrm{rank}(V_\ell)$.
++2. **Residual Skip Stability Induction ($H_i^{(\ell)} = H_i^{(\ell-1)} + \Delta_i^{(\ell)}$):** If $\gamma_0^* > 0$, feasibility persists across all $L$ depths whenever $\sum_{\ell=1}^{L-1} \max_{i,t} \|\delta d_{i,t}^{(\ell)}\|_2 < \gamma_0^*$ (and increases monotonically $\gamma_\ell^* \ge \gamma_{\ell-1}^*$ when updates are orthogonal to $p_{\mathrm{mm}}^{(\ell-1)}$).
++3. **Constructive $(L-1)$-Hop Parity Separation:** Using $H = L - 1$ independent Rademacher flips $c_{i,1},\dots,c_{i,H}$ with initial pointer $u_{i,1} = \prod_{k=1}^H c_{i,k}$ on disjoint query/key and tag/payload coordinates (`q = 0`), every depth $1,\dots,L-1$ fails feasibility (`0/20`) for $n > \alpha_c(T)d$ by exact parity zero-mean symmetry, whereas depth $L$ collapses deterministically to $s_{i,H+1}^{(0)} = +1$ (`20/20` feasible).
++
++### Theorem 11 (Exact Depth-$L$ Gradient-Flow Conservation Chain)
++For a non-residual $L$-layer softmax stack $H_i^{(\ell)} = A_i^{(\ell)}(H_i^{(\ell-1)}) H_i^{(\ell-1)} V_\ell$ ($\ell=1,\dots,L-1$) and readout $f_i = u_L^\top H_i^{(L-1)\top} \mathrm{softmax}(H_i^{(L-1)} p_L)$ under gradient flow on any differentiable loss, let $\mathcal{G}_k := W_k W_k^\top + W_k^\top W_k$ (direct $W_k$) or $Q_k Q_k^\top + K_k K_k^\top$ ($W_k = Q_k K_k^\top$).
++1. **Adjacent-Layer Matrix Invariants:** $\frac{d}{dt}(V_{L-1}^\top V_{L-1} - u_L u_L^\top - p_L p_L^\top) = 0$, and for every $\ell \in \{1,\dots,L-2\}$,
++   $$\frac{d}{dt}\Big(V_\ell^\top V_\ell - V_{\ell+1} V_{\ell+1}^\top - \mathcal{G}_{\ell+1}\Big) = 0.$$
++2. **Telescoping Frobenius Cascade:** Tracing from $\ell$ to $L-1$ gives $\|V_\ell(t)\|_F^2 = \|u_L(t)\|_2^2 + \|p_L(t)\|_2^2 + \sum_{k=\ell+1}^{L-1}\mathrm{tr}(\mathcal{G}_k(t)) + c_\ell$, implying a bottom-up decreasing cascade $\|V_1\|_F \ge \dots \ge \|V_{L-1}\|_F \ge \sqrt{\|u_L\|^2 + \|p_L\|^2}$ at small init while $W_1$ stays non-conserved and residual skips break exact invariance via $-H^{(\ell-1)\top} \nabla_{H^{(\ell)}}\mathcal{L}$.
++3. **Depth-Graded Rank Bounds:** $\mathrm{rank}(V_{L-1}) \to \le 2$ while inner value rank satisfies $\mathrm{rank}(V_\ell^\top V_\ell - C_\ell) \le 2 + \sum_{k=\ell+1}^{L-1} \mathrm{rank}(\mathcal{G}_k)$.
++
++### Theorem 12 (Depth-$L$ Implicit Bias Synthesis)
++On aligned homogeneous paths ($f_i \propto r(t)^L$), value/readout norms scale as $\|V_\ell\|_F \asymp \|u_L\|_2 \sim (\ln t)^{1/L}$ while softmax saturates internal key–query growth monotonically up the stack. Whenever lower layers $1,\dots,L-1$ stabilize to a feasible cone $H^*$ with non-degenerate optimal tokens, $p_L / \|p_L\|_2$ converges toward the transformed local Att-SVM angle of $\mathcal{P}_{\mathrm{diff}}^{(L-1)}(H^*)$.
++
++---
++
++## 13. Adaptation Boundaries for Transformer LLMs (2026-12-17)
++
++Adapted to decoder LLMs as a **layerwise representation diagnostic** (testing whether residual states $H^{(\ell)}$ make bilinear causal differences $\{(h_{s_\tau}^{(\ell)} - h_t^{(\ell)}) h_\tau^{(\ell)\top}\}$ Att-SVM feasible at bridge/induction layers), Theorems 5–12 face **five structural gaps** preventing direct extrapolation of raw unregularized gradient flow to full LLM training:
++1. **Pre-Norm (RMSNorm / LayerNorm):** Projects states onto a hypersphere ($\|h_t\|_2 = \sqrt{d}$), erasing radial cues (`stage2b_reconcile.json`) and preventing infinite norm divergence across layers required by Theorem 11.
++2. **MLPs (`SwiGLU / GeLU`):** Enable nonlinear intra-token separation without attention (`bypassing Theorem 8`) and break bilinear block homogeneity.
++3. **Multi-Head Parallelism:** Partitions constraints across heads (union of cones vs. single global $0 \notin \mathcal{P}_{\mathrm{diff}}$).
++4. **RoPE & Causal Masks:** Replace permutation invariance with lag-dependent rotations $R_{\tau - t}$ and varying effective sequence lengths $\tau = 1\dots T$.
++5. **AdamW + Weight Decay:** Converges to finite regularized soft margins and adaptive coordinate scaling rather than infinite L2 gradient flow.
++
++---
++
++## 14. Numerical Verification & Dynamic Training Formation Checks (2026-12-17)
++
++Standalone scripts (`scripts/38_verify_conic_multilayer.py`, `scripts/39_verify_nlayer_induction.py`, `scripts/40_trace_theorem_formation.py`; exploratory checks outside `CLAIMS.csv`):
++* **`G-cov` Invariance (`d=32, T=8, B=300`):** `cond=1e4` matches `G-iso` feasibility (`n=14: 0.957 vs 0.960`; `18: 0.613 vs 0.623`; `22: 0.110 vs 0.113`; `26: 0.020 vs 0.003`), while `rank=d/2` drops to `0.030, 0.000, 0.000, 0.000`.
++* **2-Layer Lifting & Pooling:** Broadcast residual stays `0/20` (`max |D^{(1)} - D^{(\mathrm{bcast})}| = 3.55e-15`), contextual self-attention lifts to `20/20` (`median margin 4.2067` at $n=60, T=10, d=24$), distractor pooling lifts Stage 1 ($\rho=0.5, T=16, d=48, \alpha=1.5$) from `0/20` to `20/20`.
++* **$L$-Layer Parity & Dobrushin Bounds (`39_verify_nlayer_induction.py`):** Non-residual depths `0..5` satisfy exact Dobrushin bounds at every depth (`8.683 -> 3.18e-9` below `8.683 -> 5.90e-8`), collapsing depth-0 margin `1.0820` to `0.0` for all depths $\ge 1$. Parity chain feasibility (`20` seeds): `L=3` gives `[0, 0, 20]` (margin `4.2825`); `L=4` gives `[0, 0, 0, 20]` (margin `4.7187`).
++* **$L=4$ Conservation & Rank Collapse (`3,000` steps):** Max relative matrix conservation errors across layers `1, 2, 3` stay $\le 0.000322$ (`W_direct`) and $\le 0.000214$ (`QK_factored`); `V` norms satisfy `[2.008, 1.744, 1.645] > u_4=1.544`, `W` norms drop `[1.664, 1.005, 0.835]`, and top-2 SV energy increases monotonically upward (`V1`: `78.6%`, `V3`: `93.3%` / `94.8%` for QK). Joint `(u,p)` `arcsinh` ODE matches within `0.00242` (`u=3.3709, p=1.30347` vs `1.30341` at `20k` steps).
++* **Formation in Training (`40_trace_theorem_formation.py`):** Under key-channel separation on contextual parity (`n=120, d=16`), Layer 2 crosses from infeasible (`step 0`: `gamma_2*=0`) to feasible at **`step 5`** (`gamma_2*=0.1885`), reaching `100%` test acc (`step 20`), `gamma_2*=6.080`, `cos(p2, p_SVM^(2))=0.9862`, and `V1` top-1 SV energy `94.7%` by `step 4,000`, while `||W1||` freezes near `0.868`; unconstrained random init hits `loss=0.0121` via shortcuts with `L2_feas = False` (`0..4000`). On stabilized Layers 1–2 of `L=3` parity (`80` samples), Layer 3 reaches `cos(p3, p_SVM^(3)) = 0.9512` (`margin = 4.0924`).
++
