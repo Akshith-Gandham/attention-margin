@@ -1395,7 +1395,7 @@ Dev: 576 fits (2,613 s). Test: 240 fits (1,016 s), every arm scored once with th
 | 1024 | 0.899 | −0.004 | −0.018 [−0.040, −0.002] | +0.004 | +0.004 | −0.009 |
 | 8192 | 0.793 | −0.001 | +0.007 | +0.015 | +0.016 | +0.012 |
 
-Against L2 (negative = history helps): at $h = 16$, AB −0.046 [−0.094, −0.005], AP −0.039, H2 −0.039, AC −0.038; at $h = 128$, AB −0.012 [−0.030, +0.002], AC −0.014 [−0.030, −0.001]; at $h = 1024$ every history arm is worse than L2 (AB +0.009, AP +0.022, H2 +0.023); at $h = 8192$ none helps.
+Against L2 (negative = history helps): at $h = 16$, AB −0.046 [−0.094, −0.005], AP −0.039, H2 −0.039, AC −0.038; at $h = 128$, AB −0.012 [−0.030, +0.002], AC −0.014 [−0.030, −0.001]; at $h = 1024$ every history arm is worse than L2 in the point estimate (AB +0.009 with an interval that includes 0, AP +0.022 and H2 +0.023 with intervals that exclude 0); at $h = 8192$ none helps.
 
 **Scored against AMENDMENT 30 and 30a.**
 - **P-L1 held**: L2 beats the prior by 0.091 nats pooled over the tight tickers at $h = 16$ (interval excludes 0).
