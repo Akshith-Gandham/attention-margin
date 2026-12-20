@@ -14,7 +14,7 @@ def lookup(path, spec):
         d = json.load(f)
     cur = d["metrics"]
     for k in (spec.split("/") if "/" in spec else spec.split(".")):
-        cur = cur[k]
+        cur = cur[int(k)] if isinstance(cur, list) else cur[k]
     return float(cur), d.get("manifest")
 
 
