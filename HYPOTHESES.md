@@ -982,3 +982,31 @@ Gap = dev log loss of M1 minus M2; negative means attention is worse. 99% bootst
 - The foreign fraction is high (0.5 to 0.86) in nearly every cell, including E2 cells where attention does not lose, so the foreign fraction of the Att-SVM target does not predict the gap. This is evidence against H-sel as stated, not a refutation of a version with another mechanism.
 
 **Disclosures.** The worktree HEAD moved from 2f4a70a to e9e2353 during the run (script 46 identical between them; the manifest records e9e2353). The two result files are in the local git exclude (`.git/info/exclude`), so this file was added with `git add -f`. The Stage 2A selectability run of this session (processes started 2026-12-17 17:33, no progress output) was stopped by me on 2026-12-19 after about 2 days 20 hours with no result file written; the 2A selectability evidence is RESULTS 10 only (dirty manifest). Test sentences were not read. Nothing here is confirmed on the test split.
+
+### AMENDMENT 24 (2026-12-20, before any code or run for it): which property of pool distractors makes attention lose to mean pooling? A decoupling control for RESULTS 12
+**Why.** RESULTS 12 found that attention (M2) beats mean pooling (M1) with Gaussian distractors of matched covariance (G-cov) but loses to it with pool distractors in E1 cells. G-cov differs from pool in several ways at once: it has no sentiment, but it is also distributionally separable from real tokens, has Gaussian (not bimodal) coordinates along the sentiment direction, and has no coupling between that direction and the rest of the token. P-X1 therefore cannot separate sentiment bias from separability or from the shape of the marginal. This amendment registers two in-distribution controls that each remove one property. It does not test H-opt. It is dev-only and exploratory.
+
+**Setup (all in the standardised token space used by script 46).** Let $w$ be the unit ridge direction fitted on the mean of the native tokens of the train sentences against the train labels (the same $w$ as the D4 diagnostic; no dev label is used). For each distractor token $x$ drawn from the split's own pool:
+- **ORTH:** $x' = x - (x^\top w)\,w$. The sentiment direction is removed; everything else about the token is kept.
+- **SHUFW:** $x' = x - (x^\top w)\,w + s\,w$, where $s = x_2^\top w$ for a second pool token $x_2$ drawn independently. The marginal distribution of the $w$-coordinate over distractors is exactly the pool's (same bimodality and tails), but it is decoupled from the token's other coordinates.
+
+Both conditions use k = 64, M1 and M2 only, the grid, seeds, early stopping and equal tuning effort of AMENDMENT 18 and script 46, log loss on dev, gap = M1 minus M2, and 99% bootstrap intervals over dev sentences, as in AMENDMENT 22. Cells: E1 and E2 on FPB and TFN (4 cells) and E1 on SST-2 with the 2,692-sentence subsample of AMENDMENT 22a (1 cell): 5 cells × 2 conditions = 10 jobs. The reference gaps for pool and G-cov at k = 64 are the existing RESULTS 12 values (same dev sets, same seeds); they are not rerun. A new script, `scripts/48_stage4_decouple.py`, will import the script 46 machinery unchanged and write `results/stage4_decouple_dev.json`; it will be run from a clean worktree.
+
+**Notation.** $\Delta_c$ = gap under condition $c$ minus the RESULTS 12 pool gap in the same cell (positive: attention recovers). The three "E1 cells" are E1|fpb, E1|tfn and E1|sst2, where the pool gap is significantly negative. The two "E2 cells" are E2|fpb and E2|tfn, where the pool gap is about 0.
+
+**Predictions, set now (probability in brackets).**
+- **P-Y1 (removing the sentiment direction helps).** $\Delta_{\mathrm{ORTH}} > 0.03$ in at least 2 of the 3 E1 cells [60%].
+- **P-Y2 (marginal versus coupling).** Two exclusive readings, scored on SHUFW in the 3 E1 cells.
+  - Marginal: $|\Delta_{\mathrm{SHUFW}}| \le 0.03$ in at least 2 of 3, so the shape of the pool marginal along $w$ alone reproduces the loss [30%].
+  - Coupling: $\Delta_{\mathrm{SHUFW}} > 0.03$ in at least 2 of 3, so the loss needs the sentiment coordinate to be tied to the token's other structure [40%].
+  - If neither holds, I report it as unresolved.
+- **P-Y3 (E2 sanity).** Both $|\Delta_{\mathrm{ORTH}}|$ and $|\Delta_{\mathrm{SHUFW}}|$ are at most 0.03 in at least 3 of the 4 comparisons over the 2 E2 cells [55%].
+- **Reported, not predicted.** The share of pool-token variance along $w$; the D4 foreign-target fraction under ORTH and SHUFW; and the M2 chosen configurations per cell.
+
+**What each outcome means.**
+- P-Y1 holds and P-Y2 coupling holds: the loss needs sentiment-carrying structure in the distractors, consistent with key-value confounding (H-conf), and it is not a marginal-tail effect (H-sel as stated).
+- P-Y1 holds and P-Y2 marginal holds: the loss is carried by the $w$-marginal alone, which is closer to H-sel with a non-Gaussian marginal, and G-cov was too benign because it is Gaussian.
+- P-Y1 fails: the loss does not come from the sentiment direction, and separability or other in-distribution geometry is the live explanation; neither H-conf nor H-sel is supported.
+- Whatever the outcome, a mechanism claim needs one confirmation on the test split of the confirmatory cells of AMENDMENT 21 (E1|sst2, E2|sst2, E2|tfn) under a further amendment. Note that those cells are not the ones with the largest effect (E1|fpb and E1|tfn are non-confirmatory), which limits what can be confirmed.
+
+**Limits.** A single linear direction $w$ is removed or decoupled; sentiment may be carried by other directions, so ORTH is a partial control. Dev tuning and dev scoring use the same split (equal for both arms), so levels are optimistic. The reference gaps come from a different run (RESULTS 12, git e9e2353), so a small difference between runs cannot be excluded beyond the shared seeds. Run time is not timed; my guess is about 2 hours on 3 workers, dominated by the two SST-2 jobs, and I have not measured it. Nothing from the test split is read.
