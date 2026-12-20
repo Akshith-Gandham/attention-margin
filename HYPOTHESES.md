@@ -1252,10 +1252,10 @@ The table is computed by `scripts/concentration_table.py`: $T \in \{8, 24, 48\}$
 
 - **P-C1 held.** $b^*_{\mathrm{acc}} > 0$ in all 30 cells with $\kappa > 0$ and the accuracy curve is non-increasing in $b$ in all 6 cells with $\kappa = 0$.
 - **P-C2 held.** $b^*_{\mathrm{acc}} \in [0.3, 3]$ in 23 of 24 cells with $\kappa \ge 0.5$ (96%). The exception is $T = 8$, $a_v = 2$, $\kappa = 0.5$ at $b^* = 0.25$.
-- **P-C3 held.** $b^*_{\mathrm{loss}} \ge b^*_{\mathrm{acc}}$ in all 30 cells with $\kappa > 0$. The loss-optimal scale is roughly 1.5 to 3 times the accuracy-optimal one, which is the dissociation seen at $\rho = 4$ in RESULTS 16.
+- **P-C3 held.** $b^*_{\mathrm{loss}} \ge b^*_{\mathrm{acc}}$ in all 30 cells with $\kappa > 0$. The loss-optimal scale is roughly 1.5 to 4 times the accuracy-optimal one, which is the dissociation seen at $\rho = 4$ in RESULTS 16.
 - **P-C4 held, narrowly.** At $b = 1$ the accuracy is within 0.01 of the maximum in 15 of 24 cells with $\kappa \ge 0.5$ (62.5%). It fails mainly at $\kappa = 3$ with $a_v = 1$ and for $\kappa = 0.5$ with $a_v = 2$, where the optimum is far from 1.
 
-**Shape.** $b^*_{\mathrm{acc}}$ grows with $\kappa$ (for $T = 8$, $a_v = 1$: 0.25, 0.38, 0.88, 1.62, 2.38 at $\kappa = 0.25, 0.5, 1, 2, 3$), falls as the value signal $a_v$ grows, and depends only weakly on $T$ between 8 and 48. Uniform pooling is accuracy-optimal only at $\kappa = 0$. The gain from the optimal scale over uniform pooling is small when $\kappa \le 0.5$ (at most 0.014 here) and large when $\kappa \ge 2$ (up to 0.30).
+**Shape.** $b^*_{\mathrm{acc}}$ grows with $\kappa$ (for $T = 8$, $a_v = 1$: 0.25, 0.38, 0.88, 1.62, 2.38 at $\kappa = 0.25, 0.5, 1, 2, 3$), falls as the value signal $a_v$ grows, and depends only weakly on $T$ between 8 and 48. Uniform pooling is accuracy-optimal only at $\kappa = 0$. The gain from the optimal scale over uniform pooling is small when $\kappa \le 0.5$ (at most 0.014 here) and large when $\kappa \ge 2$ (up to 0.29).
 
 **What this is and is not.** It is a numerical characterisation of Corollary 3.3, plus a first-order derivation ($d\,\mathrm{Acc}/db > 0$ at $b = 0$ iff $\kappa > 0$) that the table agrees with. It is not a closed form for $b^*$, and the second-order statement at $\kappa = 0$ (monotone decrease) is a numerical observation only. The limit model assumes $p_{\mathrm{val}} = 0$ and a direction independent of the test sequence; its use for trained models is the next test.
 
