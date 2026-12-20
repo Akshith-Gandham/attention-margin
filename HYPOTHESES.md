@@ -1283,3 +1283,38 @@ The table is computed by `scripts/concentration_table.py`: $T \in \{8, 24, 48\}$
 
 **Failure criteria.** If P-C5 fails, the three-scalar reduction is not an adequate description of trained models in this regime and no concentration claim about trained models is made. If P-C8 fails, no label-free rule is proposed. Both are reported in full either way.
 **Not predicted, reported.** Early-checkpoint results; the rule at $\rho = 1$ against uniform pooling; the position of the predicted and measured optima; the log-loss curves.
+
+### RESULTS 18 (2026-12-20): optimal concentration against trained models (AMENDMENT 28a; `results/ct_A.json`, `results/ct_B_*.json`, scored in `results/ct_scored.json`; raw runs at git 33672cf from worktree `wt_ctr`, scoring at 64df570 from worktree `wt_cts`, all dirty = false)
+Stage A: 40 fresh seeds (7000 to 7039) at $\rho \in \{1, 2, 4\}$. Stage B: 20 seeds (7100 to 7119) in each of four cells at $\rho = 2$ ($T = 8$, $T = 48$, $n = 24$, $n = 192$). All seeds kept; none failed. The scoring script was committed after AMENDMENT 28a and before any outcome was seen. Claims: 64 (`ct.*`), 743 in total, all verified. The 5,000-draw prediction noise and 10,000 test sequences per seed are within the stated tolerances.
+
+**Late checkpoint ($l = 1000$), medians over 40 seeds.**
+
+| $\rho$ | $\|p\|$ | $\cos(p, e_{\mathrm{key}})$ | MAE of accuracy curve, three-scalar form | Gain of label-free rule ($\|p\| = 0.94$) | Gain of validation-selected multiplier | Gain at multiplier predicted by theory | Gain at best test multiplier | Uniform pooling | Rule worsens log loss |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 8.16 | 0.12 | 0.0041 | +0.039 [0.035, 0.041] | +0.062 | +0.061 | +0.063 | +0.060 | 0/40 |
+| 2 | 7.77 | 0.52 | 0.0037 | +0.085 [0.078, 0.090] | +0.089 | +0.091 | +0.091 | +0.042 | 3/40 |
+| 4 | 3.70 | 0.88 | 0.0017 | +0.013 [0.010, 0.014] | +0.012 | +0.013 | +0.013 | −0.186 | 40/40 |
+
+Stage B, gain of the label-free rule over the late model: $T = 8$ +0.084, $T = 48$ +0.071, $n = 24$ +0.081, $n = 192$ +0.086 (validation-selected: +0.088, +0.081, +0.091, +0.085).
+
+**Scored against AMENDMENT 28a.**
+- **P-C5 held**: median curve error 0.0041, 0.0037, 0.0017 at $\rho = 1, 2, 4$ (threshold 0.010).
+- **P-C6 held**: limit form (no value component) 0.0050 at $\rho = 2$ (threshold 0.015), even though the median $p_{\mathrm{val}}$ is 0.24 at $\rho = 2$.
+- **P-C7 held**: the multiplier chosen by the three-scalar prediction gains +0.091, the same as the best multiplier on the test grid (+0.091).
+- **P-C8 held, both parts**: the rule gains +0.085 (interval excludes 0), 96% of the validation-selected gain (+0.089).
+- **P-C9 held**: at $\rho = 4$ the rule worsens log loss in 40/40 seeds.
+- **P-C10 held**: the rule's gain is at least 0.02 in 4 of 4 cells.
+
+**Reading.**
+- In this model, the accuracy curve of a trained attention vector over the temperature multiplier is predicted to within about 0.4 points by a three-number summary of the vector ($\|p\|$, key and value components). Together with RESULTS 17, this means the accuracy-optimal concentration of a trained vector is predicted by theory when the key alignment is known. The multiplier picked by theory and the best multiplier on the test grid agree at the median in every $\rho$ (grid positions $-13$, $-7$, $-4$).
+- A fixed logit scale from the data-free table ($\|p\| = 0.94$, no labels, no validation data) recovers 96% of the validation-selected gain at $\rho = 2$ and equals it at $\rho = 4$ and in all four Stage B cells to within 1 point. The late GD vector has $\|p\| \approx 8$ at $\rho \le 2$, so the rule works because the late vector is over-concentrated by about a factor of eight.
+- At $\rho = 1$ the key alignment is small ($\cos \approx 0.12$) and the optimum is nearly uniform pooling: the rule recovers 3.9 points but uniform pooling recovers 6.0. This matches the table, where $b^* \to 0$ as $\kappa \to 0$.
+- At $\rho = 4$ the same rule gains accuracy and worsens log loss in every seed, which the table anticipates ($b^*_{\mathrm{loss}}$ is 1.5 to 4 times $b^*_{\mathrm{acc}}$).
+
+**Limits.**
+- The theory input uses the planted key axis (oracle). The rule does not use it, but its constant was derived from the table's $\kappa$ range, which is partly the range observed here.
+- The result is for this synthetic model with a fixed value head and Gaussian tokens, full-batch GD at one learning rate, and a late checkpoint at 1,000 steps; it says nothing about transformers or real data.
+- The rule rescales only the norm; the direction is left unchanged and is still the main error (RESULTS 16: oracle direction +0.149).
+- The tie to previous results: validation-selected temperature, early stopping, L2 and fixed-norm training (RESULTS 16) reach the same accuracy; the rule is a cheaper, validation-free way to choose the scale in this model, not a better learner.
+
+**Disclosures.** One-seed smoke run (seed 9001) seen before registration. Worktrees `wt_ctr`, `wt_cts`.
