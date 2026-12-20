@@ -1260,3 +1260,26 @@ The table is computed by `scripts/concentration_table.py`: $T \in \{8, 24, 48\}$
 **What this is and is not.** It is a numerical characterisation of Corollary 3.3, plus a first-order derivation ($d\,\mathrm{Acc}/db > 0$ at $b = 0$ iff $\kappa > 0$) that the table agrees with. It is not a closed form for $b^*$, and the second-order statement at $\kappa = 0$ (monotone decrease) is a numerical observation only. The limit model assumes $p_{\mathrm{val}} = 0$ and a direction independent of the test sequence; its use for trained models is the next test.
 
 **Disclosures.** Worktree `wt_ct`. The label-symmetry slip in the three-scalar form was caught by the direct-evaluation unit test before the table was run.
+
+## AMENDMENT 28a (2026-12-20): optimal concentration against trained models (registered before the run)
+
+**Order of events.** RESULTS 17 (the data-free table) was computed first. A one-seed smoke run of the script below (seed 9001, $\rho = 2$, 20,000 Monte Carlo draws) was seen before this amendment; it only confirmed that the script runs and gave no input to the predictions. The label-free rule below takes its constant from RESULTS 17, not from any trained-model result.
+
+**Setup.** The OVER model of AMENDMENT 27 ($n = 48$, $T = 24$, $d = 96$, $a_v = a_k = \rho$, learning rate 2, float64), checkpoints $e = 5$ and $l = 1000$, 10,000 test and 4,000 validation sequences per seed. For each checkpoint $p$, the scalars $(\|p\|, p_{\mathrm{key}}, p_{\mathrm{val}})$ are read off and the accuracy and log-loss curves over the multipliers $\beta \in \{2^{k/2}: k = -16, \dots, 4\}$ are predicted two ways: from the three-scalar form (`exact_curves`) and from the limit form with $p_{\mathrm{val}} = 0$, $\kappa = a_k p_{\mathrm{key}} / \|p\|$, $b = \beta \|p\|$ (`limit_curves`). They are compared with the measured test curves. Predictions use $p_{\mathrm{key}}$, which needs knowledge of the planted key axis; they are an oracle plug-in check of the theory, not a method.
+
+**Label-free rule (fixed now).** Rescale the learned $p$ to norm $b_0 = 0.94$, the median of $b^*_{\mathrm{acc}}$ over the 24 cells with $\kappa \ge 0.5$ in RESULTS 17 (0.9375). It uses no labels, no validation data and no knowledge of $\rho$ or the key axis.
+
+**Seeds.** Stage A: 7000 to 7039 at $\rho \in \{1, 2, 4\}$. Stage B: 7100 to 7119 (20 seeds) at $\rho = 2$ for each of $T = 8$, $T = 48$, $n = 24$, $n = 192$ (others at base). No seed is added or dropped; failures are reported as misses. Run from a clean worktree at the commit containing this amendment.
+
+**Primary metric.** Median over seeds, with a 99% percentile bootstrap interval, of the paired test-accuracy gain of the rule over the late GD model ($\beta = 1$) at $\rho = 2$.
+
+**Predictions (probability in brackets), $l = 1000$ checkpoint.**
+- **P-C5.** The three-scalar prediction matches the measured accuracy curve: the per-seed mean absolute error over the 21 multipliers has median at most 0.010 at each of $\rho = 1, 2, 4$ [90%].
+- **P-C6.** The limit form ($p_{\mathrm{val}} = 0$) has median mean absolute error at most 0.015 at $\rho = 2$ [55%].
+- **P-C7.** At $\rho = 2$, the test accuracy at the multiplier chosen by the three-scalar prediction gains over $\beta = 1$ at least 80% of what the best multiplier on the test grid gains (medians) [80%].
+- **P-C8.** At $\rho = 2$, the label-free rule gains at least 0.04 over the late model with the 99% interval excluding 0 [65%]; and the median gain is at least half the median gain of the validation-selected multiplier [60%].
+- **P-C9.** At $\rho = 4$, the rule worsens log loss relative to the late model in at least 90% of seeds [85%].
+- **P-C10.** In Stage B, the rule's median accuracy gain is at least 0.02 in at least 3 of the 4 cells [60%].
+
+**Failure criteria.** If P-C5 fails, the three-scalar reduction is not an adequate description of trained models in this regime and no concentration claim about trained models is made. If P-C8 fails, no label-free rule is proposed. Both are reported in full either way.
+**Not predicted, reported.** Early-checkpoint results; the rule at $\rho = 1$ against uniform pooling; the position of the predicted and measured optima; the log-loss curves.
