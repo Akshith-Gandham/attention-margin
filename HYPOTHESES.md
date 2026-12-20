@@ -1192,3 +1192,42 @@ Share of pool-token variance along $w$: 0.0005 to 0.002. Foreign-target fraction
 **Not predicted, reported.** All cells of the arm table; norms; cosines to the key direction; top attention mass on test; late-checkpoint token recovery; feasibility counts of the planted Att-SVM; results at the 100,000-step checkpoint.
 
 **Limits fixed now.** Synthetic planted-token model, fixed value head, one learning rate, full-batch GD. The result is about this model and says nothing about transformers in general.
+
+### RESULTS 16 (2026-12-20): direction versus magnitude, confirmatory (AMENDMENT 27; `results/dm_confirm_A.json`, `results/dm_confirm_B_*.json`, scored in `results/dm_scored.json`; runs at git e23d5c6 from worktree `wt_dm`, dirty = false; scoring at 9d4b551 from worktree `wt_score`, dirty = false)
+Stage A: 40 fresh seeds (5000 to 5039) at $\rho \in \{1, 2, 4\}$, 100,000 steps, about 25 minutes on 3 workers. Stage B: 20 seeds (6000 to 6019) in each of nine cells at $\rho = 2$ (5,000 steps; the late checkpoint is still 1,000). All seeds were kept; none failed. Paired test accuracy differences are medians over seeds with 99% percentile bootstrap intervals, evaluated on 10,000 test sequences per seed. Claims: 123 (`dm.*`), 535 in total, all verified.
+
+**Stage A, factorial effects on test accuracy ($e = 5$, $l = 1000$).**
+
+| $\rho$ | Magnitude effect (LD-EM − LD-LM) | Direction effect (LD-EM − ED-EM) | Log loss improves with early norm | Median norm early / late | Oracle key at late norm vs LD-LM | Uniform pooling vs LD-LM |
+|---|---|---|---|---|---|---|
+| 1 | +0.027 [0.023, 0.030] | +0.000 | 40/40 | 1.36 / 8.13 | +0.062 | +0.060 |
+| 2 | +0.061 [0.056, 0.068] | −0.013 | 40/40 | 1.60 / 7.75 | +0.149 | +0.034 |
+| 4 | +0.008 [0.007, 0.009] | −0.003 | 0/40 | 1.87 / 3.72 | +0.012 | −0.188 |
+
+Accuracy rises when the early norm is restored in 40 of 40 seeds at every $\rho$.
+
+**Baselines at $\rho = 2$ (median paired accuracy gain over the late GD model).** Validation-selected temperature +0.087, validation-selected stopping +0.080, L2-regularised GD +0.086, fixed-norm GD +0.085, uniform pooling +0.034, oracle key direction at the late norm +0.149. The planted-token Att-SVM was feasible in 39 of 40 seeds.
+
+**Scored against AMENDMENT 27.**
+- **P-D1 held** (+0.061, interval excludes 0, threshold 0.03).
+- **P-D2 held** (magnitude minus direction effect +0.080, threshold 0.03).
+- **P-D3 held**: at $\rho = 4$ accuracy rises in 40/40 seeds and log loss worsens in 40/40.
+- **P-D4 held**: at $\rho = 2$ log loss improves in 40/40.
+- **P-D5 held**: the validation-selected temperature gains +0.087, at least 75% of the +0.061 rescaling effect.
+- **P-D6 held**: uniform pooling beats late GD by +0.060 and +0.034 at $\rho = 1, 2$.
+- **P-D7 held**: oracle key direction at the late norm gains +0.149.
+- **P-D8 missed, in the opposite direction**: the magnitude effect grows with $n$ (+0.042 at $n = 24$, +0.073 at $n = 96$, +0.078 at $n = 192$), where I expected it to shrink by 0.02.
+- **P-D9 missed**: with a weak key and strong value $(a_k, a_v) = (0.5, 2)$ the effect is +0.055, against +0.061 in stage A (difference 0.006).
+
+**Stage B cells.** Magnitude effect on accuracy, median [99% interval]: $T = 8$ +0.055; $T = 48$ +0.062; $d = 48$ (with $n = 24$) +0.057; $d = 192$ (with $n = 96$) +0.065; strong key and weak value $(2, 0.5)$ +0.013 (accuracies near chance, 0.52 to 0.54). The direction effect is between −0.022 and +0.013 in every cell. Log loss improves with the early norm in all seeds of every cell except $n = 192$ (95%).
+
+**Reading.**
+- In this model, at $\rho \le 2$, the late GD attention vector is far more concentrated than is good for held-out accuracy and log loss (norm about 8 against 1.4 to 1.6 early), and part of the shortfall is recovered by shrinking the norm without changing the direction. The direction itself does not improve between step 5 and step 1,000 (cosine to the key axis 0.61 at step 5, 0.55 at step 1,000 at $\rho = 2$), so in this model the degradation over training does not come from the direction becoming worse by much, and it is not a failure to find the planted token by a better direction either.
+- The oracle direction at the same late norm is +0.149 above the late model, so most of the gap to the best possible accuracy at $\rho = 2$ is direction error, which no choice of scale removes. Magnitude is the recoverable part.
+- The simple remedies (validation temperature, early stopping, L2, fixed norm) recover or exceed the rescaling gain, so the effect is not specific to my intervention. They also do not say that attention is learning a good selector.
+- At $\rho = 4$ rescaling to the early norm raises accuracy by 0.8 points but worsens log loss in every seed: the accuracy-optimal and the log-loss-optimal concentrations differ.
+- The effect is not specific to $\rho = 2$, but it is a two-sided story at $\rho = 1$: uniform pooling is better than the late GD model by 6 points, so the attention model's problem there is that it is worse than no attention.
+
+**Not shown.** Nothing here says why the signal is weak, or that low signal-to-noise causes the failure; the intervention changes concentration only. The checkpoints (5 and 1,000) were chosen after exploratory inspection; stage A is a fresh-seed test of that choice, not of every checkpoint pair. The early direction at step 5 is close to a one-step estimator, and I have not tested other early checkpoints. The stage B cells use 5,000 steps and 20 seeds each, and each cell changes one factor from the base only approximately, because $n$ and $d$ move together in two cells.
+
+**Disclosures.** The exploratory reproduction on seeds 1000 to 1019 (`results/dm_exploratory_repro.json`, same code at e23d5c6) is not confirmatory. A smoke run on seed 9000 was seen. Worktrees `wt_dm` and `wt_score` were created for these runs. I wrote outputs to an ignored log directory during the run and copied them into `results/` afterward, so manifests stay clean. The main working tree has other uncommitted files, so scoring was run from a clean worktree.
