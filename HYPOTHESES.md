@@ -1338,3 +1338,37 @@ Stage B, gain of the label-free rule over the late model: $T = 8$ +0.084, $T = 4
 **Outcome rules.** If P-P1 fails in either cell, the claim of agreement within about 1% is withdrawn and the boundary is described by the measured errors with their intervals. All six fits are reported with their intervals, whatever they show; no scan is dropped; a scan that does not bracket 0 and 1 in feasible fraction is reported as such. The estimator is not changed after seeing results.
 
 **Limits fixed now.** Gaussian tokens, one query, $a_v = a_k = \rho$, two cells, three dimensions, 6 scans. A pass says the formula is accurate in these cells at these sizes, not that it holds in general.
+
+## AMENDMENT 30 (2026-12-20): order-book study with an unconditional label, full-sample attention diagnostics and microstructure baselines (registered before the scored run)
+
+**Why.** An audit (docs/AUDIT_2.md) found that the Stage 2C pipeline (a) drops windows whose future mid-price does not move, so it predicts direction conditional on a move, with a retained fraction that falls from 41% at 16 messages to 97% at 8,192 and differs by ticker (13.6% for INTC at 16); (b) takes the attention-mass statistic from the first 20,000 test windows (one day, three tickers) and reuses it for every regime; (c) uses 5-minute bootstrap blocks at horizons that span 3 to 78 minutes; and (d) has no queue-imbalance, microprice or order-flow baselines and a tuning grid with chosen values at its edge. This study corrects those.
+
+**Data and honesty about test days.** The same cached snapshots (`cache/stage2c`; Nasdaq ITCH, AAPL, MSFT, INTC, AMZN, GOOGL; top five levels per side; one snapshot per 8 book-changing messages; window of 32 snapshots; window step 8). Dev: 2019-01-30 (train) and 2019-03-27 (validation). Test: 2019-07-30, 2019-08-30, 2019-10-30, 2019-12-30, 2020-01-30. **All five test days were inspected before** (a market-making P&L study, a smoke run and the scored Stage 2C run). No unseen day is on disk. Results here are therefore exploratory with respect to selection and are not confirmatory; the protocol is written so that new days could be substituted unchanged. Fetching new days (several GB each) is not done without the user's go-ahead.
+
+**Label and horizons.** Three classes at horizons $h \in \{16, 128, 1024, 8192\}$ messages: down, flat, up, from the sign of $\mathrm{mid}_{t+h} - \mathrm{mid}_t$ (flat if it is exactly zero). The same windows are used for all arms; the fraction of windows with a move is reported per horizon, per ticker and per day. For continuity with Stage 2C, direction accuracy conditional on a move is also reported (up versus down logit).
+
+**Arms (same tuning budget: 3 learning rates × 2 weight decays, 2 seeds, epoch cap 25 with patience 3, chosen on the validation day by 3-class cross-entropy; tuned once; refit on both dev days with the median chosen epochs, 5 seeds).**
+- C0: class prior.
+- QI: logistic on top-level queue imbalance and spread (last snapshot). MP: logistic on microprice offset and spread. QIS: logistic on four such features. OFI: QIS plus order-flow imbalance of the top level computed from consecutive snapshots (over the last 1, 4, 16 and 32 snapshots); this is an approximation to message-level OFI, computed on snapshots 8 messages apart.
+- L1: logistic on the full last snapshot plus the five derived features. L2: one-hidden-layer MLP (64) on the same.
+- EW: logistic on the last snapshot plus exponentially weighted averages (half-lives 4 and 16 snapshots). H2: MLP on the last snapshot and the window mean. F: MLP on the flattened window.
+- AC: attention over window positions with content logits $x_t^\top p$ (pooled vector concatenated with the last snapshot, then MLP); AP: learned position logits only; AB: both. These are the incremental-information models: each contains the last snapshot as input, so a gain over L2 is information from history.
+No post-hoc temperature arm is included (the temperature question is studied in the synthetic model).
+
+**Attention diagnostics.** For AC, AP and AB, computed over all test windows (every window of every ticker-day), per ticker-day and per horizon: normalised entropy, mass on the last four positions, mean weight per position. Seeds are averaged. Uniform attention has entropy 1 and last-four mass 0.125.
+
+**Uncertainty.** The unit is the ticker-day (25 clusters). Cluster bootstrap, 99%, 10,000 resamples, of the ratio of summed loss to count, for paired differences against C0 and against L2. Overlapping windows within a cluster are not independent; the clusters are the conservative unit. No claim of trading profitability is made from any number here.
+
+**Primary metric.** Pooled test 3-class cross-entropy difference (arm minus L2) with the 99% cluster interval, by horizon.
+
+**Predictions (probability in brackets).**
+- **P-L1.** L2 beats C0 at $h = 16$ by at least 0.05 nats pooled over the three tight tickers, with the 99% interval excluding 0 [85%].
+- **P-L2.** History adds no information: at $h \in \{16, 128\}$, no arm among EW, H2, F, AC, AP, AB beats L2 by more than 0.005 nats with its 99% interval excluding 0 [55%].
+- **P-L3.** At $h = 16$, QIS recovers at least 70% of L1's gain over C0, pooled [60%].
+- **P-L4.** At $h = 16$, AB's mass on the last four positions is at least 0.20 in at least 20 of the 25 ticker-days [55%].
+- **P-L5.** At $h = 16$, the best arm's gain over C0 is larger in the tight tickers than in the wide ones (AMZN, GOOGL) [80%].
+- **P-L6.** L2's gain over C0 is larger at $h = 16$ than at $h = 1024$ [80%].
+
+**Failure criteria.** If P-L1 fails, I report that the unconditional label shows no short-horizon signal over the prior in this feature set and do not argue about history. If P-L2 fails, I report which arm gains, by how much, and with the caveat that all test days were inspected before.
+**Not predicted, reported.** All arms at all horizons; retained-move fractions; the per-ticker-day attention table; direction accuracy conditional on a move.
+**Limits.** Seven days, five tickers, 2019 to 2020, 2-day dev, windows overlap, snapshot OFI is an approximation, no trading simulation, no transaction costs.
