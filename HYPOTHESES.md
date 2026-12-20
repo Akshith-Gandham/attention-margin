@@ -1010,3 +1010,37 @@ Both conditions use k = 64, M1 and M2 only, the grid, seeds, early stopping and 
 - Whatever the outcome, a mechanism claim needs one confirmation on the test split of the confirmatory cells of AMENDMENT 21 (E1|sst2, E2|sst2, E2|tfn) under a further amendment. Note that those cells are not the ones with the largest effect (E1|fpb and E1|tfn are non-confirmatory), which limits what can be confirmed.
 
 **Limits.** A single linear direction $w$ is removed or decoupled; sentiment may be carried by other directions, so ORTH is a partial control. Dev tuning and dev scoring use the same split (equal for both arms), so levels are optimistic. The reference gaps come from a different run (RESULTS 12, git e9e2353), so a small difference between runs cannot be excluded beyond the shared seeds. Run time is not timed; my guess is about 2 hours on 3 workers, dominated by the two SST-2 jobs, and I have not measured it. Nothing from the test split is read.
+
+### AMENDMENT 25 (2026-12-20, before any code or run for it): can the squared-loss trap of RESULTS 11 be removed by changing the optimiser or the preconditioner? (Stage 4 JEPA-SVM, step 1)
+**Why.** RESULTS 11 found that gradient descent on the dual loss $D$ reproduced every predicted limit object, while on the squared loss $L$ it trapped on a wrong token in 23% of off-centre K-c runs (14 of 30 passed) and on the obtuse instance at step sizes of 0.3 and above. The Fisher identity $\nabla L = \Sigma_p \nabla D$ (with $\Sigma_p$ the covariance of the tokens under the softmax weights) predicts that the trap is a vanishing-preconditioner effect: near a saturated wrong vertex $\Sigma_p$ is exponentially small, so $L$ stalls while $\nabla D = m(p) - y$ stays order one. This amendment tests whether two practical changes remove the trap on the same instances. The headline would be practical only if one of them does.
+
+**Seen.** `docs/HANDOFF_COMBOS.md` contains pilot numbers from another session (see AMENDMENT 23); I have not read its code. I have not run Adam or any natural-gradient step on these instances. I know from the algebra that in the K-checks the keys equal the values, so $\nabla D = m(p) - y$ exactly and a natural step with $\Sigma_p^{-1}$ on $L$ is $D$ up to damping. So the natural-gradient arm below is a numerical check of the identity and of how much damping the identity tolerates, not a new method. The practical question is the case where values differ from keys (J5), which this amendment does not cover.
+
+**Arms (K-b, K-c and K-d instances, seeds, starts, step budget 200,000, pass criteria and thresholds exactly as in AMENDMENT 23 and RESULTS 11; nothing about the scoring changes).**
+- **L** and **D**: plain gradient descent as in RESULTS 11, rerun here with the wider grid below so that every arm has the same tuning effort (24 configurations).
+- **A-L (Adam on $L$):** Adam with the usual defaults ($\beta_1 = 0.9$, $\beta_2 = 0.999$, $\epsilon = 10^{-8}$).
+- **N-L (damped natural step on $L$):** $p \leftarrow p - \eta\,(\Sigma_p + \lambda I)^{-1} \nabla L$.
+
+**Tuning (10 tuning instances, seeds 100 to 109, as in AMENDMENT 23; pick the highest pass count, then the smaller step).**
+- L and D: 24 log-spaced step sizes in [0.01, 30].
+- A-L: 24 log-spaced step sizes in [0.001, 3].
+- N-L: 6 step sizes {0.1, 0.3, 1, 3, 10, 30} times 4 damping values $\lambda \in \{10^{-2}, 10^{-4}, 10^{-6}, 10^{-8}\}$.
+The configuration is chosen per (arm, check, start) and applied unchanged to the scored instances. For N-L the chosen $\lambda$ is reported, and the pass count at each fixed $\lambda$ (with its best step size on the tuning instances) is also reported.
+
+**Script and files.** `scripts/49_jepa_fixes.py` (new, written after this amendment) writes `results/stage4_jepa_fix.json`; run from a clean worktree; `results/stage4_jepa_k.json` is the reference for RESULTS 11. The wall time is not measured; my guess is a few hours on one process, mostly from the larger tuning grids.
+
+**Predictions, set now (probability in brackets). Primary quantity: K-c, $n = 1$, off-centre start, instances passing out of 30 (RESULTS 11: $D$ 30, $L$ 14).**
+- **P-F1 (Adam).** A-L passes at least 22 of 30 [50%] and at most 29 of 30 [65%], that is, it reduces the trap but does not match $D$.
+- **P-F2 (natural step).** N-L at its tuned configuration passes at least 29 of 30 [55%]. With $\lambda = 10^{-2}$ fixed, N-L passes at most 20 of 30 [60%], because damping above the size of $\Sigma_p$ near saturation leaves the step nearly proportional to $\nabla L$ again.
+- **P-F3 (ranking).** On this quantity, $D \ge$ N-L $\ge$ A-L $>$ $L$ in pass counts, ties allowed [45%].
+- **P-F4 (interior target, K-b from the off-centre start, of 50).** N-L passes at least 45 [50%]; A-L passes at least 36 [50%] (RESULTS 11: $L$ 26, $D$ 48).
+- **P-F5 (obtuse instance).** N-L reaches cos above 0.999 at every step size in {0.1, 0.3, 1, 3, 10, 30} at its tuned $\lambda$ [50%]; A-L does so at every step size in its own grid [35%].
+
+**Kill rule.** If neither A-L nor N-L passes at least 22 of 30 on the primary quantity, the claim "an optimiser or preconditioner change removes the trap" is dropped, and what remains is the characterisation of the trap itself (RESULTS 11). If $D$ passes fewer than 28 of 30 here, the rerun conflicts with RESULTS 11 and I will report both before reading anything else. If the best arm reaches 29 or more, the practical statement is limited to: for keys equal to values, minimising $D$ (equivalently, the natural step) removes the squared-loss trap on these instances.
+
+**What each outcome means for the project.**
+- N-L at 29 or more with A-L below it: the trap is a preconditioner effect, as the identity says, and the next step (J5) asks whether the same holds when values differ from keys, where $D$ is unavailable and the damped step needs the cross-covariance of values and keys.
+- A-L at 29 or more: a standard optimiser already removes the trap, the trap is a statement about plain gradient descent, and the practical value is smaller.
+- Both fail the kill rule: the trap is not simply a conditioning problem on these instances, and I stop the fix line.
+
+**Limits.** Synthetic Gaussian tokens with keys equal to values and exact noiseless targets (J4 and J5 not run); $d = 4$ for K-b and $d \le 8$ elsewhere, so nothing is shown about large dimension or learned encoders; one family of instances; plain Adam defaults only; and the K-b misses of RESULTS 11 included a slow-convergence effect near the hull boundary that is a budget issue, not a trap. Prior-art status is as in `docs/PRIOR_ART_STAGE4.md`; no novelty claim. Nothing here is a statement about real JEPA training.
