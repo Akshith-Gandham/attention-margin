@@ -1106,3 +1106,31 @@ Synthetic Gaussian instances with keys equal to values, exact targets, plain num
 **Limits.** Linear values only, known $V$ in J5a, $n = 1$ (the regime where RESULTS 13 found a trap; $n = 20$ had none), $d = 4$, synthetic Gaussian tokens, noiseless exact targets, one planted-vertex family. Nothing here concerns noisy targets (J4), multi-head attention, or non-linear value networks. The J5b design cannot identify the selected token, so it is descriptive. No novelty claim (`docs/PRIOR_ART_STAGE4.md`).
 
 **AMENDMENT 26a (2026-12-20, before the scored run): details and what was seen.** (1) One matrix $V$ per $\kappa$ is used for all instances: $Q$ is the orthogonal factor of a QR decomposition of a standard-normal matrix with seed 777, and $\sigma$ is log-spaced from 1 to $1/\kappa$. (2) J5b has no pass criterion, so its step size is chosen on the 10 tuning instances by the lowest median final loss (ties: smaller step, then larger $\lambda$ for N-L). (3) The key-space target for the off-centre start is $x_o$; the start and tuning protocol are otherwise as AMENDMENT 25. (4) `--selftest` of `scripts/50_jepa_values.py` passes: with $V = I$ its L, DV, N and A steps equal script 49's L, D, N and A steps (max abs difference 0.0 after 300 steps). (5) A 300-step smoke run of the full pipeline was seen before the scored run (not scored; 40 units). It showed that J5b reaches a median final loss of about zero within 300 steps (with $V$ free and $n = 1$ the loss is trivially fit) and that the planted token is not on top in 80 to 97% of instances in J5b; this confirms that J5b cannot identify the selected token and is descriptive only. J5a numbers at 300 steps are not informative and are not used. (6) Run on 3 worker processes alongside the AMENDMENT 24 run.
+
+### RESULTS 14 (2026-12-20): J5, does the preconditioner fix survive linear values? (AMENDMENTS 26, 26a; `results/stage4_jepa_values.json`, git 6972fae, dirty = false, 40 units, 857 s on 3 workers)
+Synthetic $n = 1$ instances, $v_t = V x_t$, $d = 4$, 200,000 steps, configuration chosen on 10 tuning instances (24 configurations per arm), 30 scored instances. A 300-step smoke run was seen before (AMENDMENT 26a). Pass = cosine of $p$ to the key-space Att-SVM direction at least 0.95; the trap fraction is the share of instances whose final top token is not the planted one. N-L is shown at the damping chosen on tuning.
+
+| J5a, off-centre start | $L$ | A-L | N-L (tuned $\lambda$) | DV (oracle) |
+|---|---|---|---|---|
+| $\kappa = 3$ pass of 30 | 8 | 18 | 16 ($10^{-2}$) | 2 |
+| $\kappa = 3$ trap fraction | 0.30 | 0.03 | 0.03 | 0.00 |
+| $\kappa = 30$ pass of 30 | 6 | 11 | 6 ($10^{-4}$) | 1 |
+| $\kappa = 30$ trap fraction | 0.30 | 0.13 | 0.07 | 0.00 |
+
+N-L passes at fixed $\lambda = 10^{-2}$ / $10^{-4}$ / $10^{-6}$ / $10^{-8}$: 16 / 12 / 5 / 4 at $\kappa = 3$ and 10 / 6 / 4 / 2 at $\kappa = 30$. From $p = 0$: $\kappa = 3$ $L$ 26, A-L 19, N-L 27, DV 8; $\kappa = 30$ $L$ 20, A-L 19, N-L 16, DV 0.
+
+**Scored against AMENDMENT 26.**
+- **P-J1 (trap persists with $V \ne I$).** **Held**: $L$ passes 8 and 6 of 30, both at most 20.
+- **P-J2 (N-L passes at least 27 for both $\kappa$).** **Missed**: 16 and 6.
+- **P-J3 (A-L at most 22 for both).** **Held**: 18 and 11.
+- **P-J4 (N-L within 3 of DV).** **Missed**: 16 against 2, and 6 against 1.
+- **P-J5 (N-L at $\kappa = 30$ at least as many as at $\kappa = 3$ minus 2).** **Missed**: 6 against 16.
+- **Kill rule.** **Fires**: N-L passes at most 20 of 30 for both $\kappa$. Under the registered rule, the claim that a Fisher-damped step removes the trap for non-identity values is dropped, and the fix line stops at RESULTS 13.
+
+**What the registered criterion hides (post hoc, descriptive).** The pass criterion measures the direction of $p$ against the Att-SVM direction, and it is a poor measure of a trap here. DV, the oracle step, has a trap fraction of 0.00 at both $\kappa$ and a median pooled-key error $\|m_x - x_o\|$ of 0.001 and 0.006, yet passes 2 and 1 of 30; its chosen step size (0.01) is the smallest of its grid. N-L at $\kappa = 3$ has a trap fraction of 0.03 against 0.30 for $L$, and A-L has 0.03 and 0.13. By trap fraction, all three alternatives to $L$ reduce traps, with DV the cleanest and N-L better than $L$ at both $\kappa$ (0.03 and 0.07 against 0.30). I read this as: with $V \ne I$ the natural step can drive the loss to a small value without $p$ growing toward the Att-SVM direction, so a direction criterion counts it as a failure. I did not test that reading, and the registered verdict stays "missed" and "kill rule fires". Because DV and N-L were tuned on the pass count, which they score low on, their tuned configurations are poor choices under the trap criterion; a rerun that tunes on the trap fraction would need a new amendment.
+
+**J5b (exploratory).** With $V$ learned from $V_0 = I$ the final loss is about zero in every arm (so the loss does not identify the selected token), and the planted token is on top in at most 7 of 30 instances in any arm. Nothing is concluded.
+
+**Limits.** Linear known $V$, $n = 1$, $d = 4$, synthetic tokens, one planted-vertex family, direction criterion as registered. Nothing about noisy targets (J4) or learned encoders.
+
+**Disclosures.** Worktree `wt_val` was created for this run at commit 6972fae; the run shared the machine with the AMENDMENT 24 run. Claims added: 52 (`s4.vals.*`).
