@@ -1134,3 +1134,29 @@ N-L passes at fixed $\lambda = 10^{-2}$ / $10^{-4}$ / $10^{-6}$ / $10^{-8}$: 16 
 **Limits.** Linear known $V$, $n = 1$, $d = 4$, synthetic tokens, one planted-vertex family, direction criterion as registered. Nothing about noisy targets (J4) or learned encoders.
 
 **Disclosures.** Worktree `wt_val` was created for this run at commit 6972fae; the run shared the machine with the AMENDMENT 24 run. Claims added: 68 (`s4.vals.*`).
+
+### RESULTS 15 (2026-12-20): decoupling controls ORTH and SHUFW (AMENDMENT 24; `results/stage4_decouple_dev.json`, git a3a9689, dirty = false, 10 jobs, 8,812 s on 4 workers)
+Dev split only. Gap = M1 − M2 dev log loss (negative: attention worse than mean pooling), $k = 64$ pool distractors, same seeds as the RESULTS 12 diagnostic. $\Delta$ = gap(condition) − RESULTS 12 pool gap in the same cell. No full smoke run was made before the scored run (the transforms were checked on a small sample: ORTH leaves $w \cdot x \approx 10^{-7}$, SHUFW std 0.73 against the pool's 0.75).
+
+| Cell | Pool gap (R12) | ORTH gap | $\Delta_{\mathrm{ORTH}}$ | SHUFW gap | $\Delta_{\mathrm{SHUFW}}$ |
+|---|---|---|---|---|---|
+| E1 sst2 | −0.0385 | −0.1035 | −0.065 | −0.0506 | −0.012 |
+| E1 fpb | −0.1149 | −0.1060 | +0.009 | −0.1039 | +0.011 |
+| E1 tfn | −0.0631 | −0.0483 | +0.015 | −0.0649 | −0.002 |
+| E2 fpb | +0.0036 | −0.0005 | −0.004 | +0.0001 | −0.003 |
+| E2 tfn | −0.0037 | −0.0168 | −0.013 | −0.0097 | −0.006 |
+
+Share of pool-token variance along $w$: 0.0005 to 0.002. Foreign-target fraction: 0.00 to 0.01 under ORTH, 0.60 to 0.78 under SHUFW. The 99% bootstrap intervals for the gaps are in the JSON and claims; the E1 intervals exclude 0 in all six E1 jobs, the E2 intervals include 0 in all four.
+
+**Scored against AMENDMENT 24.**
+- **P-Y1 (ORTH recovers more than 0.03 in at least 2 of 3 E1 cells).** **Missed**: 0 of 3 ($+0.009$, $+0.015$, $-0.065$).
+- **P-Y2 (marginal versus coupling, SHUFW in the E1 cells).** **Marginal reading holds**: $|\Delta_{\mathrm{SHUFW}}| \le 0.03$ in 3 of 3. This is weak evidence, since ORTH did not change the loss either, so nothing about $w$ moved the gap.
+- **P-Y3 (E2 sanity, at most 0.03 in at least 3 of 4).** **Held**: 4 of 4 (largest 0.013).
+
+**Reading under the registered table.** P-Y1 failed, so the loss does not come from the sentiment direction as measured by $w$, and neither H-conf nor H-sel is supported by this control. The pre-registered "P-Y1 holds and marginal holds" row does not apply. The earlier RESULTS 12 P-X1 H-conf pass (G-cov distractors separable from real tokens) stays a separability observation, not a confirmation.
+
+**One unexplained cell.** E1 sst2 ORTH is 0.065 worse than the pool gap, the opposite of the predicted direction. I have not tested why. One candidate: the ridge direction $w$ on SST-2 carries more of the useful signal in the mean-pool baseline than in the attention model, so removing it from distractors helps M2 more. This is a guess, not a result.
+
+**Limits.** Dev split only, no test scoring. Single seed per cell. $w$ is a linear direction; non-linear sentiment structure in the pool is not removed. E1|fpb and E1|tfn are non-confirmatory cells (AMENDMENT 21).
+
+**Disclosures.** Worktree `wt_dec` at a3a9689 (with junctions to `data` and `cache`). Script 48 imports script 46 by `importlib`. The run shared the machine with the script 49 and 50 runs. Claims added: 50 (`s4.decouple.*`), 412 in total, all verified with `verify_claims.py --strict`.
