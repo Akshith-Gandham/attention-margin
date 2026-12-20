@@ -1380,3 +1380,44 @@ The dev stage of AMENDMENT 30 finished (`results/order_book_dev.json`, git 2d4e6
 - **P-L7.** At $h = 16$ and $h = 128$, at least 70% of the loss gain of AB over L2 (pooled test) comes from the move term rather than the direction term [65%].
 - **P-L8.** The direction term alone (conditional on a move) shows a gain of AB over L2 of less than 0.01 nats at $h = 16$ [55%].
 All predictions of AMENDMENT 30 stand; P-L2 was written before the dev results and now looks likely to fail on the move term, which is the registered failure path. The test run starts from the commit containing this amendment.
+
+### RESULTS 19 (2026-12-20): order-book study (AMENDMENTS 30, 30a; `results/order_book_dev.json` at git 2d4e62c, `results/order_book_test.json` at 5fa7a39 from worktree `wt_ob2`, scored in `results/order_book_scored.json` at 0dc5098 from worktree `wt_obs`; all dirty = false)
+Dev: 576 fits (2,613 s). Test: 240 fits (1,016 s), every arm scored once with the dev-chosen configuration, 5 seeds averaged, 5 test days × 5 tickers = 25 clusters. **All five test days had been inspected before, so everything here is exploratory with respect to selection.** A smoke run of the scoring path on 1,500 windows per ticker-day of the test days (with its prediction outcomes) was seen before the scored run. Claims: 798 (`ob.*`), 1,541 in total, all verified.
+
+**Label and retention.** Fraction of test windows with a mid-price move: 42.8% at $h = 16$, 78.2% at 128, 93.0% at 1,024, 97.5% at 8,192; at $h = 16$ per ticker AAPL 62.6%, MSFT 38.7%, INTC 14.5%, AMZN 65.4%, GOOGL 42.4%. So the earlier conditional-direction pipeline kept 43% of windows at the shortest horizon and 15% of INTC's.
+
+**Test cross-entropy minus the class prior (nats, pooled over 25 ticker-days, 99% cluster interval); negative is better.**
+
+| $h$ | Prior CE | QIS (queue imbalance, microprice, spread) | L2 (last-snapshot MLP) | H2 (last + window mean) | AP (position attention) | AB (content + position) |
+|---|---|---|---|---|---|---|
+| 16 | 0.984 | −0.047 | −0.068 [−0.104, −0.032] | −0.106 | −0.107 | −0.113 [−0.161, −0.072] |
+| 128 | 1.067 | −0.023 | −0.061 [−0.100, −0.031] | −0.072 | −0.072 | −0.072 |
+| 1024 | 0.899 | −0.004 | −0.018 [−0.040, −0.002] | +0.004 | +0.004 | −0.009 |
+| 8192 | 0.793 | −0.001 | +0.007 | +0.015 | +0.016 | +0.012 |
+
+Against L2 (negative = history helps): at $h = 16$, AB −0.046 [−0.094, −0.005], AP −0.039, H2 −0.039, AC −0.038; at $h = 128$, AB −0.012 [−0.030, +0.002], AC −0.014 [−0.030, −0.001]; at $h = 1024$ every history arm is worse than L2 (AB +0.009, AP +0.022, H2 +0.023); at $h = 8192$ none helps.
+
+**Scored against AMENDMENT 30 and 30a.**
+- **P-L1 held**: L2 beats the prior by 0.091 nats pooled over the tight tickers at $h = 16$ (interval excludes 0).
+- **P-L2 missed**: history adds information at $h = 16$ and 128. At $h = 16$ AB, AP, AC and H2 beat L2 by 0.038 to 0.046 nats with 99% intervals excluding 0.
+- **P-L3 held**: QIS gains 0.047 against 0.034 for L1 (the 25-feature logistic overfits, so L1 is worse than QIS).
+- **P-L4 held**: AB's mass on the last four positions is at least 0.20 in 22 of 25 ticker-days at $h = 16$ (median 0.28; uniform would be 0.125; median normalised entropy 0.59).
+- **P-L5 held**: best-arm gain over the prior at $h = 16$ is 0.14 in the tight tickers and 0.04 in the wide ones.
+- **P-L6 held**: L2's gain is 0.068 at $h = 16$ and 0.018 at $h = 1024$.
+- **P-L7 held**: the move term accounts for 85% of AB's gain over L2 at $h = 16$ and 100% at $h = 128$.
+- **P-L8 held**: the direction term gains 0.0068 [0.003, 0.011] at $h = 16$, below the 0.01 threshold, but its interval excludes 0.
+
+**Reading.**
+- History carries information about whether the price will move at all (recent activity), on top of the last snapshot. This is most of the gain. It is small for direction: direction accuracy given a move is 61.4% for L2 and 62.7% for AB at $h = 16$.
+- The attention content is not what matters. Position-only attention (AP, learned fixed weights over time) and a plain window mean (H2) match content-plus-position attention within the intervals. AC (content only) has median last-four mass 0.146 and low entropy (0.49): it concentrates on a few positions that are not the latest. The earlier reading "attention stays uniform near 0.125" was an artefact of the 20,000-window subsample; with all windows the position-aware model puts 0.28 on the last four.
+- Simple microstructure baselines get part of the way. In the wide tickers (AMZN, GOOGL) QIS, OFI and MP are worse than the class prior at $h = 16$ (+0.027 to +0.033).
+- At $h \ge 1024$ the history models overfit and L2 is about equal to the prior at 8,192.
+
+**Limits.**
+- Five days, five tickers, one 2019 to 2020 sample; all test days inspected before; 25 clusters give wide intervals (the AB gain over L2 at $h = 16$ has a lower bound of −0.094 and upper bound of −0.005).
+- Windows within a cluster overlap by 75% and are not independent.
+- The OFI features are computed from snapshots 8 messages apart, not from messages.
+- Chosen learning rates sit at the top of the grid for several arms, so some are under-tuned.
+- Cross-entropy and accuracy differences are not profits; no costs or trading are modelled.
+
+**Disclosures.** Worktrees `wt_ob`, `wt_ob2`, `wt_obs`. The dev stage ran at 2d4e62c and the test stage at the later commit that added the move/direction decomposition (AMENDMENT 30a); the dev code path is unchanged. The 8,192-message horizon spans up to 78 minutes in the wide tickers, so clusters of one ticker-day remain the independent unit.
