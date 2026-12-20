@@ -1133,4 +1133,4 @@ N-L passes at fixed $\lambda = 10^{-2}$ / $10^{-4}$ / $10^{-6}$ / $10^{-8}$: 16 
 
 **Limits.** Linear known $V$, $n = 1$, $d = 4$, synthetic tokens, one planted-vertex family, direction criterion as registered. Nothing about noisy targets (J4) or learned encoders.
 
-**Disclosures.** Worktree `wt_val` was created for this run at commit 6972fae; the run shared the machine with the AMENDMENT 24 run. Claims added: 52 (`s4.vals.*`).
+**Disclosures.** Worktree `wt_val` was created for this run at commit 6972fae; the run shared the machine with the AMENDMENT 24 run. Claims added: 68 (`s4.vals.*`).
