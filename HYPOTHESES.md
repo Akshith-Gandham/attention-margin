@@ -1285,7 +1285,7 @@ The table is computed by `scripts/concentration_table.py`: $T \in \{8, 24, 48\}$
 **Not predicted, reported.** Early-checkpoint results; the rule at $\rho = 1$ against uniform pooling; the position of the predicted and measured optima; the log-loss curves.
 
 ### RESULTS 18 (2026-12-20): optimal concentration against trained models (AMENDMENT 28a; `results/ct_A.json`, `results/ct_B_*.json`, scored in `results/ct_scored.json`; raw runs at git 33672cf from worktree `wt_ctr`, scoring at 64df570 from worktree `wt_cts`, all dirty = false)
-Stage A: 40 fresh seeds (7000 to 7039) at $\rho \in \{1, 2, 4\}$. Stage B: 20 seeds (7100 to 7119) in each of four cells at $\rho = 2$ ($T = 8$, $T = 48$, $n = 24$, $n = 192$). All seeds kept; none failed. The scoring script was committed after AMENDMENT 28a and before any outcome was seen. Claims: 64 (`ct.*`), 743 in total, all verified. The 5,000-draw prediction noise and 10,000 test sequences per seed are within the stated tolerances.
+Stage A: 40 fresh seeds (7000 to 7039) at $\rho \in \{1, 2, 4\}$. Stage B: 20 seeds (7100 to 7119) in each of four cells at $\rho = 2$ ($T = 8$, $T = 48$, $n = 24$, $n = 192$). All seeds kept; none failed. The scoring script was committed after AMENDMENT 28a and before any outcome was seen. Claims: 64 (`ct.*`), 743 in total, all verified.
 
 **Late checkpoint ($l = 1000$), medians over 40 seeds.**
 
@@ -1307,7 +1307,7 @@ Stage B, gain of the label-free rule over the late model: $T = 8$ +0.084, $T = 4
 
 **Reading.**
 - In this model, the accuracy curve of a trained attention vector over the temperature multiplier is predicted to within about 0.4 points by a three-number summary of the vector ($\|p\|$, key and value components). Together with RESULTS 17, this means the accuracy-optimal concentration of a trained vector is predicted by theory when the key alignment is known. The multiplier picked by theory and the best multiplier on the test grid agree at the median in every $\rho$ (grid positions $-13$, $-7$, $-4$).
-- A fixed logit scale from the data-free table ($\|p\| = 0.94$, no labels, no validation data) recovers 96% of the validation-selected gain at $\rho = 2$ and equals it at $\rho = 4$ and in all four Stage B cells to within 1 point. The late GD vector has $\|p\| \approx 8$ at $\rho \le 2$, so the rule works because the late vector is over-concentrated by about a factor of eight.
+- A fixed logit scale from the data-free table ($\|p\| = 0.94$, no labels, no validation data) recovers 96% of the validation-selected gain at $\rho = 2$ and equals it at $\rho = 4$ and in all four Stage B cells to within about 1 point (the largest gap is 1.05 points, at $n = 24$). The late GD vector has $\|p\| \approx 8$ at $\rho \le 2$, so the rule works because the late vector is over-concentrated by about a factor of eight.
 - At $\rho = 1$ the key alignment is small ($\cos \approx 0.12$) and the optimum is nearly uniform pooling: the rule recovers 3.9 points but uniform pooling recovers 6.0. This matches the table, where $b^* \to 0$ as $\kappa \to 0$.
 - At $\rho = 4$ the same rule gains accuracy and worsens log loss in every seed, which the table anticipates ($b^*_{\mathrm{loss}}$ is 1.5 to 4 times $b^*_{\mathrm{acc}}$).
 
