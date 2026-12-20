@@ -50,7 +50,9 @@ for h, H in m["horizons"].items():
         if "last4" in A:
             r["att"] = {"last4_by_cluster": (np.array(A["last4"]) / n).tolist(), "ent_by_cluster": (np.array(A["ent"]) / n).tolist(),
                         "pos_mean": (np.array(A["pos"]).sum(0) / n.sum()).tolist(),
-                        "n_clusters_last4_ge_0.20": int(((np.array(A["last4"]) / n) >= 0.20).sum())}
+                        "n_clusters_last4_ge_0.20": int(((np.array(A["last4"]) / n) >= 0.20).sum()),
+                        "last4_median": float(np.median(np.array(A["last4"]) / n)), "ent_median": float(np.median(np.array(A["ent"]) / n)),
+                        "last4_min": float(np.min(np.array(A["last4"]) / n)), "last4_max": float(np.max(np.array(A["last4"]) / n))}
         e["arms"][a] = r
     out["horizons"][h] = e
 H16, H128, H1024 = out["horizons"]["16"], out["horizons"]["128"], out["horizons"]["1024"]
