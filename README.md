@@ -24,7 +24,7 @@ Paper: [`paper/main.pdf`](paper/main.pdf) (LaTeX source in `paper/`). Pre-regist
 * A derived feasibility threshold for the max-margin token-selection problem (Att-SVM) with a nonzero planted signal, via the Convex Gaussian Min-Max Theorem. Status: **derived by CGMT, proof checked internally, not refereed, verified numerically** by direct linear programming. See [`docs/THEORY_NOTES.md`](docs/THEORY_NOTES.md).
 * An exact reduction of population accuracy and log loss to three scalars, and a first-order criterion for when concentration helps. See [`src/attnmargin/concentration.py`](src/attnmargin/concentration.py).
 
-What is not new: the max-margin implicit bias, zero-signal separability thresholds, and temperature scaling. The closest prior work found (Barnfield, Cui and Lu, arXiv 2509.25153) uses a different model; no priority is claimed. See [`docs/PRIOR_ART.md`](docs/PRIOR_ART.md).
+What is not new: the max-margin implicit bias, zero-signal separability thresholds, and temperature scaling. The closest prior work found (Barnfield, Cui and Lu, arXiv 2509.25153) uses a different model (a learned soft query set by two gradient steps, a weak signal spread over a token subset in positives, capacity formulas stated as a conjecture) and does not study norm or temperature; I read its abstract and Sections 1 to 3.2 in full and the rest only in summary. No priority is claimed. See [`docs/PRIOR_ART.md`](docs/PRIOR_ART.md).
 
 ## Limitations
 

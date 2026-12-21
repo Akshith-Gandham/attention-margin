@@ -78,3 +78,12 @@ FI-2010 availability and licence: not checked yet (Stage 2). Sheen et al. and Oy
 
 **Citation status (checked 2026-12-15 by web search of titles and arXiv ids; abstracts only).** Duranthon et al. (`arXiv:2509.21936`) exists and appeared at ICLR 2026. "Attention Implements the Fisher Geometry of Exponential Families" is confirmed as an ICML 2026 paper by **Bodie Rubacher** (`https://openreview.net/forum?id=Mzdg78Zg7l`). I could not verify a public author list, arXiv id, or direct OpenReview URL for the "Sharp Phase Transition for MLE Existence in Multinomial Logistic Regression" entry (only indexed as an anonymous double-blind submission); keep that item flagged unverified and do not cite it until located. The other arXiv ids in this section were not re-checked here.
 
+
+## Barnfield, Cui and Lu, arXiv 2509.25153 (read 2026-12-20)
+
+"High-Dimensional Analysis of Single-Layer Attention for Sparse-Token Classification." Status of reading: abstract and Sections 1 to 3.2 read in full; Sections 3.3 to 3.4 and the appendices (Lemma 1, Theorem 2, Corollary 2, Conjecture 1) seen only through a model-extracted summary and **not verified**.
+
+* Model: negatives are pure Gaussian; positives carry a weak signal on a delocalized token subset; the query is learned and soft; tokens are the values; the loss is regularized ERM; the query is set by two gradient steps, then the head is fit with the query frozen.
+* Results: Propositions 1 to 4 (pooled linear, vectorized linear, attention sufficiency theta/sqrt(2 log L) > 1, entrywise nonlinearity), Theorem 1 (query alignment after two steps). Capacities are given by Conjecture 1, derived heuristically.
+* Not present in what was read: convergence of gradient descent to a max-margin selector, a feasibility threshold for the max-margin problem, norm growth, temperature, optimal concentration, early stopping, finance.
+* Consequence: not the same result as the Att-SVM feasibility threshold or the concentration analysis here; no priority is claimed, and a full read of the unverified parts is still owed before any novelty statement.
