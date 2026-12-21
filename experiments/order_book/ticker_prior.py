@@ -19,6 +19,7 @@ HS = [16, 128, 1024, 8192]
 
 
 def windows(day, tk, h):
+    h = h // 8
     z = np.load(Path(args.cache) / f"{day}_{tk}.npz")
     S, mid, valid = z["S"].astype(np.float64), z["mid"], z["valid"]
     n = len(S)
