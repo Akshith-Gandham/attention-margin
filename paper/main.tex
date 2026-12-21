@@ -42,13 +42,35 @@ Let $C_T=\{s: s_1\ge s_t\ \forall t\ge2\}$ be the argmax cone and $C_T^\circ$ it
 \end{equation}
 with $g,\xi\sim\mathcal N(0,I_T)$ and the first coordinate of $B_\tau$ equal to zero (the query coordinate); by Moreau's identity $\|\Pi_{C_T^\circ}(x)\|^2=\mathrm{dist}^2(x,C_T)$, which is what the code evaluates by an isotonic formula. At $\rho=0$ the objective is the Gaussian statistical dimension of $C_T^\circ$ \cite{amelunxen2014living}, which gives Cover's value 2 at $T=2$; the signal enters through $\tau$ and the value coordinate drops out under balanced labels. \textbf{Status.} The derivation applies Gordon's comparison (CGMT) to compact convex sets in the first part and a net argument in the second; it was read internally by a second reader and has not been refereed or machine-checked. We therefore call (\ref{eq:alphac}) \emph{derived by CGMT, proof checked internally, not refereed, verified numerically}. It is a Monte-Carlo-evaluated one-dimensional minimization except at $T=2$.
 
-\paragraph{Earlier evidence and an audit.} Eight preregistered cells ($d=400$, $T\in\{4,6,8,12\}$, $\rho\in\{0.5,1,1.5,2\}$, 60 repetitions at each of 9 grid points, 4{,}320 linear programs) gave measured thresholds within 1.2\% of the prediction. An independent audit found this figure carries no uncertainty of its own: the crossing estimator is a first-downcrossing interpolation on a noisy grid, the prediction used 60{,}000 Monte Carlo draws with seed-to-seed variation up to 0.6\%, and the tolerance of 5\% could not have rejected a formula that was 3\% wrong. The two held-out cells were held out of the development scans but not of the formula's development. \textbf{We therefore re-measured with a registered protocol} (Section~\ref{sec:phasenew}).
+\paragraph{Earlier evidence and an audit.} Eight pre-specified cells ($d=400$, $T\in\{4,6,8,12\}$, $\rho\in\{0.5,1,1.5,2\}$, 60 repetitions at each of 9 grid points, 4{,}320 linear programs) gave measured thresholds within 1.2\% of the prediction. An independent audit found this figure carries no uncertainty of its own: the crossing estimator is a first-downcrossing interpolation on a noisy grid, the prediction used 60{,}000 Monte Carlo draws with seed-to-seed variation up to 0.6\%, and the tolerance of 5\% could not have rejected a formula that was 3\% wrong. The two held-out cells were held out of the development scans but not of the formula's development. \textbf{We therefore re-measured with a registered protocol} (Section~\ref{sec:phasenew}).
 
 \paragraph{A failed correction.} The $-0.5\%$ mean offset of the early scans was attributed to the effective dimension $d-2$ of the residual noise subspace. A sharper test at $T=2$, $\rho=1$ (more than $10^4$ solves per $d$, $d\in\{200,400,800\}$) found offsets consistent with zero ($|{\rm err}|\le0.1\%$ at $d=200,400$), refuting the $-2/d$ account; the bias at $T>2$ may be an artifact of the coarse estimator, which we did not test at $T>2$ until the re-measurement.
 
 \subsection{Re-measurement}
 \label{sec:phasenew}
-%%PHASE_NEW%%
+Two cells, $(T,\rho)=(4,1)$ and $(8,2)$, were scanned at $d\in\{100,200,400\}$ with 13 values of $n/d$ around the prediction and 150 to 400 repetitions per point (Amendment 29, written before the scans; the predicted threshold uses $2\times10^6$ draws and five seeds). The crossing $\alpha_{50}$ is the root of a pooled logistic fit of feasibility on $n/d$; intervals are 99\% bootstrap intervals over trials, conditional on the prediction (whose own relative SD is 0.14\% and 0.12\%).
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Cell & $d$ & $\alpha_{50}$ & rel.\ error (\%) & 99\% interval (\%)\\
+\midrule
+$T{=}4,\rho{=}1$ & 100 & 1.1989 & $-0.02$ & [$-0.46$, 0.42]\\
+ & 200 & 1.1992 & 0.00 & [$-0.38$, 0.37]\\
+ & 400 & 1.1963 & $-0.24$ & [$-0.65$, 0.19]\\
+$T{=}8,\rho{=}2$ & 100 & 1.4547 & 0.44 & [$-0.18$, 1.05]\\
+ & 200 & 1.4529 & 0.31 & [$-0.16$, 0.77]\\
+ & 400 & 1.4514 & 0.21 & [$-0.33$, 0.74]\\
+\bottomrule
+\end{tabular}
+\caption{Re-measured feasibility crossing against the derived threshold (predicted 1.1992 and 1.4483).}
+\end{table}
+All six intervals include zero and the errors are below 0.5\% in magnitude at $d=400$. Four of five pre-specified predictions held; the miss is that the error did not shrink with $d$ (in the $T=4$ cell the $d=400$ error is larger than the $d=100$ error, both within noise), so we make no claim about a trend in $d$. This supports the formula in these two cells at these sizes; it does not establish it for other $(T,\rho)$ or for correlated tokens.
+\begin{figure}[h]
+\centering\includegraphics[width=\linewidth]{figures/fig1_phase_boundary.pdf}
+\caption{Feasibility boundary. (a) Earlier eight-cell check. (b) Re-measurement with bootstrap intervals.}
+\label{fig:phase}
+\end{figure}
 
 \section{Optimization, recovery and the dissociation of fit and generalization}
 \label{sec:dyn}
