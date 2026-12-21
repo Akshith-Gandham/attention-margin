@@ -1,0 +1,48 @@
+{
+  "manifest": {
+    "git_sha": "aa5bdaf",
+    "dirty": false,
+    "host": "MSI",
+    "device": "cpu",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.3",
+    "torch": "2.15.0+cpu",
+    "torch_threads": 14,
+    "config": {
+      "over": "../attention-margin/results/test_over_b4_rho2.json",
+      "table": "../attention-margin/results/concentration_table.json"
+    },
+    "config_sha256": "e65cc0d80c522f4e4b1c7c6a7204099037a80f9c5f9c6904237bde357b5690e2",
+    "data_sha256": "",
+    "seeds": [],
+    "wall_seconds": 0.0,
+    "utc": "2026-12-21T01:46:17Z"
+  },
+  "metrics": {
+    "dynamics_rho2": {
+      "norm_median": {
+        "5": 1.641419826925083,
+        "1000": 7.748647937266327,
+        "1000000": 16.81507389209966
+      },
+      "acc_peak_step": 5,
+      "acc_peak": 0.71475,
+      "max_rise_after_peak": 0.0007499999999999174,
+      "acc_final": 0.6092500000000001,
+      "n_seeds": 20
+    },
+    "table": {
+      "n_cells": 36,
+      "n_cells_kappa_ge_half": 24,
+      "n_in_0p3_3": 23,
+      "median_b_acc_kappa_ge_half": 0.9375,
+      "all_positive_when_kappa_pos": true,
+      "all_zero_when_kappa_zero": true,
+      "all_zero_kappa_monotone_down": true,
+      "ratio_loss_to_acc_min": 1.5,
+      "ratio_loss_to_acc_max": 4.0,
+      "b_loss_ge_b_acc_all": true,
+      "n_b1_within_0p01": 15
+    }
+  }
+}

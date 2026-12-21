@@ -74,7 +74,7 @@ All six intervals include zero and the errors are below 0.5\% in magnitude at $d
 
 \section{Optimization, recovery and the dissociation of fit and generalization}
 \label{sec:dyn}
-Geometric feasibility does not imply statistical recoverability. In OVER the planted-token Att-SVM is feasible in only 1 of 20 seeds at $\rho=1$ and in 20 of 20 at $\rho=2$ (the training data can be fit by selecting other tokens at lower $\rho$). Gradient descent nonetheless puts essentially all attention on one training token at every signal strength: at $\rho=0.25$ the median top-token mass at $10^6$ steps is $0.99999$, while the planted token is selected on fresh sequences in only 4.3\% of cases at $\rho=0.25$, 5.2\% at $\rho=1$, 21.7\% at $\rho=2$ and 90\% at $\rho=4$ (1e5 steps; chance is $1/24=4.2\%$) (Figure~\ref{fig:rec}). Training accuracy reaches 100\% in all three signal strengths while test accuracy falls after a brief rise (Figure~\ref{fig:dyn}): at $\rho=2$ the median test accuracy peaks near step 5 and declines monotonically afterwards, with $\|p\|$ growing from about 1.6 at step 5 to about 7.8 at step 1000 and to more than 15 at $10^6$.
+Geometric feasibility does not imply statistical recoverability. In OVER the planted-token Att-SVM is feasible in only 1 of 20 seeds at $\rho=1$ and in 20 of 20 at $\rho=2$ (the training data can be fit by selecting other tokens at lower $\rho$). Gradient descent nonetheless puts essentially all attention on one training token at every signal strength: at $\rho=0.25$ the median top-token mass at $10^6$ steps is $0.99999$, while the planted token is selected on fresh sequences in only 4.3\% of cases at $\rho=0.25$, 5.2\% at $\rho=1$, 21.7\% at $\rho=2$ and 90\% at $\rho=4$ (1e5 steps; chance is $1/24=4.2\%$) (Figure~\ref{fig:rec}). Training accuracy reaches 100\% in all three signal strengths while test accuracy falls after a brief rise (Figure~\ref{fig:dyn}): at $\rho=2$ the median test accuracy peaks at step 5 (71.5\%) and declines afterwards to 60.9\% at $10^6$ steps, with small non-monotone wiggles of at most 0.08 points, while the median $\|p\|$ grows from 1.6 at step 5 to 7.7 at step 1000 and to 16.8 at $10^6$ (20 seeds).
 
 \begin{figure}[t]
 \centering
@@ -167,6 +167,7 @@ Each number in the text is stored in \texttt{CLAIMS.csv} and checked by \texttt{
 Statement & Registry entry & Claim prefix\\
 \midrule
 Feasibility re-measurement & Amendment 29 & \texttt{phase.new.*}\\
+Training-dynamics and table aggregates & Results 17 & \texttt{agg.*}\\
 Direction versus magnitude & Amendment 27, Results 16 & \texttt{dm.*}\\
 Optimal-concentration table & Amendment 28, Results 17 & \texttt{conc.*}\\
 Trained-vector test and rule & Amendment 28a, Results 18 & \texttt{ct.*}\\
