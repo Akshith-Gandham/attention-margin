@@ -1421,3 +1421,25 @@ Against L2 (negative = history helps): at $h = 16$, AB −0.046 [−0.094, −0.
 - Cross-entropy and accuracy differences are not profits; no costs or trading are modelled.
 
 **Disclosures.** Worktrees `wt_ob`, `wt_ob2`, `wt_obs`. The dev stage ran at 2d4e62c and the test stage at the later commit that added the move/direction decomposition (AMENDMENT 30a); the dev code path is unchanged. The 8,192-message horizon spans up to 78 minutes in the wide tickers, so clusters of one ticker-day remain the independent unit.
+
+### RESULTS 20 (2026-12-20): phase-boundary re-measurement (AMENDMENT 29; scans at b97da7e from worktree `wt_ph`, `results/phase_new/`, all dirty = false; fit scored from clean worktree `wt_phs` at b1fd2ec, `results/phase_new_fit.json`, dirty = false)
+
+All six scans were run and none dropped. Each brackets 0 and 1 in feasible fraction. Relative error is $\alpha_{50}/\alpha_c - 1$ with 99% bootstrap interval over trials (conditional on the prediction):
+
+| Cell | d | $\alpha_{50}$ | predicted $\alpha_c$ | rel. error (%) | 99% interval (%) |
+|---|---|---|---|---|---|
+| T=4, rho=1 | 100 | 1.1989 | 1.1992 | -0.02 | [-0.46, 0.42] |
+| T=4, rho=1 | 200 | 1.1992 | 1.1992 | 0.00 | [-0.38, 0.37] |
+| T=4, rho=1 | 400 | 1.1963 | 1.1992 | -0.24 | [-0.65, 0.19] |
+| T=8, rho=2 | 100 | 1.4547 | 1.4483 | 0.44 | [-0.18, 1.05] |
+| T=8, rho=2 | 200 | 1.4529 | 1.4483 | 0.31 | [-0.16, 0.77] |
+| T=8, rho=2 | 400 | 1.4514 | 1.4483 | 0.21 | [-0.33, 0.74] |
+
+Predictions:
+- **P-P1 held.** At d=400 both magnitudes are below 0.25%, under the 1% bound. The kill rule is not triggered.
+- **P-P2 held.** The mean of the two signed errors at d=400 is about -0.015%.
+- **P-P3 missed.** In the T=4 cell the d=400 error magnitude (0.24%) exceeds the d=100 magnitude (0.02%). Both are well inside their intervals, so there is no evidence of a trend with d in either direction; the point estimates do not shrink monotonically with d.
+- **P-P4 held.** The relative SD of the predicted $\alpha_c$ over the five seeds is 0.14% (T=4) and 0.12% (T=8).
+- **P-P5 held.** All six intervals include 0; at d=400 zero cells exclude 0 (at most one allowed).
+
+Score: 4 of 5 held. Interpretation: in these two cells, at these sizes, the derived formula agrees with the LP boundary within about 0.5% and the data cannot distinguish the difference from zero. This is tighter than the earlier "within 1.2%" figure, which used a coarser estimator. It does not establish the formula for other (T, rho) or for correlated tokens. Intervals are conditional on the prediction; including its own relative SD (about 0.1%) does not change the conclusion.

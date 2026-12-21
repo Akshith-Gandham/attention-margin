@@ -1,0 +1,148 @@
+{
+  "manifest": {
+    "git_sha": "b1fd2ec",
+    "dirty": false,
+    "host": "MSI",
+    "device": "cpu",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.3",
+    "torch": "2.15.0+cpu",
+    "torch_threads": 14,
+    "config": {
+      "scans": [
+        "results/phase_new/ph_T4_rho1.0_d100.json",
+        "results/phase_new/ph_T4_rho1.0_d200.json",
+        "results/phase_new/ph_T4_rho1.0_d400.json",
+        "results/phase_new/ph_T8_rho2.0_d100.json",
+        "results/phase_new/ph_T8_rho2.0_d200.json",
+        "results/phase_new/ph_T8_rho2.0_d400.json"
+      ],
+      "pred": "results/phase_new/ph_pred.json"
+    },
+    "config_sha256": "2a8521bc3980df96edc69fb2a5c880ea89a884592df13b477a82aac1a6ae459b",
+    "data_sha256": "",
+    "seeds": [],
+    "wall_seconds": 0.0,
+    "utc": "2026-12-21T01:08:36Z"
+  },
+  "metrics": {
+    "fits": {
+      "T4_rho1.0_d100": {
+        "alpha50": 1.1988700156879528,
+        "alpha_c": 1.1991505653023011,
+        "rel_err": -0.00023395695458605648,
+        "ci_low": -0.004647125374493534,
+        "ci_high": 0.004225763893769169,
+        "n_trials": 5200,
+        "slope": -13.790103574420579,
+        "d": 100,
+        "T": 4,
+        "rho": 1.0,
+        "n_boot": 2000,
+        "frac_lo": 0.71,
+        "frac_hi": 0.2725
+      },
+      "T4_rho1.0_d200": {
+        "alpha50": 1.1991787901223527,
+        "alpha_c": 1.1991505653023011,
+        "rel_err": 2.3537344574053876e-05,
+        "ci_low": -0.0038373161446586313,
+        "ci_high": 0.003652080567188422,
+        "n_trials": 3900,
+        "slope": -20.27446695919377,
+        "d": 200,
+        "T": 4,
+        "rho": 1.0,
+        "n_boot": 2000,
+        "frac_lo": 0.77,
+        "frac_hi": 0.18333333333333332
+      },
+      "T4_rho1.0_d400": {
+        "alpha50": 1.1962917895210372,
+        "alpha_c": 1.1991505653023011,
+        "rel_err": -0.0023840006951447723,
+        "ci_low": -0.006532911347627835,
+        "ci_high": 0.0018895403464599726,
+        "n_trials": 1950,
+        "slope": -28.162977475523846,
+        "d": 400,
+        "T": 4,
+        "rho": 1.0,
+        "n_boot": 2000,
+        "frac_lo": 0.8666666666666667,
+        "frac_hi": 0.09333333333333334
+      },
+      "T8_rho2.0_d100": {
+        "alpha50": 1.454655360638447,
+        "alpha_c": 1.4483431433700986,
+        "rel_err": 0.004358233266227751,
+        "ci_low": -0.0017658024373732606,
+        "ci_high": 0.010481164333456819,
+        "n_trials": 5200,
+        "slope": -8.1585805482031,
+        "d": 100,
+        "T": 8,
+        "rho": 2.0,
+        "n_boot": 2000,
+        "frac_lo": 0.66,
+        "frac_hi": 0.3425
+      },
+      "T8_rho2.0_d200": {
+        "alpha50": 1.4528767787353665,
+        "alpha_c": 1.4483431433700986,
+        "rel_err": 0.0031302218580042673,
+        "ci_low": -0.0016177874799470087,
+        "ci_high": 0.007661512660243542,
+        "n_trials": 3900,
+        "slope": -12.352743063533369,
+        "d": 200,
+        "T": 8,
+        "rho": 2.0,
+        "n_boot": 2000,
+        "frac_lo": 0.7266666666666667,
+        "frac_hi": 0.2683333333333333
+      },
+      "T8_rho2.0_d400": {
+        "alpha50": 1.4513552792717745,
+        "alpha_c": 1.4483431433700986,
+        "rel_err": 0.002079711507224191,
+        "ci_low": -0.0032960681906457822,
+        "ci_high": 0.0073889209198330814,
+        "n_trials": 1950,
+        "slope": -17.11765071155943,
+        "d": 400,
+        "T": 8,
+        "rho": 2.0,
+        "n_boot": 2000,
+        "frac_lo": 0.8066666666666666,
+        "frac_hi": 0.18666666666666668
+      }
+    },
+    "files": {
+      "T4_rho1.0_d100": {
+        "git_sha": "b97da7e",
+        "dirty": false
+      },
+      "T4_rho1.0_d200": {
+        "git_sha": "b97da7e",
+        "dirty": false
+      },
+      "T4_rho1.0_d400": {
+        "git_sha": "b97da7e",
+        "dirty": false
+      },
+      "T8_rho2.0_d100": {
+        "git_sha": "b97da7e",
+        "dirty": false
+      },
+      "T8_rho2.0_d200": {
+        "git_sha": "b97da7e",
+        "dirty": false
+      },
+      "T8_rho2.0_d400": {
+        "git_sha": "b97da7e",
+        "dirty": false
+      }
+    }
+  }
+}
