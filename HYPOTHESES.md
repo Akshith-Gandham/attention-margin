@@ -1443,3 +1443,25 @@ Predictions:
 - **P-P5 held.** All six intervals include 0; at d=400 zero cells exclude 0 (at most one allowed).
 
 Score: 4 of 5 held. Interpretation: in these two cells, at these sizes, the derived formula agrees with the LP boundary within about 0.5% and the data cannot distinguish the difference from zero. This is tighter than the earlier "within 1.2%" figure, which used a coarser estimator. It does not establish the formula for other (T, rho) or for correlated tokens. Intervals are conditional on the prediction; including its own relative SD (about 0.1%) does not change the conclusion.
+
+## AMENDMENT 31 (2026-12-20): per-ticker and per-ticker-by-spread class-prior baselines for the order-book study (registered before any such baseline is computed)
+
+**Why.** An adversarial review of the paper noted that the baseline in RESULTS 19 is a class prior pooled over the five tickers, while the move rate differs by ticker (at 16 messages about 14% for INTC against about 65% for AMZN). A model that reads the spread can beat the pooled prior by recovering a ticker's move frequency, which is not microstructure signal. Gains over the pooled prior are therefore not interpretable until per-ticker priors are added.
+
+**Baselines (no training, no tuning).**
+- **PT:** per-ticker class prior at each horizon, estimated from the labels of both dev days (the same data the trained arms were refit on).
+- **PTS:** per-ticker prior within spread terciles; the spread is the top-of-book spread at the last snapshot of the window; tercile cut points are per-ticker quantiles (1/3, 2/3) of the dev-day windows; add-0.5 smoothing of counts.
+
+**Computation.** Windows, labels, horizons and clusters are exactly those of `results/order_book_test.json` (same code path as `order_book_study.py`; the script must reproduce `n_by_cluster`, `moves_by_cluster` and the pooled-prior `c0_loss` of that file to 1e-6, else the run is invalid). The stored per-cluster arm losses are reused; no model is retrained. Intervals: cluster bootstrap over the 25 ticker-days, 10,000 resamples, 99%, as in `score_order_book.py`. The test days were all inspected before; this is exploratory with respect to selection and is labelled so.
+
+**Predictions (probability in brackets).**
+- **P-T1.** At 16 messages PT has lower pooled cross-entropy than the pooled prior with the 99% interval excluding 0 [90%].
+- **P-T2.** At 16 messages the last-snapshot MLP (L2) beats PT with the 99% interval excluding 0 [65%].
+- **P-T3.** At 16 messages the history attention arm (AB) beats PT with the 99% interval excluding 0 [60%].
+- **P-T4.** At 16 messages AB beats PTS with the 99% interval excluding 0 [45%].
+- **P-T5.** The microstructure baseline QIS (queue imbalance, microprice, spread) beats PT at 16 messages with the interval excluding 0 [35%].
+- **P-T6.** At 128 messages no arm beats PT with the interval excluding 0 [50%].
+
+**Outcome rules.** All results are reported whatever they show. If P-T3 fails (AB does not beat PT at 16 messages with the interval excluding 0), the statement that history adds information at 16 messages is withdrawn in the README and paper and replaced by the measured intervals. If P-T1 fails the pooled-prior concern is not borne out. The approach is not changed after seeing results.
+
+**Limits fixed now.** Per-ticker priors use only dev-day labels; the 25 ticker-days share five calendar days, so intervals are probably too narrow; ticker is a feature a deployed model would also have, so PT is a fair baseline; time-of-day is not controlled.
